@@ -68,6 +68,14 @@ export const router = createHashRouter([
         lazy: async () => ({ Component: (await import('@/features/documents')).ImageAddScreen }),
       },
       {
+        path: 'documents/:documentId/add/questions',
+        lazy: async () => ({ Component: (await import('@/features/documents')).QuickEntryScreen }),
+      },
+      {
+        path: 'documents/:documentId/add/questions/review',
+        lazy: async () => ({ Component: (await import('@/features/documents')).QuickReviewScreen }),
+      },
+      {
         path: 'documents/:documentId/blocks/:blockId',
         lazy: async () => ({ Component: (await import('@/features/documents')).BlockScreen }),
       },

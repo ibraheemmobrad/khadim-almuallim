@@ -1,13 +1,23 @@
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { t } from '@/shared/lib/i18n';
 import type { DocumentRecord } from '@/shared/lib/schema';
 import { storageErrorMessageKey } from '@/shared/lib/storage';
-import { Screen, StatusMessage, toastShow, useCloseScreen, type Status } from '@/shared/ui';
+import {
+  ForwardIcon,
+  QuickEntryIcon,
+  Screen,
+  StatusMessage,
+  toastShow,
+  useCloseScreen,
+  type Status,
+} from '@/shared/ui';
 import { BLOCK_ICONS, EXERCISE_TYPES, GENERAL_TYPES, type BlockType } from '../../block-catalog';
 import { lastOpenedBlockSet } from '../../last-opened-block';
 import { WithDocument } from '../WithDocument';
 import { newContentCreate } from '../../new-content';
+import { draftRead } from '../../repository';
 import { useBlockInsert } from './useBlockInsert';
 
 const TILE_CLASSES =
@@ -53,6 +63,9 @@ function BlockTypeGrid({ document }: { document: DocumentRecord }) {
           <h2 id={titleKey} className="mb-4 text-xl font-semibold">
             {t(titleKey)}
           </h2>
+          {titleKey === QUESTION_GROUP.titleKey && (
+            <QuickEntryLink documentId={document.id} search={search} />
+          )}
           <ul className="grid grid-cols-2 gap-3">
             {types.map((type) => (
               <li key={type}>
@@ -76,6 +89,26 @@ function BlockTypeGrid({ document }: { document: DocumentRecord }) {
       ))}
       <StatusMessage status={status} />
     </Screen>
+  );
+}
+
+function QuickEntryLink({ documentId, search }: { documentId: string; search: string }) {
+  const draft = useLiveQuery(() => draftRead(documentId), [documentId]);
+  return (
+    <Link
+      to={`/documents/${documentId}/add/questions${search}`}
+      replace
+      className="pressable mb-3 flex min-h-18 items-center gap-4 rounded-4xl bg-tonal px-5 py-4 text-on-tonal"
+    >
+      <QuickEntryIcon />
+      <span className="min-w-0 flex-1">
+        <span className="block text-lg font-semibold">{t('quickEntry.title')}</span>{' '}
+        <span className="block text-sm">
+          {t(draft ? 'quickEntry.hasDraft' : 'quickEntry.description')}
+        </span>
+      </span>
+      <ForwardIcon />
+    </Link>
   );
 }
 

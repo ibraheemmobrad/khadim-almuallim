@@ -1,6 +1,8 @@
 export { BlockAddScreen } from './components/blocks/BlockAddScreen';
 export { BlockScreen } from './components/blocks/BlockScreen';
 export { ImageAddScreen } from './components/blocks/ImageAddScreen';
+export { QuickEntryScreen } from './components/quick-entry/QuickEntryScreen';
+export { QuickReviewScreen } from './components/quick-entry/QuickReviewScreen';
 export { DocumentCreateScreen } from './components/DocumentCreateScreen';
 export { DocumentDetailsScreen } from './components/DocumentDetailsScreen';
 export { DocumentKindScreen } from './components/DocumentKindScreen';

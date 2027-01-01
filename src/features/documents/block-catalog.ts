@@ -64,7 +64,9 @@ export const BLOCK_ICONS: Record<BlockType, ComponentType> = {
 };
 
 /** Content of a new block. Images are missing because they need a file and a description first. */
-export const NEW_CONTENT: Record<Exclude<BlockType, 'image'>, EditableContent> = {
+export const NEW_CONTENT: {
+  [Type in Exclude<BlockType, 'image'>]: Extract<EditableContent, { type: Type }>;
+} = {
   paragraph: { type: 'paragraph', text: '' },
   heading: { type: 'heading', text: '', level: 1 },
   list: { type: 'list', items: [], isOrdered: false },

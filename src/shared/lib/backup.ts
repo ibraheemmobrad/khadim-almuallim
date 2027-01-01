@@ -4,6 +4,7 @@ import {
   assetMetadataShape,
   BlockSchema,
   DocumentSchema,
+  DraftSchema,
   ProfileSchema,
   SectionSchema,
   TimestampSchema,
@@ -27,6 +28,7 @@ const BackupDataSchema = z
     blocks: z.array(BlockSchema),
     assets: z.array(z.object({ ...assetMetadataShape, base64: z.base64() })),
     profiles: z.array(ProfileSchema).max(1),
+    drafts: z.array(DraftSchema),
   })
   .refine(hasCompleteRelations, 'A record points to a parent that is not in the file');
 
@@ -58,13 +60,16 @@ export class BackupError extends Error {
 export type BackupMigrations = Readonly<Record<number, (data: unknown) => unknown>>;
 
 // Add an entry for version n together with db.version(n + 1).
-const BACKUP_MIGRATIONS: BackupMigrations = {};
+const BACKUP_MIGRATIONS: BackupMigrations = {
+  1: (data) => (typeof data === 'object' ? { ...data, drafts: [] } : data),
+};
 
 function hasCompleteRelations(data: {
   documents: { id: string }[];
   sections: { id: string; documentId: string }[];
   blocks: { documentId: string; sectionId: string }[];
   assets: { documentId: string | null }[];
+  drafts: { documentId: string }[];
 }): boolean {
   const documentIds = new Set(data.documents.map(({ id }) => id));
   const documentIdBySection = new Map(data.sections.map(({ id, documentId }) => [id, documentId]));
@@ -74,6 +79,7 @@ function hasCompleteRelations(data: {
       ({ documentId, sectionId }) =>
         documentIds.has(documentId) && documentIdBySection.get(sectionId) === documentId,
     ) &&
+    data.drafts.every(({ documentId }) => documentIds.has(documentId)) &&
     data.assets.every(({ documentId }) => documentId === null || documentIds.has(documentId))
   );
 }
@@ -95,14 +101,18 @@ export function backupDataMigrate(
 
 /** Returns the whole database as the content of a backup file. */
 export async function backupExport(): Promise<BackupFile> {
-  const [documents, sections, blocks, assets, profiles] = await db.transaction('r', db.tables, () =>
-    Promise.all([
-      db.documents.toArray(),
-      db.sections.toArray(),
-      db.blocks.toArray(),
-      db.assets.toArray(),
-      db.profiles.toArray(),
-    ]),
+  const [documents, sections, blocks, assets, profiles, drafts] = await db.transaction(
+    'r',
+    db.tables,
+    () =>
+      Promise.all([
+        db.documents.toArray(),
+        db.sections.toArray(),
+        db.blocks.toArray(),
+        db.assets.toArray(),
+        db.profiles.toArray(),
+        db.drafts.toArray(),
+      ]),
   );
   const encodedAssets = await Promise.all(
     assets.map(async ({ blob, ...metadata }) => ({
@@ -115,7 +125,7 @@ export async function backupExport(): Promise<BackupFile> {
     app: APP_ID,
     schemaVersion: SCHEMA_VERSION,
     exportedAt,
-    data: { documents, sections, blocks, assets: encodedAssets, profiles },
+    data: { documents, sections, blocks, assets: encodedAssets, profiles, drafts },
   });
   return { text, exportedAt };
 }
@@ -156,6 +166,7 @@ export async function backupImportReplacing({ data, exportedAt }: Backup): Promi
     await db.sections.bulkAdd(data.sections);
     await db.blocks.bulkAdd(data.blocks);
     await db.assets.bulkAdd(assets);
+    await db.drafts.bulkAdd(data.drafts);
     await db.profiles.bulkAdd(
       data.profiles.map((profile) => ({ ...profile, lastBackupAt: exportedAt })),
     );
@@ -176,12 +187,13 @@ export async function backupImportMerging({ data }: Backup): Promise<void> {
         .map(({ id }) => id),
     );
     const ids = [...incomingIds];
-    for (const table of [db.sections, db.blocks, db.assets]) {
+    for (const table of [db.sections, db.blocks, db.assets, db.drafts]) {
       await table.where('documentId').anyOf(ids).delete();
     }
     await db.documents.bulkPut(data.documents.filter(({ id }) => incomingIds.has(id)));
     await db.sections.bulkPut(data.sections.filter((item) => incomingIds.has(item.documentId)));
     await db.blocks.bulkPut(data.blocks.filter((item) => incomingIds.has(item.documentId)));
+    await db.drafts.bulkPut(data.drafts.filter((item) => incomingIds.has(item.documentId)));
     await db.assets.bulkPut(
       assets.filter(({ documentId }) => documentId !== null && incomingIds.has(documentId)),
     );

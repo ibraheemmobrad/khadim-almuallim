@@ -23,11 +23,14 @@ export class Autosaver<T> {
     this.#onStateChange({ name: 'saving' });
   }
 
-  /** Saves now. Never rejects: a failed value is reported and kept for the next attempt. */
-  flush(): Promise<void> {
+  /**
+   * Saves now, and tells whether everything is saved. Never rejects: a failed value is reported and
+   * kept for the next attempt.
+   */
+  flush(): Promise<boolean> {
     clearTimeout(this.#timer);
     this.#queue = this.#queue.then(() => this.#savePending());
-    return this.#queue;
+    return this.#queue.then(() => !this.#hasPending());
   }
 
   /** Forgets unsaved changes, because what they belong to is about to be deleted. */

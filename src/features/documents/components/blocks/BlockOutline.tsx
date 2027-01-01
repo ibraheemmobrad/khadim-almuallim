@@ -14,6 +14,7 @@ import {
 } from '../../block-catalog';
 import { lastOpenedBlockRead, lastOpenedBlockSet } from '../../last-opened-block';
 import { isQuestion, marksTotal } from '../../question';
+import { questionLabel } from '../../question-label';
 import { documentBlockList } from '../../repository';
 import { StoredImage } from './StoredImage';
 
@@ -67,13 +68,9 @@ function QuestionOverview({ blocks }: { blocks: BlockRecord[] }) {
 }
 
 function blockLabel(content: EditableContent, questionNumber: number | undefined): string {
-  const type = t(`blocks.${content.type}`);
-  if (questionNumber === undefined || !isQuestion(content)) return type;
-  return t(content.marks === 0 ? 'questions.label' : 'questions.labelMarks', {
-    number: formatNumber(questionNumber),
-    type,
-    marks: formatNumber(content.marks),
-  });
+  return questionNumber !== undefined && isQuestion(content)
+    ? questionLabel(content, questionNumber)
+    : t(`blocks.${content.type}`);
 }
 
 interface BlockRowProps {

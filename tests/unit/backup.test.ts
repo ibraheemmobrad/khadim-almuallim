@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 import {
   blockCreate,
   documentCreate,
+  draftSave,
   imageBlockCreate,
   sectionList,
 } from '@/features/documents/repository';
@@ -34,6 +35,7 @@ async function databaseSnapshot() {
     sections: await db.sections.toArray(),
     blocks: await db.blocks.toArray(),
     assets: await db.assets.toArray(),
+    drafts: await db.drafts.toArray(),
   };
   return {
     ...snapshot,
@@ -80,7 +82,7 @@ async function exportedJson() {
   return JSON.parse((await backupExport()).text) as {
     app: string;
     schemaVersion: number;
-    data: { documents: object[]; sections: object[] };
+    data: { documents: object[]; sections: object[]; drafts?: object[] };
   };
 }
 
@@ -97,7 +99,8 @@ function refusalReason(json: unknown): BackupErrorReason | undefined {
 beforeEach(databaseClear);
 
 test('export then replace restores exactly the same data, images included', async () => {
-  const { section } = await paperCreate('ورقة', 'نص');
+  const { paper, section } = await paperCreate('ورقة', 'نص');
+  await draftSave(paper.id, 'سؤال لم يُضف');
   const image = { blob: new Blob([IMAGE_BYTES], { type: 'image/png' }), width: 2, height: 3 };
   await imageBlockCreate(section.id, { ...image, altText: 'خريطة' }, '');
   await db.profiles.put(profile({ teacherName: 'أحمد' }));
@@ -182,6 +185,28 @@ test('explains why a file is refused', async () => {
   // Blocks and sections would lose their document.
   expect(refusalReason({ ...json, data: { ...json.data, documents: [] } })).toBe('damaged');
   expect(refusalReason({ ...json, data: { ...json.data, sections: [] } })).toBe('damaged');
+});
+
+test('accepts a backup of version 1, which had no drafts', async () => {
+  const { paper } = await paperCreate('ورقة', 'نص');
+  const json = await exportedJson();
+  delete json.data.drafts;
+  const backup = backupParse(JSON.stringify({ ...json, schemaVersion: 1 }));
+  await databaseClear();
+  await backupImportReplacing(backup);
+  expect(await db.documents.get(paper.id)).toMatchObject({ title: 'ورقة' });
+  expect(await db.drafts.count()).toBe(0);
+});
+
+test('merging brings the draft of a newer document', async () => {
+  const { paper } = await paperCreate('ورقة', 'نص');
+  await draftSave(paper.id, 'من النسخة');
+  await db.documents.update(paper.id, { updatedAt: NEW });
+  const backup = await exportedBackup();
+  await draftSave(paper.id, 'من الجهاز');
+  await db.documents.update(paper.id, { updatedAt: OLD });
+  await backupImportMerging(backup);
+  expect(await db.drafts.toArray()).toMatchObject([{ text: 'من النسخة' }]);
 });
 
 test('migrates older data one version at a time', () => {

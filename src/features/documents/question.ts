@@ -67,3 +67,17 @@ export function blankSplit(text: string): string[] {
 export function blankCount(text: string): number {
   return blankSplit(text).length - 1;
 }
+
+/** True when the answer key can be written. Essays need no model answer. */
+export function hasAnswer(content: QuestionContent): boolean {
+  switch (content.type) {
+    case 'multipleChoice':
+      return content.correctOptionIndex !== null;
+    case 'trueFalse':
+      return content.isTrue !== null;
+    case 'fillBlank':
+      return content.answers.length >= blankCount(content.text);
+    default:
+      return true;
+  }
+}

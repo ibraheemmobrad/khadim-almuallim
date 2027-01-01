@@ -5,6 +5,7 @@ import {
   BlockSchema,
   DocumentInputSchema,
   DocumentSchema,
+  DraftSchema,
   recordStampCreate,
   SectionSchema,
   type AssetRecord,
@@ -13,6 +14,7 @@ import {
   type DocumentInput,
   type DocumentLook,
   type DocumentRecord,
+  type DraftRecord,
   type SectionRecord,
 } from '@/shared/lib/schema';
 import { storagePersistRequest } from '@/shared/lib/storage';
@@ -166,10 +168,11 @@ export async function documentDuplicate(id: string, title: string): Promise<Docu
   });
 }
 
-/** Deletes the document with its sections, blocks and images. */
+/** Deletes the document with everything that belongs to it. */
 export async function documentDelete(id: string): Promise<void> {
-  await db.transaction('rw', db.documents, db.sections, db.blocks, db.assets, async () => {
-    for (const table of [db.sections, db.blocks, db.assets]) {
+  const ownedTables = [db.sections, db.blocks, db.assets, db.drafts];
+  await db.transaction('rw', [db.documents, ...ownedTables], async () => {
+    for (const table of ownedTables) {
       await table.where('documentId').equals(id).delete();
     }
     await db.documents.delete(id);
@@ -256,20 +259,34 @@ export async function blockCreate(
   content: BlockContent,
   position?: number,
 ): Promise<BlockRecord> {
+  const [block] = await blocksCreate(sectionId, [content], position);
+  if (!block) throw new Error('Expected one new block');
+  return block;
+}
+
+/** Adds the blocks one after another, starting at a position or at the end of the section. */
+export async function blocksCreate(
+  sectionId: string,
+  contents: BlockContent[],
+  position?: number,
+): Promise<BlockRecord[]> {
   return db.transaction('rw', db.documents, db.sections, db.blocks, async () => {
     const { documentId } = await requireRecord(db.sections, sectionId);
     const blocks = await blockList(sectionId);
-    const block = BlockSchema.parse({
-      ...recordStampCreate(),
-      documentId,
-      sectionId,
-      position: Math.min(position ?? blocks.length, blocks.length),
-      content,
-    });
-    await positionsSave(db.blocks, blocks.toSpliced(block.position, 0, block));
-    await db.blocks.put(block);
+    const firstPosition = Math.min(position ?? blocks.length, blocks.length);
+    const newBlocks = contents.map((content, index) =>
+      BlockSchema.parse({
+        ...recordStampCreate(),
+        documentId,
+        sectionId,
+        position: firstPosition + index,
+        content,
+      }),
+    );
+    await positionsSave(db.blocks, blocks.toSpliced(firstPosition, 0, ...newBlocks));
+    await db.blocks.bulkPut(newBlocks);
     await documentTouch(documentId);
-    return block;
+    return newBlocks;
   });
 }
 
@@ -351,4 +368,40 @@ export function documentAssetList(documentId: string): Promise<AssetRecord[]> {
 
 export function assetRead(id: string): Promise<AssetRecord | undefined> {
   return db.assets.get(id);
+}
+
+// Drafts
+
+export function draftRead(documentId: string): Promise<DraftRecord | undefined> {
+  return db.drafts.get({ documentId });
+}
+
+/** Keeps the text until its questions are added. An empty text leaves no draft. */
+export async function draftSave(documentId: string, text: string): Promise<void> {
+  await db.transaction('rw', db.documents, db.drafts, async () => {
+    const stored = await draftRead(documentId);
+    if (text.trim() === '') {
+      if (!stored) return;
+      await db.drafts.delete(stored.id);
+    } else {
+      const stamp = recordStampCreate();
+      const identity = stored ? { id: stored.id, createdAt: stored.createdAt } : {};
+      await db.drafts.put(DraftSchema.parse({ ...stamp, ...identity, documentId, text }));
+    }
+    await documentTouch(documentId);
+  });
+}
+
+/** Adds the blocks that were read from the draft and deletes it, so they are never added twice. */
+export async function draftBlocksCreate(
+  sectionId: string,
+  contents: BlockContent[],
+  position?: number,
+): Promise<BlockRecord[]> {
+  return db.transaction('rw', [db.documents, db.sections, db.blocks, db.drafts], async () => {
+    const { documentId } = await requireRecord(db.sections, sectionId);
+    const deletedCount = await db.drafts.where({ documentId }).delete();
+    if (deletedCount === 0) throw new Error(`Draft not found for document: ${documentId}`);
+    return blocksCreate(sectionId, contents, position);
+  });
 }

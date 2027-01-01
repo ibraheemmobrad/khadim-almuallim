@@ -2,7 +2,7 @@ const ARABIC_ZERO = '٠'.charCodeAt(0);
 const PERSIAN_ZERO = '۰'.charCodeAt(0);
 
 /** Turns Arabic and Persian digits into the Western ones that JavaScript can read. */
-function westernDigits(text: string): string {
+export function westernDigits(text: string): string {
   return text
     .trim()
     .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - ARABIC_ZERO))

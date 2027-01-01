@@ -15,6 +15,9 @@ import {
   documentLookUpdate,
   documentRead,
   documentUpdate,
+  draftBlocksCreate,
+  draftRead,
+  draftSave,
   imageBlockCreate,
   sectionCreate,
   sectionDelete,
@@ -181,4 +184,43 @@ test('deleting a document leaves other documents untouched', async () => {
   await documentDelete(removed.exam.id);
   expect(await db.sections.count()).toBe(1);
   expect(texts(await db.blocks.toArray())).toEqual(['يبقى']);
+});
+
+test('keeps one draft per document until its blocks are added in place', async () => {
+  const { exam, section } = await examCreate();
+  await paragraphsCreate(section.id, 'أول', 'أخير');
+  await draftSave(exam.id, 'سؤال');
+  const first = await draftRead(exam.id);
+  await draftSave(exam.id, 'سؤال أطول');
+  expect(await draftRead(exam.id)).toMatchObject({ id: first?.id, text: 'سؤال أطول' });
+
+  const contents = ['ثان', 'ثالث'].map((text) => ({ type: 'paragraph', text }) as const);
+  await draftBlocksCreate(section.id, contents, 1);
+  const blocks = await blockList(section.id);
+  expect(texts(blocks)).toEqual(['أول', 'ثان', 'ثالث', 'أخير']);
+  expect(blocks.map(({ position }) => position)).toEqual([0, 1, 2, 3]);
+  expect(await draftRead(exam.id)).toBeUndefined();
+
+  // A second tap must not add them again.
+  await expect(draftBlocksCreate(section.id, contents)).rejects.toThrow('Draft not found');
+  expect(await db.blocks.count()).toBe(4);
+});
+
+test('a failed addition keeps the draft', async () => {
+  const { exam, section } = await examCreate();
+  await draftSave(exam.id, 'سؤال');
+  const tooLong = { type: 'paragraph', text: 'ا'.repeat(20_001) } as const;
+  await expect(draftBlocksCreate(section.id, [tooLong])).rejects.toThrow();
+  expect(await draftRead(exam.id)).toMatchObject({ text: 'سؤال' });
+  expect(await db.blocks.count()).toBe(0);
+});
+
+test('an emptied text and a deleted document leave no draft', async () => {
+  const { exam } = await examCreate();
+  await draftSave(exam.id, 'سؤال');
+  await draftSave(exam.id, ' ');
+  expect(await db.drafts.count()).toBe(0);
+  await draftSave(exam.id, 'سؤال');
+  await documentDelete(exam.id);
+  expect(await db.drafts.count()).toBe(0);
 });

@@ -1,5 +1,11 @@
 import { useSearchParams } from 'react-router';
-import { blockCreate, blockRead, imageBlockCreate, sectionList } from '../../repository';
+import {
+  blockCreate,
+  blockRead,
+  draftBlocksCreate,
+  imageBlockCreate,
+  sectionList,
+} from '../../repository';
 import type { AssetInput } from '../../repository';
 import type { BlockContent, BlockRecord } from '@/shared/lib/schema';
 
@@ -32,6 +38,7 @@ async function insertTargetRead(
 export function useBlockInsert(documentId: string): {
   insertBlock: (content: BlockContent) => Promise<BlockRecord>;
   insertImage: (image: AssetInput, caption: string) => Promise<BlockRecord>;
+  insertDraft: (contents: BlockContent[]) => Promise<BlockRecord[]>;
   search: string;
 } {
   const [searchParams] = useSearchParams();
@@ -45,6 +52,10 @@ export function useBlockInsert(documentId: string): {
     insertImage: async (image, caption) => {
       const { sectionId, position } = await insertTargetRead(documentId, afterBlockId);
       return imageBlockCreate(sectionId, image, caption, position);
+    },
+    insertDraft: async (contents) => {
+      const { sectionId, position } = await insertTargetRead(documentId, afterBlockId);
+      return draftBlocksCreate(sectionId, contents, position);
     },
     search: afterBlockId ? `?${searchParams.toString()}` : '',
   };
