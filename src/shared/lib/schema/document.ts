@@ -46,6 +46,20 @@ export const TITLE_MAX_LENGTH = 200;
 const shortText = z.string().trim().max(200).default('');
 const longText = z.string().max(5000).default('');
 
+/** The parts of a lesson, in the order they are written and printed. */
+export const LESSON_PART_NAMES = [
+  'objectives',
+  'aids',
+  'warmUp',
+  'procedures',
+  'assessment',
+  'homework',
+] as const;
+
+export type LessonPartName = (typeof LESSON_PART_NAMES)[number];
+
+const lessonPart = z.string().max(20_000).default('');
+
 const documentShape = {
   title: z.string().trim().min(1).max(TITLE_MAX_LENGTH),
   subjectKey: z.enum(SUBJECT_KEYS).default('other'),
@@ -64,6 +78,12 @@ const LessonPlanInputSchema = z.object({
       unitTitle: shortText,
       lessonDate: z.iso.date().nullable().default(null),
       periodCount: z.int().min(1).max(50).default(1),
+      objectives: lessonPart,
+      aids: lessonPart,
+      warmUp: lessonPart,
+      procedures: lessonPart,
+      assessment: lessonPart,
+      homework: lessonPart,
     })
     .prefault({}),
 });
@@ -130,5 +150,7 @@ export type DocumentRecord = z.output<typeof DocumentSchema>;
 /** How the document looks on paper. */
 export type DocumentLook = Pick<DocumentRecord, 'designKey' | 'pageSettings'>;
 export type DesignKey = DocumentRecord['designKey'];
+export type LessonPlanRecord = Extract<DocumentRecord, { kind: 'lessonPlan' }>;
+export type LessonParts = Pick<LessonPlanRecord['details'], LessonPartName>;
 export type DocumentKind = DocumentRecord['kind'];
 export type SubjectKey = (typeof SUBJECT_KEYS)[number];

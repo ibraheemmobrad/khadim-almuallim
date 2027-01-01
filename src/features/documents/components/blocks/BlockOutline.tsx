@@ -18,8 +18,14 @@ import { questionLabel } from '../../question-label';
 import { documentBlockList } from '../../repository';
 import { StoredImage } from './StoredImage';
 
+interface BlockOutlineProps {
+  documentId: string;
+  /** True when the document has its main content elsewhere, as lesson plans do. */
+  isExtra: boolean;
+}
+
 /** The document's blocks in order. Each one opens in its own screen. */
-export function BlockOutline({ documentId }: { documentId: string }) {
+export function BlockOutline({ documentId, isExtra }: BlockOutlineProps) {
   const blocks = useLiveQuery(() => documentBlockList(documentId), [documentId]);
   if (!blocks) return null;
   const numbers = questionNumbers(blocks);
@@ -27,12 +33,12 @@ export function BlockOutline({ documentId }: { documentId: string }) {
   return (
     <section aria-labelledby="content-heading">
       <h2 id="content-heading" className="mb-4 text-xl font-semibold">
-        {t('blocks.content')}
+        {t(isExtra ? 'lesson.extraContent' : 'blocks.content')}
       </h2>
       <QuestionOverview blocks={blocks} />
       {blocks.length === 0 ? (
         <p className="rounded-4xl border-2 border-dashed border-muted px-6 py-10 text-center text-muted">
-          {t('blocks.empty')}
+          {t(isExtra ? 'lesson.extraEmpty' : 'blocks.empty')}
         </p>
       ) : (
         <ol className="grid gap-2">
@@ -45,7 +51,7 @@ export function BlockOutline({ documentId }: { documentId: string }) {
       )}
       <Link
         to={`/documents/${documentId}/add`}
-        className={buttonClassName('primary', 'mt-5 w-full')}
+        className={buttonClassName(isExtra ? 'tonal' : 'primary', 'mt-5 w-full')}
       >
         {t('blocks.add')}
       </Link>

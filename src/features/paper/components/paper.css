@@ -387,6 +387,53 @@
   text-align: center;
 }
 
+/* One frame with a row for each part. The names form a column where there is room for it. */
+.paper-lesson {
+  border: var(--paper-rule) solid var(--paper-line);
+  border-radius: var(--paper-radius);
+  overflow: clip;
+}
+
+.paper .paper-part {
+  > :is(p, ul, ol) {
+    padding-block: 0.4em;
+    padding-inline-end: 0.9em;
+  }
+
+  > p {
+    padding-inline-start: 0.9em;
+  }
+
+  > :is(ul, ol) {
+    padding-inline-start: 2.2em;
+  }
+
+  /* The name of a part looks the same in every design, whatever its headings look like. */
+  > h3 {
+    display: block;
+    inline-size: auto;
+    margin: 0;
+    padding: 0.4em 0.9em;
+    border: 0;
+    border-radius: 0;
+    background: var(--paper-tint);
+    color: var(--paper-brand);
+    font-size: 1em;
+    line-height: inherit;
+    text-align: start;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+}
+
+/* The line belongs to the name and not to the row, whose tint would cover it at small sizes. */
+.paper .paper-part + .paper-part > h3 {
+  border-block-start: var(--paper-rule) solid var(--paper-line);
+}
+
 .paper-page-break {
   border-block-end: 2px dashed var(--paper-line);
 }
@@ -606,6 +653,21 @@
     /* Name, class and mark share the line. */
     &:has(> :nth-child(3)) {
       grid-template-columns: 2.4fr 1fr 1fr;
+    }
+  }
+
+  .paper .paper-part {
+    display: grid;
+    grid-template-columns: 8em 1fr;
+
+    > h3 {
+      /* It is as tall as its part, which may continue on the next page. */
+      break-inside: auto;
+      border-inline-end: var(--paper-rule) solid var(--paper-line);
+    }
+
+    + .paper-part > * {
+      border-block-start: var(--paper-rule) solid var(--paper-line);
     }
   }
 

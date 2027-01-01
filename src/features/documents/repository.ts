@@ -15,6 +15,7 @@ import {
   type DocumentLook,
   type DocumentRecord,
   type DraftRecord,
+  type LessonParts,
   type SectionRecord,
 } from '@/shared/lib/schema';
 import { storagePersistRequest } from '@/shared/lib/storage';
@@ -117,6 +118,17 @@ export async function documentLookUpdate(id: string, look: DocumentLook): Promis
     const stored = await requireRecord(db.documents, id);
     const updatedAt = new Date().toISOString();
     await db.documents.put(DocumentSchema.parse({ ...stored, designKey, pageSettings, updatedAt }));
+  });
+}
+
+/** Changes only the parts of the lesson, whatever else was saved in the meantime. */
+export async function lessonPartsUpdate(id: string, parts: LessonParts): Promise<void> {
+  await db.transaction('rw', db.documents, async () => {
+    const stored = await requireRecord(db.documents, id);
+    if (stored.kind !== 'lessonPlan') throw new Error(`Not a lesson plan: ${id}`);
+    const details = { ...stored.details, ...parts };
+    const updatedAt = new Date().toISOString();
+    await db.documents.put(DocumentSchema.parse({ ...stored, details, updatedAt }));
   });
 }
 

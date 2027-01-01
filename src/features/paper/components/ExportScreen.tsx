@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useRef } from 'react';
 import { Link } from 'react-router';
-import { WithDocument } from '@/features/documents';
+import { WithDocument, writtenLessonParts } from '@/features/documents';
 import { t } from '@/shared/lib/i18n';
 import type { DocumentRecord } from '@/shared/lib/schema';
 import { AnswerKeyIcon, buttonClassName, DesignIcon, ListRow, Screen } from '@/shared/ui';
@@ -23,7 +23,7 @@ function DocumentExport({ document }: { document: DocumentRecord }) {
     // Browsers suggest the document title as the PDF file name.
     <Screen title={t('paper.exportTitle')} documentTitle={document.title} backTo={documentPath}>
       {content &&
-        (paperBlocks(content.blocks).length === 0 ? (
+        (paperBlocks(content.blocks).length + writtenLessonParts(document).length === 0 ? (
           <>
             <p>{t('paper.empty')}</p>
             <Link to={documentPath} replace className={buttonClassName('primary')}>

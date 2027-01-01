@@ -48,6 +48,10 @@ export const router = createHashRouter([
         }),
       },
       {
+        path: 'documents/:documentId/lesson',
+        lazy: async () => ({ Component: (await import('@/features/documents')).LessonScreen }),
+      },
+      {
         path: 'documents/:documentId/export',
         lazy: async () => ({ Component: (await import('@/features/paper')).ExportScreen }),
       },

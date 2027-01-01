@@ -261,6 +261,28 @@
     "unusedAnswer": "This answer does not fit the question: {answer}",
     "added": "The questions were added. Count: {count}"
   },
+  "lesson": {
+    "title": "Lesson parts",
+    "hint": "Write what you need and leave the rest empty. Empty parts are not printed.",
+    "objectives": "Objectives",
+    "objectivesHint": "One objective per line; the app numbers them.",
+    "aids": "Teaching aids",
+    "aidsHint": "One per line.",
+    "warmUp": "Warm-up",
+    "warmUpHint": "How does the lesson begin?",
+    "procedures": "Procedures",
+    "proceduresHint": "The steps of the lesson, one per line.",
+    "assessment": "Assessment",
+    "assessmentHint": "How do you check that students understood?",
+    "homework": "Homework",
+    "homeworkHint": "What students do at home.",
+    "notStarted": "Start writing the objectives, procedures and the rest.",
+    "written": "Written: {count} of {total}",
+    "schedule": "Unit, date and periods",
+    "scheduleEmpty": "The unit and the date are not written yet.",
+    "extraContent": "Extra content",
+    "extraEmpty": "Optional. Add a table, a picture or questions; they print after the lesson parts."
+  },
   "settings": {
     "title": "Settings",
     "appearance": "Appearance",
@@ -413,7 +435,8 @@
     "noBlank": "The sentence has no blank. Write three dots in its place.",
     "incompletePairs": "Incomplete pairs: {count}",
     "noMarks": "Has no marks.",
-    "noPrompt": "The question text is missing."
+    "noPrompt": "The question text is missing.",
+    "lessonParts": "Lesson parts not written"
   },
   "design": {
     "title": "Paper design",

@@ -41,6 +41,8 @@ function NewDocument({ kind }: { kind: DocumentKind }) {
           onSave={async (input) => {
             const { id } = await documentCreate(input);
             await navigate(`/documents/${id}`, { replace: true });
+            // A lesson plan always has the same parts, so writing starts at once.
+            if (kind === 'lessonPlan') await navigate(`/documents/${id}/lesson`);
           }}
         />
       )}

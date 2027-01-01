@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { missingLessonParts } from '@/features/documents';
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
 import type { DocumentRecord } from '@/shared/lib/schema';
@@ -21,7 +22,8 @@ interface CheckCardProps {
 export function CheckCard({ document, content: { blocks, profile } }: CheckCardProps) {
   const issues = paperCheck(blocks, document.kind);
   const isLetterheadMissing = document.pageSettings.hasHeader && profile.schoolName === '';
-  const isClear = issues.length === 0 && !isLetterheadMissing;
+  const missingParts = missingLessonParts(document);
+  const isClear = issues.length === 0 && missingParts.length === 0 && !isLetterheadMissing;
 
   return (
     <section aria-labelledby="check-heading" className="card bg-surface print:hidden">
@@ -31,6 +33,16 @@ export function CheckCard({ document, content: { blocks, profile } }: CheckCardP
       <p className="text-muted">{t(isClear ? 'check.clear' : 'check.intro')}</p>
       {!isClear && (
         <ul className="mt-4 grid gap-2">
+          {missingParts.length > 0 && (
+            <li>
+              <Link to={`/documents/${document.id}/lesson`} className={ROW_CLASSES}>
+                <span className="block font-semibold">{t('check.lessonParts')}</span>{' '}
+                <span className="text-sm">
+                  {missingParts.map((name) => t(`lesson.${name}`)).join('، ')}
+                </span>
+              </Link>
+            </li>
+          )}
           {issues.map((issue) => (
             <li key={`${issue.blockId}-${issue.problem}`}>
               <Link

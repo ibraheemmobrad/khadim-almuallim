@@ -20,6 +20,7 @@ import {
 import { documentSummaryText } from '../document-text';
 import { documentDelete, documentDuplicate } from '../repository';
 import { BlockOutline } from './blocks/BlockOutline';
+import { LessonRows } from './LessonRows';
 import { WithDocument } from './WithDocument';
 
 export function DocumentScreen() {
@@ -96,7 +97,8 @@ function DocumentView({ document }: { document: DocumentRecord }) {
         {t('paper.open')}
       </Link>
       <StatusMessage status={status} />
-      <BlockOutline documentId={document.id} />
+      {document.kind === 'lessonPlan' && <LessonRows document={document} />}
+      <BlockOutline documentId={document.id} isExtra={document.kind === 'lessonPlan'} />
 
       {openDialog === 'options' && (
         <Dialog key="options" title={t('documents.options')} onClose={closeDialog}>

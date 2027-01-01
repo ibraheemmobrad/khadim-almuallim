@@ -9,6 +9,7 @@ import { pageRule, pageRuleApply } from '../paper-page';
 import { PaperAnswer } from './PaperAnswer';
 import { PaperBlockView } from './PaperBlockView';
 import { PaperHeader } from './PaperHeader';
+import { PaperLesson } from './PaperLesson';
 import { PaperQuestion } from './PaperQuestion';
 import './paper.css';
 
@@ -53,6 +54,7 @@ export function Paper({ document, content, isAnswerKey = false, ref }: PaperProp
         isAnswerKey={isAnswerKey}
         format={format}
       />
+      {!isAnswerKey && <PaperLesson document={document} />}
       {printed.map(({ id, content: blockContent, questionNumber }, index) => {
         if (!isQuestion(blockContent)) {
           return (

@@ -1,5 +1,6 @@
 import { base64ToBlob, blobToBase64 } from './base64';
 import { db, SCHEMA_VERSION } from './db';
+import { backupLessonPartsAdd } from './lesson-parts-migration';
 import {
   assetMetadataShape,
   BlockSchema,
@@ -62,6 +63,7 @@ export type BackupMigrations = Readonly<Record<number, (data: unknown) => unknow
 // Add an entry for version n together with db.version(n + 1).
 const BACKUP_MIGRATIONS: BackupMigrations = {
   1: (data) => (typeof data === 'object' ? { ...data, drafts: [] } : data),
+  2: backupLessonPartsAdd,
 };
 
 function hasCompleteRelations(data: {

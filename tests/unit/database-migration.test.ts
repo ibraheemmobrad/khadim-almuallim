@@ -4,7 +4,7 @@ import Dexie from 'dexie';
 import { expect, test } from 'vitest';
 import {
   documentBlockList,
-  documentList,
+  documentRead,
   draftRead,
   draftSave,
 } from '@/features/documents/repository';
@@ -20,7 +20,7 @@ const VERSION_1 = {
   profiles: 'id',
 };
 
-test('opening a version 1 database keeps its records and adds drafts', async () => {
+test('opening a version 1 database keeps and upgrades its records', async () => {
   const document = DocumentSchema.parse({ ...recordStampCreate(), kind: 'exam', title: 'امتحان' });
   const owner = { documentId: document.id, position: 0 };
   const section = SectionSchema.parse({ ...recordStampCreate(), ...owner, title: '' });
@@ -30,14 +30,28 @@ test('opening a version 1 database keeps its records and adds drafts', async () 
     sectionId: section.id,
     content: { type: 'essay', prompt: 'اشرح', modelAnswer: '', lineCount: 3, marks: 2 },
   });
+  const { details: fullDetails, ...planFields } = DocumentSchema.parse({
+    ...recordStampCreate(),
+    kind: 'lessonPlan',
+    title: 'درس',
+  });
+  // Lesson plans had only these details before version 3.
+  const oldPlan = {
+    ...planFields,
+    details: { unitTitle: 'وحدة', lessonDate: '2026-03-05', periodCount: 2 },
+  };
   const old = new Dexie(db.name);
   old.version(1).stores(VERSION_1);
-  await old.table('documents').add(document);
+  await old.table('documents').bulkAdd([document, oldPlan]);
   await old.table('sections').add(section);
   await old.table('blocks').add(block);
   old.close();
 
-  expect(await documentList()).toEqual([document]);
+  expect(await documentRead(document.id)).toEqual(document);
+  expect(await documentRead(oldPlan.id)).toEqual({
+    ...oldPlan,
+    details: { ...fullDetails, ...oldPlan.details },
+  });
   expect(await documentBlockList(document.id)).toEqual([block]);
   await draftSave(document.id, 'سؤال');
   expect(await draftRead(document.id)).toMatchObject({ text: 'سؤال' });

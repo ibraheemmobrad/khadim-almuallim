@@ -341,3 +341,21 @@ export function QuickEntryIcon() {
     </Icon>
   );
 }
+
+export function LessonPartsIcon() {
+  return (
+    <Icon>
+      <rect x="4" y="4" width="16" height="16" rx="2.5" />
+      <path d="M4 9.5h16M4 14.5h16M15 4v16" />
+    </Icon>
+  );
+}
+
+export function CalendarIcon() {
+  return (
+    <Icon>
+      <rect x="4" y="5.5" width="16" height="15" rx="2.5" />
+      <path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4" />
+    </Icon>
+  );
+}

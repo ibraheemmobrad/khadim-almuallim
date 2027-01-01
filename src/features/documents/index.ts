@@ -11,6 +11,8 @@ export { DocumentsScreen } from './components/DocumentsScreen';
 export { RecentDocuments } from './components/RecentDocuments';
 export { WithDocument } from './components/WithDocument';
 export { isBlankText, isEditableContent, type EditableContent } from './block-catalog';
+export { LessonScreen } from './components/LessonScreen';
+export { missingLessonParts, writtenLessonParts } from './lesson';
 export { documentSubjectText } from './document-text';
 export { documentAssetList, documentBlockList, documentLookUpdate } from './repository';
 export { questionNumbers } from './block-catalog';

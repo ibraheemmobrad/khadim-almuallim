@@ -19,6 +19,7 @@ import {
   draftRead,
   draftSave,
   imageBlockCreate,
+  lessonPartsUpdate,
   sectionCreate,
   sectionDelete,
   sectionList,
@@ -223,4 +224,29 @@ test('an emptied text and a deleted document leave no draft', async () => {
   await draftSave(exam.id, 'سؤال');
   await documentDelete(exam.id);
   expect(await db.drafts.count()).toBe(0);
+});
+
+test('saves the parts of a lesson without touching its other details', async () => {
+  const plan = await documentCreate({
+    kind: 'lessonPlan',
+    title: 'درس',
+    details: { unitTitle: 'الوحدة الأولى', homework: 'قديم' },
+  });
+  const parts = {
+    objectives: 'هدف',
+    aids: '',
+    warmUp: '',
+    procedures: 'خطوة',
+    assessment: '',
+    homework: '',
+  };
+  await lessonPartsUpdate(plan.id, parts);
+  expect((await documentRead(plan.id))?.details).toEqual({
+    unitTitle: 'الوحدة الأولى',
+    lessonDate: null,
+    periodCount: 1,
+    ...parts,
+  });
+  const { exam } = await examCreate();
+  await expect(lessonPartsUpdate(exam.id, parts)).rejects.toThrow('Not a lesson plan');
 });

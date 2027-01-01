@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import { lessonPartsAdd } from './lesson-parts-migration';
 import type {
   AssetRecord,
   BlockRecord,
@@ -9,7 +10,7 @@ import type {
 } from './schema';
 
 /** Also written into backup files. Raise it with every new db.version(n) or record shape change. */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 // The owner's other GitHub Pages sites share this origin, so the name must stay specific.
 export const db = new Dexie('khadim-almuallim') as Dexie & {
@@ -33,4 +34,11 @@ db.version(1).stores({
 // Version 2 adds a table and changes no stored record, so it needs no upgrade function.
 db.version(2).stores({
   drafts: 'id, &documentId',
+});
+
+// Version 3 adds the parts of the lesson to lesson plans.
+db.version(3).upgrade(async (transaction) => {
+  const documents = transaction.table<unknown, string>('documents');
+  const lessonPlans = await documents.where({ kind: 'lessonPlan' }).toArray();
+  await documents.bulkPut(lessonPlans.map(lessonPartsAdd));
 });
