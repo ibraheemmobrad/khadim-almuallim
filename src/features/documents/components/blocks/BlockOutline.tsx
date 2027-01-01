@@ -1,5 +1,4 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
@@ -12,33 +11,45 @@ import {
   questionNumbers,
   type EditableContent,
 } from '../../block-catalog';
-import { lastOpenedBlockRead, lastOpenedBlockSet } from '../../last-opened-block';
 import { isQuestion, marksTotal } from '../../question';
 import { questionLabel } from '../../question-label';
-import { documentBlockList } from '../../repository';
+import { blockList, documentBlockList } from '../../repository';
+import { useReturnFocus } from '../../useReturnFocus';
 import { StoredImage } from './StoredImage';
+import { addPath } from './useBlockInsert';
+
+const TEXT_KEYS = {
+  main: { heading: 'blocks.content', empty: 'blocks.empty' },
+  lesson: { heading: 'lesson.extraContent', empty: 'lesson.extraEmpty' },
+  chapter: { heading: 'book.chapterContent', empty: 'book.chapterEmpty' },
+} as const;
 
 interface BlockOutlineProps {
   documentId: string;
-  /** True when the document has its main content elsewhere, as lesson plans do. */
-  isExtra: boolean;
+  /** Limits the list to one chapter of a book. */
+  sectionId?: string;
+  /** What the blocks are to their document: all of it, an addition to a lesson, or a chapter. */
+  purpose: keyof typeof TEXT_KEYS;
 }
 
-/** The document's blocks in order. Each one opens in its own screen. */
-export function BlockOutline({ documentId, isExtra }: BlockOutlineProps) {
-  const blocks = useLiveQuery(() => documentBlockList(documentId), [documentId]);
+/** Blocks in order. Each one opens in its own screen. */
+export function BlockOutline({ documentId, sectionId, purpose }: BlockOutlineProps) {
+  const blocks = useLiveQuery(
+    () => (sectionId === undefined ? documentBlockList(documentId) : blockList(sectionId)),
+    [documentId, sectionId],
+  );
   if (!blocks) return null;
   const numbers = questionNumbers(blocks);
 
   return (
     <section aria-labelledby="content-heading">
       <h2 id="content-heading" className="mb-4 text-xl font-semibold">
-        {t(isExtra ? 'lesson.extraContent' : 'blocks.content')}
+        {t(TEXT_KEYS[purpose].heading)}
       </h2>
       <QuestionOverview blocks={blocks} />
       {blocks.length === 0 ? (
         <p className="rounded-4xl border-2 border-dashed border-muted px-6 py-10 text-center text-muted">
-          {t(isExtra ? 'lesson.extraEmpty' : 'blocks.empty')}
+          {t(TEXT_KEYS[purpose].empty)}
         </p>
       ) : (
         <ol className="grid gap-2">
@@ -50,8 +61,8 @@ export function BlockOutline({ documentId, isExtra }: BlockOutlineProps) {
         </ol>
       )}
       <Link
-        to={`/documents/${documentId}/add`}
-        className={buttonClassName(isExtra ? 'tonal' : 'primary', 'mt-5 w-full')}
+        to={addPath(documentId, sectionId === undefined ? {} : { in: sectionId })}
+        className={buttonClassName(purpose === 'lesson' ? 'tonal' : 'primary', 'mt-5 w-full')}
       >
         {t('blocks.add')}
       </Link>
@@ -85,14 +96,7 @@ interface BlockRowProps {
 }
 
 function BlockRow({ block: { id, documentId, content }, questionNumber }: BlockRowProps) {
-  const linkRef = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    if (lastOpenedBlockRead() !== id) return;
-    lastOpenedBlockSet(null);
-    linkRef.current?.focus();
-  }, [id]);
-
+  const linkRef = useReturnFocus(id);
   if (!isEditableContent(content)) return null;
   const BlockIcon = BLOCK_ICONS[content.type];
   const summary = blockSummaryText(content);

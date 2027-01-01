@@ -359,3 +359,20 @@ export function CalendarIcon() {
     </Icon>
   );
 }
+
+export function ChapterIcon() {
+  return (
+    <Icon>
+      <path d="M7 4h10.5A1.5 1.5 0 0 1 19 5.5v15l-6-3.5-6 3.5z" />
+    </Icon>
+  );
+}
+
+export function CoverIcon() {
+  return (
+    <Icon>
+      <rect x="5" y="3.5" width="14" height="17" rx="2" />
+      <path d="M9 8.5h6M10.5 12h3" />
+    </Icon>
+  );
+}

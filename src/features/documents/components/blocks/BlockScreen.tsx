@@ -21,15 +21,15 @@ import { isQuestion, similarQuestionCreate, type QuestionContent } from '../../q
 import {
   blockCreate,
   blockDelete,
+  blockList,
   blockMove,
   blockRead,
   blockUpdate,
-  documentBlockList,
-  type MoveDirection,
 } from '../../repository';
 import { useAutosave } from '../../useAutosave';
 import { AutosaveStatus } from './AutosaveStatus';
 import { BlockFields } from './BlockFields';
+import { PositionCard } from './PositionCard';
 import { addPath } from './useBlockInsert';
 
 export function BlockScreen() {
@@ -61,7 +61,7 @@ function BlockEditor({ block, initialContent }: BlockEditorProps) {
   const documentPath = `/documents/${documentId}`;
   const navigate = useNavigate();
   const closeScreen = useCloseScreen(documentPath);
-  const blocks = useLiveQuery(() => documentBlockList(documentId), [documentId]);
+  const blocks = useLiveQuery(() => blockList(block.sectionId), [block.sectionId]);
   const [content, setContent] = useState(initialContent);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const [status, setStatus] = useState<Status | null>(null);
@@ -82,20 +82,6 @@ function BlockEditor({ block, initialContent }: BlockEditorProps) {
       position: formatNumber(blockIndex + 1),
       count: formatNumber(count),
     });
-  }
-
-  async function handleMove(direction: MoveDirection): Promise<void> {
-    setStatus(null);
-    try {
-      if (!(await blockMove(id, direction))) return;
-      const movedIndex = direction === 'up' ? index - 1 : index + 1;
-      setStatus({
-        tone: 'success',
-        text: t('blocks.moved', { position: positionText(movedIndex) }),
-      });
-    } catch (error) {
-      setStatus({ tone: 'error', text: t(storageErrorMessageKey(error)) });
-    }
   }
 
   async function handleSimilarAdd(question: QuestionContent): Promise<void> {
@@ -145,7 +131,7 @@ function BlockEditor({ block, initialContent }: BlockEditorProps) {
           </Button>
         )}
         <Link
-          to={addPath(documentId, id)}
+          to={addPath(documentId, { after: id })}
           replace
           className={buttonClassName(isQuestion(content) ? 'tonal' : 'primary')}
         >
@@ -157,30 +143,12 @@ function BlockEditor({ block, initialContent }: BlockEditorProps) {
       </div>
 
       {blocks && index >= 0 && (
-        <section aria-labelledby="position-heading" className="card bg-surface">
-          <h2 id="position-heading" className="text-lg font-semibold">
-            {positionText(index)}
-          </h2>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <Button
-              variant="tonal"
-              aria-disabled={index === 0}
-              onClick={() => void handleMove('up')}
-              className="px-3 aria-disabled:opacity-60"
-            >
-              {t('blocks.moveUp')}
-            </Button>
-            <Button
-              variant="tonal"
-              aria-disabled={index === count - 1}
-              onClick={() => void handleMove('down')}
-              className="px-3 aria-disabled:opacity-60"
-            >
-              {t('blocks.moveDown')}
-            </Button>
-          </div>
-          <StatusMessage status={status} />
-        </section>
+        <PositionCard
+          index={index}
+          count={count}
+          positionText={positionText}
+          onMove={(direction) => blockMove(id, direction)}
+        />
       )}
 
       <Button
@@ -191,6 +159,7 @@ function BlockEditor({ block, initialContent }: BlockEditorProps) {
       >
         {t('blocks.delete')}
       </Button>
+      <StatusMessage status={status} />
 
       {isConfirmingDelete && (
         <Dialog

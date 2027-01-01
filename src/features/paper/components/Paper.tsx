@@ -1,24 +1,15 @@
-import { Fragment, useEffect, type Ref } from 'react';
-import { isQuestion, marksTotal } from '@/features/documents';
-import { t } from '@/shared/lib/i18n';
-import type { DocumentRecord } from '@/shared/lib/schema';
-import { answerKeyBlocks, instructedType, paperBlocks } from '../paper-blocks';
+import { useEffect, type ReactNode, type Ref } from 'react';
+import { marksTotal } from '@/features/documents';
+import type { DocumentRecord, ProfileRecord } from '@/shared/lib/schema';
+import { answerKeyBlocks, paperBlocks } from '../paper-blocks';
 import type { PaperContent } from '../paper-content';
 import { paperFormatCreate } from '../paper-format';
 import { pageRule, pageRuleApply } from '../paper-page';
-import { PaperAnswer } from './PaperAnswer';
-import { PaperBlockView } from './PaperBlockView';
+import { PaperBlockList } from './PaperBlockList';
+import { PaperBook } from './PaperBook';
 import { PaperHeader } from './PaperHeader';
 import { PaperLesson } from './PaperLesson';
-import { PaperQuestion } from './PaperQuestion';
 import './paper.css';
-
-const INSTRUCTION_KEYS = {
-  multipleChoice: 'questions.instructMultipleChoice',
-  trueFalse: 'questions.instructTrueFalse',
-  fillBlank: 'questions.instructFillBlank',
-  essay: 'questions.instructEssay',
-} as const;
 
 interface PaperProps {
   document: DocumentRecord;
@@ -38,14 +29,21 @@ export function Paper({ document, content, isAnswerKey = false, ref }: PaperProp
 
   useEffect(() => pageRuleApply(rule), [rule]);
 
+  if (document.kind === 'book') {
+    return (
+      <PaperSheet ref={ref} document={document} numeralSystem={numeralSystem}>
+        <PaperBook
+          document={document}
+          content={content}
+          format={format}
+          isAnswerKey={isAnswerKey}
+        />
+      </PaperSheet>
+    );
+  }
+
   return (
-    <article
-      ref={ref}
-      className="paper"
-      data-design={document.designKey}
-      data-font-scale={document.pageSettings.fontScale}
-      data-numerals={numeralSystem}
-    >
+    <PaperSheet ref={ref} document={document} numeralSystem={numeralSystem}>
       <PaperHeader
         document={document}
         profile={profile}
@@ -55,28 +53,32 @@ export function Paper({ document, content, isAnswerKey = false, ref }: PaperProp
         format={format}
       />
       {!isAnswerKey && <PaperLesson document={document} />}
-      {printed.map(({ id, content: blockContent, questionNumber }, index) => {
-        if (!isQuestion(blockContent)) {
-          return (
-            <PaperBlockView
-              key={id}
-              content={blockContent}
-              assetsById={assetsById}
-              format={format}
-            />
-          );
-        }
-        // Every printed question has a number: both come from the same list of written questions.
-        if (questionNumber === undefined) return null;
-        const QuestionView = isAnswerKey ? PaperAnswer : PaperQuestion;
-        const type = isAnswerKey ? null : instructedType(printed, index);
-        return (
-          <Fragment key={id}>
-            {type && <p className="paper-task">{t(INSTRUCTION_KEYS[type])}</p>}
-            <QuestionView id={id} number={questionNumber} content={blockContent} format={format} />
-          </Fragment>
-        );
-      })}
+      <PaperBlockList
+        blocks={printed}
+        assetsById={assetsById}
+        format={format}
+        isAnswerKey={isAnswerKey}
+      />
+    </PaperSheet>
+  );
+}
+
+interface PaperSheetProps extends Pick<PaperProps, 'document'> {
+  ref: Ref<HTMLElement> | undefined;
+  numeralSystem: ProfileRecord['numeralSystem'];
+  children: ReactNode;
+}
+
+function PaperSheet({ document, numeralSystem, ref, children }: PaperSheetProps) {
+  return (
+    <article
+      ref={ref}
+      className="paper"
+      data-design={document.designKey}
+      data-font-scale={document.pageSettings.fontScale}
+      data-numerals={numeralSystem}
+    >
+      {children}
     </article>
   );
 }

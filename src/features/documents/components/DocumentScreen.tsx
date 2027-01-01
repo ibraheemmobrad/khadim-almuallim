@@ -20,6 +20,7 @@ import {
 import { documentSummaryText } from '../document-text';
 import { documentDelete, documentDuplicate } from '../repository';
 import { BlockOutline } from './blocks/BlockOutline';
+import { ChapterList } from './ChapterList';
 import { LessonRows } from './LessonRows';
 import { WithDocument } from './WithDocument';
 
@@ -98,7 +99,14 @@ function DocumentView({ document }: { document: DocumentRecord }) {
       </Link>
       <StatusMessage status={status} />
       {document.kind === 'lessonPlan' && <LessonRows document={document} />}
-      <BlockOutline documentId={document.id} isExtra={document.kind === 'lessonPlan'} />
+      {document.kind === 'book' ? (
+        <ChapterList document={document} />
+      ) : (
+        <BlockOutline
+          documentId={document.id}
+          purpose={document.kind === 'lessonPlan' ? 'lesson' : 'main'}
+        />
+      )}
 
       {openDialog === 'options' && (
         <Dialog key="options" title={t('documents.options')} onClose={closeDialog}>

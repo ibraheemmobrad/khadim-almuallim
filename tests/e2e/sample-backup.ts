@@ -183,3 +183,57 @@ export async function sampleExportOpen(page: Page, backupText: string): Promise<
   await page.goto(`./#/documents/${SAMPLE_DOCUMENT_ID}/export`);
   await page.getByRole('button', { name: 'احفظ ملف PDF أو اطبع' }).waitFor();
 }
+
+/** A book of a preface, two written chapters and an empty one. */
+export function sampleBookBackup(
+  designKey: string,
+  prefaceContents: readonly object[] = [{ type: 'paragraph', text: 'هذا كتاب عن الكسور.' }],
+): string {
+  const backup = JSON.parse(sampleBackup({ designKey, contents: [] })) as {
+    data: { documents: object[]; sections: object[]; blocks: object[] };
+  };
+  const chapters = [
+    { title: 'المقدمة', contents: prefaceContents },
+    {
+      title: 'جمع الكسور',
+      contents: [
+        { type: 'heading', text: 'المقامات المتساوية', level: 1 },
+        { type: 'paragraph', text: 'نجمع البسط ونبقي المقام كما هو.' },
+        { type: 'callout', tone: 'note', title: 'تذكر', text: 'اختصر الناتج إن أمكن.' },
+      ],
+    },
+    {
+      title: 'طرح الكسور',
+      contents: [
+        { type: 'paragraph', text: 'نطرح البسط ونبقي المقام كما هو.' },
+        { type: 'trueFalse', statement: 'نطرح المقامات أيضًا.', isTrue: false, marks: 0 },
+      ],
+    },
+    { title: '', contents: [] },
+  ];
+  Object.assign(backup.data.documents[0] ?? {}, {
+    kind: 'book',
+    title: 'الكسور للمبتدئين',
+    subjectKey: 'mathematics',
+    details: {
+      subtitle: 'شرح وتدريبات',
+      authorName: 'تأليف أحمد السالم',
+      edition: 'الطبعة الأولى',
+    },
+  });
+  backup.data.sections = [];
+  for (const [position, { title, contents }] of chapters.entries()) {
+    const section = { ...STAMP, id: crypto.randomUUID(), documentId: SAMPLE_DOCUMENT_ID };
+    backup.data.sections.push({ ...section, title, position });
+    backup.data.blocks.push(
+      ...contents.map((content, blockPosition) => ({
+        ...section,
+        id: crypto.randomUUID(),
+        sectionId: section.id,
+        position: blockPosition,
+        content,
+      })),
+    );
+  }
+  return JSON.stringify(backup);
+}

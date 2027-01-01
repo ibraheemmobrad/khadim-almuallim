@@ -10,9 +10,15 @@ import type { AssetInput } from '../../repository';
 import type { BlockContent, BlockRecord } from '@/shared/lib/schema';
 
 const AFTER_PARAM = 'after';
+const IN_PARAM = 'in';
 
-export function addPath(documentId: string, afterBlockId: string): string {
-  return `/documents/${documentId}/add?${new URLSearchParams({ [AFTER_PARAM]: afterBlockId }).toString()}`;
+/** Address for adding after a block, at the end of a chapter, or at the end of the document. */
+export function addPath(
+  documentId: string,
+  place: { [AFTER_PARAM]: string } | { [IN_PARAM]: string } | Record<string, never>,
+): string {
+  const search = new URLSearchParams(place).toString();
+  return `/documents/${documentId}/add${search === '' ? '' : `?${search}`}`;
 }
 
 interface InsertTarget {
@@ -23,18 +29,21 @@ interface InsertTarget {
 
 async function insertTargetRead(
   documentId: string,
-  afterBlockId: string | null,
+  searchParams: URLSearchParams,
 ): Promise<InsertTarget> {
+  const afterBlockId = searchParams.get(AFTER_PARAM);
   const previousBlock = afterBlockId ? await blockRead(afterBlockId) : undefined;
   if (previousBlock) {
     return { sectionId: previousBlock.sectionId, position: previousBlock.position + 1 };
   }
-  const lastSection = (await sectionList(documentId)).at(-1);
-  if (!lastSection) throw new Error(`Document has no sections: ${documentId}`);
-  return { sectionId: lastSection.id, position: undefined };
+  const sections = await sectionList(documentId);
+  const chapterId = searchParams.get(IN_PARAM);
+  const section = sections.find(({ id }) => id === chapterId) ?? sections.at(-1);
+  if (!section) throw new Error(`Document has no sections: ${documentId}`);
+  return { sectionId: section.id, position: undefined };
 }
 
-/** Adds blocks after the one named in the address, or at the end of the document. */
+/** Adds blocks at the place named in the address. */
 export function useBlockInsert(documentId: string): {
   insertBlock: (content: BlockContent) => Promise<BlockRecord>;
   insertImage: (image: AssetInput, caption: string) => Promise<BlockRecord>;
@@ -42,21 +51,21 @@ export function useBlockInsert(documentId: string): {
   search: string;
 } {
   const [searchParams] = useSearchParams();
-  const afterBlockId = searchParams.get(AFTER_PARAM);
+  const search = searchParams.toString();
 
   return {
     insertBlock: async (content) => {
-      const { sectionId, position } = await insertTargetRead(documentId, afterBlockId);
+      const { sectionId, position } = await insertTargetRead(documentId, searchParams);
       return blockCreate(sectionId, content, position);
     },
     insertImage: async (image, caption) => {
-      const { sectionId, position } = await insertTargetRead(documentId, afterBlockId);
+      const { sectionId, position } = await insertTargetRead(documentId, searchParams);
       return imageBlockCreate(sectionId, image, caption, position);
     },
     insertDraft: async (contents) => {
-      const { sectionId, position } = await insertTargetRead(documentId, afterBlockId);
+      const { sectionId, position } = await insertTargetRead(documentId, searchParams);
       return draftBlocksCreate(sectionId, contents, position);
     },
-    search: afterBlockId ? `?${searchParams.toString()}` : '',
+    search: search === '' ? '' : `?${search}`,
   };
 }

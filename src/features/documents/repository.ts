@@ -197,6 +197,10 @@ export function sectionList(documentId: string): Promise<SectionRecord[]> {
   return db.sections.where({ documentId }).sortBy('position');
 }
 
+export function sectionRead(id: string): Promise<SectionRecord | undefined> {
+  return db.sections.get(id);
+}
+
 export async function sectionCreate(documentId: string, title: string): Promise<SectionRecord> {
   return db.transaction('rw', db.documents, db.sections, async () => {
     const section = SectionSchema.parse({

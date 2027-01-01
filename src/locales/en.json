@@ -283,6 +283,26 @@
     "extraContent": "Extra content",
     "extraEmpty": "Optional. Add a table, a picture or questions; they print after the lesson parts."
   },
+  "book": {
+    "cover": "Cover",
+    "coverEmpty": "Add the subtitle, the author and the edition.",
+    "chapters": "Chapters",
+    "chapterAdd": "Add a chapter",
+    "chapterNumber": "Chapter {number}",
+    "blockCount": "Items: {count}",
+    "chapterTitle": "Chapter title",
+    "chapterTitleHint": "The app adds the chapter number. Titles such as “المقدمة” and “الخاتمة” stay without one.",
+    "chapterContent": "Chapter content",
+    "chapterEmpty": "The chapter is empty. Add the first item to start writing.",
+    "chapterPosition": "Place: {position} of {count}",
+    "chapterDelete": "Delete the chapter",
+    "chapterDeleteTitle": "Delete this chapter?",
+    "chapterDeleteWarning": "“{chapter}” and everything in it will be deleted. This cannot be undone.",
+    "chapterDeleted": "The chapter was deleted.",
+    "chapterNotFound": "This chapter does not exist",
+    "contents": "Contents",
+    "topicSeparator": ", "
+  },
   "settings": {
     "title": "Settings",
     "appearance": "Appearance",
@@ -436,7 +456,9 @@
     "incompletePairs": "Incomplete pairs: {count}",
     "noMarks": "Has no marks.",
     "noPrompt": "The question text is missing.",
-    "lessonParts": "Lesson parts not written"
+    "lessonParts": "Lesson parts not written",
+    "emptyChapter": "An empty chapter; it will not be printed.",
+    "itemInChapter": "{chapter}, item {position}, {type}"
   },
   "design": {
     "title": "Paper design",

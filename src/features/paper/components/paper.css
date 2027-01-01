@@ -8,6 +8,8 @@
   --paper-header-ink: var(--paper-brand);
   --paper-radius: 0;
   --paper-rule: 1pt;
+  --paper-cover-background: var(--paper-header-background);
+  --paper-cover-border: 6pt double var(--paper-line);
 }
 
 [data-design='classic'] {
@@ -15,6 +17,7 @@
   --paper-brand: #6e2424;
   --paper-tint: #faf2e7;
   --paper-line: #b0906c;
+  --paper-cover-background: var(--paper-tint);
 }
 
 [data-design='modern'] {
@@ -25,6 +28,7 @@
   --paper-header-background: #15427e;
   --paper-header-ink: #fff;
   --paper-radius: 0.4em;
+  --paper-cover-border: 0;
 }
 
 [data-design='calm'] {
@@ -35,6 +39,7 @@
   --paper-header-background: #e5def6;
   --paper-header-ink: #3c3168;
   --paper-radius: 1em;
+  --paper-cover-border: 0;
 }
 
 [data-design='islamic'] {
@@ -42,6 +47,7 @@
   --paper-brand: #0e5a44;
   --paper-tint: #eef6f1;
   --paper-line: #bd9a48;
+  --paper-cover-background: var(--paper-tint);
 }
 
 [data-design='playful'] {
@@ -53,6 +59,7 @@
   --paper-header-ink: #4b2900;
   --paper-radius: 1.2em;
   --paper-rule: 1.5pt;
+  --paper-cover-border: 6pt dashed var(--paper-line);
 }
 
 [data-design='inkSaver'] {
@@ -61,6 +68,7 @@
   --paper-tint: transparent;
   --paper-line: #666;
   --paper-rule: 0.6pt;
+  --paper-cover-border: 1pt solid var(--paper-line);
 }
 
 [data-design='largePrint'] {
@@ -69,6 +77,7 @@
   --paper-tint: #fff;
   --paper-line: #000;
   --paper-rule: 2pt;
+  --paper-cover-border: 4pt solid #000;
 }
 
 .paper {
@@ -108,6 +117,10 @@
   }
 
   /* Each text takes its direction from its own language. */
+  [tabindex='-1']:focus {
+    outline-offset: 4px;
+  }
+
   :is(h2, h3, h4, p, figcaption) {
     unicode-bidi: plaintext;
   }
@@ -387,6 +400,117 @@
   text-align: center;
 }
 
+/* The cover of a book fills its page: A4 without the margins given in paper-page.ts. */
+.paper-cover {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  justify-content: space-between;
+  min-block-size: 30rem;
+  padding: 2em 1.5em;
+  border: var(--paper-cover-border);
+  border-radius: var(--paper-radius);
+  background: var(--paper-cover-background);
+  color: var(--paper-header-ink);
+  text-align: center;
+
+  h2 {
+    font-size: 2.6em;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .paper-logo {
+    block-size: 3cm;
+    margin: 0.6em auto 0;
+  }
+}
+
+.paper-cover-title::after {
+  content: '';
+  display: block;
+  inline-size: 7em;
+  margin: 1.2em auto 0;
+  border-block-end: 3pt solid;
+}
+
+.paper-cover-subtitle {
+  font-size: 1.5em;
+}
+
+.paper-cover-topics {
+  margin-block-start: 0.8em;
+  font-size: 1.25em;
+}
+
+.paper-cover-credits {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.paper-contents {
+  h2 {
+    margin-block-end: 0.6em;
+    color: var(--paper-brand);
+    font-size: 1.7em;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    gap: 0.5em;
+    align-items: baseline;
+    min-block-size: 44px;
+    padding-block: 0.3em;
+  }
+
+  [data-level='chapter'] {
+    color: var(--paper-brand);
+    font-weight: 700;
+  }
+
+  [data-level='heading'] {
+    padding-inline-start: 1.8em;
+  }
+}
+
+.paper-chapter > * + * {
+  margin-block-start: 0.7em;
+}
+
+.paper-chapter-title {
+  padding-block: 0.4em;
+  border-block-end: 2pt solid var(--paper-line);
+  color: var(--paper-brand);
+  font-size: 1.8em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.paper-chapter-number {
+  display: block;
+  font-size: 0.6em;
+}
+
+.paper-key-chapter {
+  > * + * {
+    margin-block-start: 0.7em;
+  }
+
+  h2 {
+    color: var(--paper-brand);
+    font-size: 1.4em;
+    font-weight: 700;
+  }
+}
+
 /* One frame with a row for each part. The names form a column where there is room for it. */
 .paper-lesson {
   border: var(--paper-rule) solid var(--paper-line);
@@ -490,8 +614,10 @@
 [data-design='islamic'] {
   .paper-header {
     border-block: 1.5pt solid var(--paper-line);
+  }
 
-    /* Two turned squares make the eight-pointed star. */
+  /* Two turned squares make the eight-pointed star. */
+  :is(.paper-header, .paper-cover-title) {
     &::before {
       content: '';
       display: block;
@@ -530,6 +656,9 @@
       flex: none;
       inline-size: 0.55em;
       block-size: 0.55em;
+
+      /* Room for the turned corner. Browsers shrink every page when one thing is too wide. */
+      margin-inline-start: 0.15em;
       background: var(--paper-line);
       rotate: 45deg;
     }
@@ -680,6 +809,7 @@
   }
 
   .paper {
+    h2,
     h3,
     h4,
     thead,
@@ -704,8 +834,60 @@
     }
   }
 
+  .paper-cover {
+    page: cover;
+    /* A little less than the page, because rounding up would add an empty one. */
+    block-size: 272mm;
+    min-block-size: 0;
+    padding: 18mm 12mm;
+  }
+
+  .paper-chapter {
+    break-before: page;
+  }
+
+  .paper-contents a {
+    min-block-size: 0;
+
+    /* Dots between the text and the page number. */
+    &[data-page]::before {
+      content: '';
+      flex: 1;
+      order: 1;
+      border-block-end: 1.5pt dotted var(--paper-line);
+    }
+
+    &[data-page]::after {
+      content: attr(data-page);
+      order: 2;
+    }
+  }
+
   .paper-page-break {
     border: 0;
     break-after: page;
+  }
+}
+
+/* The paper as page-numbers.ts measures it: one column for every page after the cover. */
+.paper[data-measuring] {
+  inline-size: var(--page-width);
+  block-size: var(--page-height);
+  columns: var(--page-width);
+  column-gap: 0;
+  column-fill: auto;
+
+  .paper-cover {
+    display: none;
+  }
+
+  .paper-page-break {
+    break-after: column;
+  }
+
+  /* A header repeated at the top of a page. */
+  tr[data-repeated] {
+    break-before: column;
+    break-after: avoid;
   }
 }

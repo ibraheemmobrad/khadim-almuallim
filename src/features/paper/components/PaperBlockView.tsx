@@ -3,10 +3,12 @@ import type { EditableContent, QuestionContent } from '@/features/documents';
 import type { AssetRecord } from '@/shared/lib/schema';
 import { BlobImage } from '@/shared/ui';
 import type { PaperFormat } from '../paper-format';
+import { paperTargetId } from '../paper-book';
 import { isLatinText } from '../text-direction';
 import { AnswerLines } from './AnswerLines';
 
 interface PaperBlockViewProps {
+  id: string;
   content: Exclude<EditableContent, QuestionContent>;
   assetsById: Map<string, AssetRecord>;
   format: PaperFormat;
@@ -19,10 +21,17 @@ const TONE_LABEL_KEYS = {
 } as const;
 
 /** One block as it appears on paper. */
-export function PaperBlockView({ content, assetsById, format }: PaperBlockViewProps) {
+export function PaperBlockView({ id, content, assetsById, format }: PaperBlockViewProps) {
   switch (content.type) {
     case 'heading':
-      return content.level === 1 ? <h3>{content.text}</h3> : <h4>{content.text}</h4>;
+      return content.level === 1 ? (
+        // The table of contents of a book leads here.
+        <h3 id={paperTargetId(id)} tabIndex={-1}>
+          {content.text}
+        </h3>
+      ) : (
+        <h4>{content.text}</h4>
+      );
     case 'paragraph':
       return <p className="paper-text">{content.text}</p>;
     case 'list': {

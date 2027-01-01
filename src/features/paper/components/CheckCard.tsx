@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
-import { missingLessonParts } from '@/features/documents';
+import { chapterLabel, chaptersOf, missingLessonParts } from '@/features/documents';
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
-import type { DocumentRecord } from '@/shared/lib/schema';
+import type { BlockRecord, DocumentRecord } from '@/shared/lib/schema';
 import { paperCheck, type PaperIssue } from '../paper-check';
 import type { PaperContent } from '../paper-content';
 
@@ -13,17 +13,42 @@ function issueText(issue: PaperIssue): string {
   return t(`check.${issue.problem}`, { count });
 }
 
+interface CheckGroup {
+  id: string;
+  /** Empty for documents without chapters. */
+  label: string;
+  blocks: BlockRecord[];
+  isEmpty: boolean;
+}
+
+/** Blocks are counted from the start of their chapter, as the editor counts them. */
+function checkGroups(document: DocumentRecord, { sections, blocks }: PaperContent): CheckGroup[] {
+  if (document.kind !== 'book') return [{ id: document.id, label: '', blocks, isEmpty: false }];
+  return chaptersOf(sections, blocks).map((chapter) => ({
+    id: chapter.id,
+    label: chapterLabel(chapter),
+    blocks: chapter.blocks,
+    isEmpty: chapter.blocks.length === 0,
+  }));
+}
+
 interface CheckCardProps {
   document: DocumentRecord;
   content: PaperContent;
 }
 
 /** Says in words what may be wrong on the paper. Each point opens the place to fix it. */
-export function CheckCard({ document, content: { blocks, profile } }: CheckCardProps) {
-  const issues = paperCheck(blocks, document.kind);
+export function CheckCard({ document, content }: CheckCardProps) {
+  const { profile } = content;
+  const groups = checkGroups(document, content);
+  const emptyChapters = groups.filter(({ isEmpty }) => isEmpty);
+  const issues = groups.flatMap(({ label, blocks }) =>
+    paperCheck(blocks, document.kind).map((issue) => ({ ...issue, chapter: label })),
+  );
   const isLetterheadMissing = document.pageSettings.hasHeader && profile.schoolName === '';
   const missingParts = missingLessonParts(document);
-  const isClear = issues.length === 0 && missingParts.length === 0 && !isLetterheadMissing;
+  const isClear =
+    issues.length + missingParts.length + emptyChapters.length === 0 && !isLetterheadMissing;
 
   return (
     <section aria-labelledby="check-heading" className="card bg-surface print:hidden">
@@ -43,6 +68,14 @@ export function CheckCard({ document, content: { blocks, profile } }: CheckCardP
               </Link>
             </li>
           )}
+          {emptyChapters.map(({ id, label }) => (
+            <li key={id}>
+              <Link to={`/documents/${document.id}/chapters/${id}`} className={ROW_CLASSES}>
+                <span className="block font-semibold">{label}</span>{' '}
+                <span className="text-sm">{t('check.emptyChapter')}</span>
+              </Link>
+            </li>
+          ))}
           {issues.map((issue) => (
             <li key={`${issue.blockId}-${issue.problem}`}>
               <Link
@@ -50,7 +83,8 @@ export function CheckCard({ document, content: { blocks, profile } }: CheckCardP
                 className={ROW_CLASSES}
               >
                 <span className="block font-semibold">
-                  {t('check.item', {
+                  {t(issue.chapter === '' ? 'check.item' : 'check.itemInChapter', {
+                    chapter: issue.chapter,
                     position: formatNumber(issue.blockNumber),
                     type: t(`blocks.${issue.blockType}`),
                   })}

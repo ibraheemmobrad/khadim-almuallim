@@ -283,6 +283,26 @@
     "extraContent": "محتوى إضافي",
     "extraEmpty": "اختياري. أضف جدولًا أو صورة أو أسئلة، وتُطبع بعد عناصر الدرس."
   },
+  "book": {
+    "cover": "الغلاف",
+    "coverEmpty": "أضف العنوان الفرعي واسم المؤلف والطبعة.",
+    "chapters": "الفصول",
+    "chapterAdd": "أضف فصلًا",
+    "chapterNumber": "الفصل {number}",
+    "blockCount": "عدد العناصر: {count}",
+    "chapterTitle": "عنوان الفصل",
+    "chapterTitleHint": "يضيف التطبيق رقم الفصل. والعناوين مثل «المقدمة» و«الخاتمة» تبقى بلا رقم.",
+    "chapterContent": "محتوى الفصل",
+    "chapterEmpty": "الفصل فارغ. أضف أول عنصر لتبدأ الكتابة.",
+    "chapterPosition": "الترتيب: {position} من {count}",
+    "chapterDelete": "احذف الفصل",
+    "chapterDeleteTitle": "حذف هذا الفصل؟",
+    "chapterDeleteWarning": "سيُحذف «{chapter}» مع كل ما فيه. لا يمكن التراجع.",
+    "chapterDeleted": "حُذف الفصل.",
+    "chapterNotFound": "هذا الفصل غير موجود",
+    "contents": "المحتويات",
+    "topicSeparator": "، "
+  },
   "settings": {
     "title": "الإعدادات",
     "appearance": "المظهر",
@@ -436,7 +456,9 @@
     "incompletePairs": "أزواج ناقصة: {count}",
     "noMarks": "بلا درجة.",
     "noPrompt": "نص السؤال غير مكتوب.",
-    "lessonParts": "عناصر من الدرس لم تُكتب"
+    "lessonParts": "عناصر من الدرس لم تُكتب",
+    "emptyChapter": "فصل فارغ، ولن يُطبع.",
+    "itemInChapter": "{chapter}، العنصر {position}، {type}"
   },
   "design": {
     "title": "تصميم الورقة",

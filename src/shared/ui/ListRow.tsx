@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { Link } from 'react-router';
 import { ForwardIcon } from './icons';
 
@@ -8,13 +8,15 @@ interface ListRowProps {
   title: string;
   description: string;
   className?: string;
+  ref?: Ref<HTMLAnchorElement>;
 }
 
 /** A list item that opens another screen. Use inside ul or ol. */
-export function ListRow({ to, icon, title, description, className = '' }: ListRowProps) {
+export function ListRow({ to, icon, title, description, className = '', ref }: ListRowProps) {
   return (
     <li>
       <Link
+        ref={ref}
         to={to}
         className={`pressable flex min-h-18 items-center gap-4 rounded-3xl px-4 py-3 ${className}`}
       >
