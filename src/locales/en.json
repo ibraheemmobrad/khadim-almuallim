@@ -1,22 +1,49 @@
 {
   "app": {
     "name": "Khadim Al-Muallim",
-    "tagline": "You write the lesson. We make the page beautiful.",
-    "version": "Version {version}"
+    "tagline": "You write the lesson. We make the page beautiful."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "settings": "Settings",
+    "back": "Back"
   },
   "home": {
-    "trialTitle": "First trial version",
-    "trialIntro": "Try these three steps on your phone before the rest of the app is built.",
-    "stepInstall": "Install the app from the Chrome menu, then open it from the home screen.",
-    "stepOffline": "Turn the internet off, reopen the app and check that it works.",
-    "stepPrint": "Open the trial paper and save it as a PDF file.",
-    "openTrial": "Open the trial paper"
+    "createTitle": "Welcome",
+    "createIntro": "This is the foundation version. Creating lesson plans, exams and books arrives in the next phases.",
+    "openTrial": "Try saving a PDF paper"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "themeSystem": "Same as device",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "about": "About the app",
+    "offlineLabel": "Working offline",
+    "offlineReady": "Ready",
+    "offlinePending": "Not ready yet. Keep the app open with internet for a moment.",
+    "versionLabel": "Version"
+  },
+  "install": {
+    "title": "Install the app on your phone",
+    "description": "It opens from the home screen and works offline.",
+    "button": "Install app",
+    "iosStepShare": "Press the Share button in Safari.",
+    "iosStepAdd": "Choose “Add to Home Screen”.",
+    "iosStepConfirm": "Press “Add”.",
+    "done": "Installed. Open Khadim Al-Muallim from the home screen."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "Reload the app to continue.",
+    "reload": "Reload"
   },
   "printTrial": {
     "title": "Trial paper",
     "help": "The button opens the print window. Choose “Save as PDF” from the printer list, then the save button.",
     "print": "Save PDF or print",
-    "back": "Back",
     "preview": "Paper preview",
     "fileName": "Trial science exam"
   },
@@ -24,7 +51,8 @@
     "updateAvailable": "A new version is available.",
     "update": "Update now",
     "offlineReady": "The app is ready to work offline.",
-    "dismiss": "OK"
+    "dismiss": "OK",
+    "later": "Later"
   },
   "sampleExam": {
     "title": "Science exam",

@@ -51,33 +51,27 @@
 
 :root {
   color-scheme: light dark;
-  --background: #f4f8f4;
-  --surface: #e4efe7;
-  --ink: #15201b;
-  --muted: #44554c;
-  --primary: #1f7a5c;
-  --on-primary: #ffffff;
-  --primary-strong: #14563f;
-  --tonal: #c5e7d5;
-  --on-tonal: #0b3a29;
-  --accent: #ffd492;
-  --on-accent: #4b2e00;
+  --background: light-dark(#f4f8f4, #0e1512);
+  --surface: light-dark(#e4efe7, #1b2621);
+  --ink: light-dark(#15201b, #e6eee9);
+  --muted: light-dark(#44554c, #b3c3ba);
+  --primary: light-dark(#1f7a5c, #8ed8b7);
+  --on-primary: light-dark(#ffffff, #00382a);
+  --primary-strong: light-dark(#14563f, #a9ecce);
+  --tonal: light-dark(#c5e7d5, #1f4d3b);
+  --on-tonal: light-dark(#0b3a29, #c8f3dd);
+  --accent: light-dark(#ffd492, #5f3f0a);
+  --on-accent: light-dark(#4b2e00, #ffddae);
+  --tab-bar-height: 5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0e1512;
-    --surface: #1b2621;
-    --ink: #e6eee9;
-    --muted: #b3c3ba;
-    --primary: #8ed8b7;
-    --on-primary: #00382a;
-    --primary-strong: #a9ecce;
-    --tonal: #1f4d3b;
-    --on-tonal: #c8f3dd;
-    --accent: #5f3f0a;
-    --on-accent: #ffddae;
-  }
+/* Manual override from Settings. Without it the device decides. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -116,6 +110,11 @@
 }
 
 @layer components {
+  .card {
+    padding: 1.5rem;
+    border-radius: 2rem;
+  }
+
   .screen {
     display: flex;
     flex-direction: column;
@@ -127,11 +126,63 @@
     padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
+  .screen-with-tabs {
+    padding-block-end: calc(var(--tab-bar-height) + 1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .tab-bar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    padding-block-end: env(safe-area-inset-bottom);
+    background: var(--surface);
+  }
+
+  .tab {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    max-inline-size: 12rem;
+    min-block-size: var(--tab-bar-height);
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .tab:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .tab-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 4rem;
+    block-size: 2rem;
+    border-radius: 999px;
+    transition: background-color 180ms;
+  }
+
+  .tab[aria-current='page'] {
+    color: var(--ink);
+    font-weight: 700;
+
+    .tab-icon {
+      background: var(--tonal);
+      color: var(--on-tonal);
+    }
+  }
+
   .snackbar {
     position: fixed;
     inset-inline: 1rem;
-    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
-    z-index: 10;
+    inset-block-end: calc(var(--tab-bar-height) + 1rem + env(safe-area-inset-bottom));
+    z-index: 20;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -160,8 +211,15 @@
   }
 }
 
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pressable {
+  .pressable,
+  .tab-icon {
     transition: none;
   }
 
@@ -173,7 +231,8 @@
 }
 
 @media print {
-  :root {
+  :root,
+  :root[data-theme] {
     color-scheme: light;
     --background: #ffffff;
   }

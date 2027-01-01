@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
-import { UpdatePrompt } from '@/shared/pwa';
+import { PwaProvider, UpdatePrompt } from '@/shared/pwa';
 
 const serviceWorker = vi.hoisted(() => ({
   needRefresh: false,
@@ -18,6 +18,14 @@ vi.mock('virtual:pwa-register/react', () => ({
   }),
 }));
 
+function renderPrompt() {
+  return render(
+    <PwaProvider>
+      <UpdatePrompt />
+    </PwaProvider>,
+  );
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   serviceWorker.needRefresh = false;
@@ -25,13 +33,13 @@ beforeEach(() => {
 });
 
 test('keeps an empty live region when there is nothing to announce', () => {
-  render(<UpdatePrompt />);
+  renderPrompt();
   expect(screen.getByRole('status')).toBeEmptyDOMElement();
 });
 
 test('updates only after the user presses the button', async () => {
   serviceWorker.needRefresh = true;
-  render(<UpdatePrompt />);
+  renderPrompt();
   expect(screen.getByRole('status')).toHaveTextContent('يتوفر إصدار جديد');
   expect(serviceWorker.updateServiceWorker).not.toHaveBeenCalled();
 
@@ -39,9 +47,17 @@ test('updates only after the user presses the button', async () => {
   expect(serviceWorker.updateServiceWorker).toHaveBeenCalledWith(true);
 });
 
+test('lets the user postpone an update', async () => {
+  serviceWorker.needRefresh = true;
+  renderPrompt();
+  await userEvent.click(screen.getByRole('button', { name: 'لاحقًا' }));
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  expect(serviceWorker.updateServiceWorker).not.toHaveBeenCalled();
+});
+
 test('announces offline readiness and lets the user dismiss it', async () => {
   serviceWorker.offlineReady = true;
-  render(<UpdatePrompt />);
+  renderPrompt();
   expect(screen.getByRole('status')).toHaveTextContent('جاهز للعمل بلا إنترنت');
 
   await userEvent.click(screen.getByRole('button', { name: 'حسنًا' }));

@@ -1,4 +1,4 @@
-export type ButtonVariant = 'primary' | 'tonal';
+export type ButtonVariant = 'primary' | 'tonal' | 'onDark';
 
 const BASE_CLASSES =
   'pressable inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-7 py-3 text-center text-lg font-semibold';
@@ -6,6 +6,7 @@ const BASE_CLASSES =
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-on-primary',
   tonal: 'bg-tonal text-on-tonal',
+  onDark: 'bg-transparent text-inherit',
 };
 
 /** Shared with links that should look like buttons. */

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const SCREENS = [
   { name: 'home', path: './' },
+  { name: 'settings', path: './#/settings' },
   { name: 'print trial', path: './#/print-trial' },
 ];
 
@@ -25,7 +26,7 @@ for (const { name, path } of SCREENS) {
     const contentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(contentWidth).toBeLessThanOrEqual(320);
 
-    for (const control of await page.locator('a, button').all()) {
+    for (const control of await page.locator('a, button, label').all()) {
       const box = await control.boundingBox();
       expect(box?.height).toBeGreaterThanOrEqual(44);
       expect(box?.width).toBeGreaterThanOrEqual(44);
@@ -35,7 +36,7 @@ for (const { name, path } of SCREENS) {
 
 test('moves focus to the title when the screen changes', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'افتح الورقة التجريبية' }).click();
+  await page.getByRole('link', { name: 'جرّب حفظ ورقة PDF' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'ورقة تجريبية' })).toBeFocused();
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1, name: 'خادم المعلم' })).toBeFocused();
