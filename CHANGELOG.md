@@ -4,6 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.11.0]
+
+### Added
+
+- Quran ayahs, chosen by surah and ayah numbers from the bundled text of the Tanzil Project.
+- Equations written in words or signs, one on each line, drawn as in textbooks and read aloud in
+  words. The editor shows how each one was understood.
+- Poetry in verses of two halves.
+- The check before printing finds unfinished equations and verses with one half.
+
+### Fixed
+
+- The first visit works offline at once, without opening the app again.
+
 ## [0.10.0]
 
 ### Added

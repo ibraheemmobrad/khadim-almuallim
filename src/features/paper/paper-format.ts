@@ -8,6 +8,7 @@ export interface PaperFormat {
   /** Takes a day such as 2026-03-05, without a time. */
   date: (isoDay: string) => string;
   minutes: (count: number) => string;
+  numeralSystem: ProfileRecord['numeralSystem'];
 }
 
 /** Formats numbers and dates for paper, as the teacher chose in the profile. */
@@ -45,5 +46,6 @@ export function paperFormatCreate({
     number: (value) => numberFormat.format(value),
     date: dateText,
     minutes: (count) => minuteFormat.format(count),
+    numeralSystem,
   };
 }

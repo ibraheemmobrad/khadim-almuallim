@@ -1,5 +1,5 @@
 import type { BlockContent } from '@/shared/lib/schema';
-import { comparableText } from './arabic-pattern';
+import { comparableText } from '@/shared/lib/arabic-pattern';
 import { blankCount, type QuestionContent, type QuestionType } from './question';
 import {
   answerRead,

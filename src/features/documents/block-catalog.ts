@@ -5,6 +5,7 @@ import type { BlockContent, BlockRecord } from '@/shared/lib/schema';
 import {
   AnswerSpaceIcon,
   CalloutIcon,
+  EquationIcon,
   EssayIcon,
   FillBlankIcon,
   HeadingIcon,
@@ -16,13 +17,16 @@ import {
   PageBreakIcon,
   ParagraphIcon,
   PassageIcon,
+  PoetryIcon,
+  QuranIcon,
   TableIcon,
   TrueFalseIcon,
 } from '@/shared/ui';
+import { ayahRangeText } from '@/features/quran';
 import { isQuestion, QUESTION_TYPES } from './question';
 import { tableColumnCount } from './table';
 
-/** Block types that have an editor. Subject types join in later versions. */
+/** Block types that have an editor. */
 export const GENERAL_TYPES = [
   'paragraph',
   'heading',
@@ -40,7 +44,15 @@ export const EXERCISE_TYPES = [
   'passage',
 ] as const satisfies BlockContent['type'][];
 
-export const BLOCK_TYPES = [...GENERAL_TYPES, ...EXERCISE_TYPES] as const;
+export const SUBJECT_TYPES = [
+  'quranVerses',
+  'equation',
+  'poetry',
+] as const satisfies BlockContent['type'][];
+
+export const BLOCK_TYPES = [...GENERAL_TYPES, ...EXERCISE_TYPES, ...SUBJECT_TYPES] as const;
+
+export type SubjectType = (typeof SUBJECT_TYPES)[number];
 
 export type BlockType = (typeof BLOCK_TYPES)[number];
 export type EditableContent = Extract<BlockContent, { type: BlockType }>;
@@ -61,6 +73,9 @@ export const BLOCK_ICONS: Record<BlockType, ComponentType> = {
   ordering: OrderingIcon,
   essay: EssayIcon,
   passage: PassageIcon,
+  quranVerses: QuranIcon,
+  equation: EquationIcon,
+  poetry: PoetryIcon,
 };
 
 /** Content of a new block. Images are missing because they need a file and a description first. */
@@ -103,6 +118,9 @@ export const NEW_CONTENT: {
   ordering: { type: 'ordering', prompt: '', items: [], marks: 0 },
   essay: { type: 'essay', prompt: '', modelAnswer: '', lineCount: 4, marks: 0 },
   passage: { type: 'passage', title: '', text: '' },
+  quranVerses: { type: 'quranVerses', surahNumber: 1, firstAyah: 1, lastAyah: 1 },
+  equation: { type: 'equation', notation: 'mathematics', expression: '' },
+  poetry: { type: 'poetry', poet: '', verses: [] },
 };
 
 export function isEditableContent(content: BlockContent): content is EditableContent {
@@ -170,5 +188,11 @@ export function blockSummaryText(content: EditableContent): string {
       return content.prompt.trim();
     case 'passage':
       return joinTexts([content.title, content.text]);
+    case 'quranVerses':
+      return ayahRangeText(content);
+    case 'equation':
+      return content.expression.trim();
+    case 'poetry':
+      return joinTexts(content.verses.flatMap((verse) => Object.values(verse)));
   }
 }

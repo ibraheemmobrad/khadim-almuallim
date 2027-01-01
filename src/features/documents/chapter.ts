@@ -1,7 +1,7 @@
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
 import type { BlockRecord, SectionRecord } from '@/shared/lib/schema';
-import { anyWord } from './arabic-pattern';
+import { anyWord } from '@/shared/lib/arabic-pattern';
 
 /** A section of a book, with its place among the numbered chapters. */
 export interface Chapter {

@@ -21,7 +21,7 @@ interface PaperProps {
 
 /** The printed document. On screen it is a preview that reflows to the width of the phone. */
 export function Paper({ document, content, isAnswerKey = false, ref }: PaperProps) {
-  const { blocks, assetsById, profile, logo } = content;
+  const { blocks, assetsById, quran, profile, logo } = content;
   const { numeralSystem } = profile;
   const rule = pageRule({ ...document, numeralSystem });
   const format = paperFormatCreate(profile);
@@ -56,6 +56,7 @@ export function Paper({ document, content, isAnswerKey = false, ref }: PaperProp
       <PaperBlockList
         blocks={printed}
         assetsById={assetsById}
+        quran={quran}
         format={format}
         isAnswerKey={isAnswerKey}
       />

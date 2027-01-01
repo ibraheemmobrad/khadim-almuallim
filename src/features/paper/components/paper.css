@@ -400,6 +400,37 @@
   text-align: center;
 }
 
+.paper-quran {
+  padding: 0.6em 1em;
+  border-block: var(--paper-rule) solid var(--paper-line);
+  background: var(--paper-tint);
+
+  figcaption {
+    color: var(--paper-brand);
+    text-align: end;
+  }
+}
+
+.paper-poetry {
+  font-size: 1.1em;
+
+  > p {
+    display: grid;
+    column-gap: 2.5em;
+  }
+
+  > p > :last-child {
+    padding-inline-start: 2em;
+  }
+
+  figcaption {
+    margin-block-start: 0.3em;
+    color: var(--paper-brand);
+    font-weight: 700;
+    text-align: end;
+  }
+}
+
 /* The cover of a book fills its page: A4 without the margins given in paper-page.ts. */
 .paper-cover {
   display: flex;
@@ -797,6 +828,35 @@
 
     + .paper-part > * {
       border-block-start: var(--paper-rule) solid var(--paper-line);
+    }
+  }
+
+  /* Both halves of a verse are as wide as their column, as poems are written. */
+  .paper-poetry > p {
+    grid-template-columns: 1fr 1fr;
+    break-inside: avoid;
+    padding-inline: 9%;
+    text-align-last: justify;
+
+    > :last-child {
+      padding: 0;
+    }
+  }
+
+  .paper-poetry figcaption {
+    padding-inline: 9%;
+  }
+
+  /* A long quotation may continue on the next page, but not with its first or last line alone. */
+  .paper .paper-quran[data-long] {
+    break-inside: auto;
+
+    .quran-basmala {
+      break-after: avoid;
+    }
+
+    figcaption {
+      break-before: avoid;
     }
   }
 

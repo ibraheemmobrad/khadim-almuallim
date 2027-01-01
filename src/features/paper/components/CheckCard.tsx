@@ -47,8 +47,11 @@ export function CheckCard({ document, content }: CheckCardProps) {
   );
   const isLetterheadMissing = document.pageSettings.hasHeader && profile.schoolName === '';
   const missingParts = missingLessonParts(document);
+  const isQuranMissing = content.quran === null;
   const isClear =
-    issues.length + missingParts.length + emptyChapters.length === 0 && !isLetterheadMissing;
+    issues.length + missingParts.length + emptyChapters.length === 0 &&
+    !isLetterheadMissing &&
+    !isQuranMissing;
 
   return (
     <section aria-labelledby="check-heading" className="card bg-surface print:hidden">
@@ -58,6 +61,9 @@ export function CheckCard({ document, content }: CheckCardProps) {
       <p className="text-muted">{t(isClear ? 'check.clear' : 'check.intro')}</p>
       {!isClear && (
         <ul className="mt-4 grid gap-2">
+          {isQuranMissing && (
+            <li className="rounded-3xl bg-background px-4 py-3">{t('quran.loadFailed')}</li>
+          )}
           {missingParts.length > 0 && (
             <li>
               <Link to={`/documents/${document.id}/lesson`} className={ROW_CLASSES}>

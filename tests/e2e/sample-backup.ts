@@ -237,3 +237,35 @@ export function sampleBookBackup(
   }
   return JSON.stringify(backup);
 }
+
+/** Everything that serves one subject: ayahs, equations and verses. */
+export const SUBJECT_CONTENTS = [
+  { type: 'heading', text: 'آيات للتلاوة', level: 1 },
+  { type: 'quranVerses', surahNumber: 2, firstAyah: 255, lastAyah: 256 },
+  { type: 'quranVerses', surahNumber: 112, firstAyah: 1, lastAyah: 4 },
+  { type: 'heading', text: 'معادلات', level: 1 },
+  {
+    type: 'equation',
+    notation: 'mathematics',
+    expression: [
+      'س تربيع زائد ٣ على ٤ يساوي ١٢',
+      'س = (−ب ± √(ب² − 4 أ ج)) / (2 أ)',
+      'الجذر التكعيبي ٨ أصغر من ٣',
+      '٢ × ((١/٢) + (١/٤)) = ١٫٥',
+    ].join('\n'),
+  },
+  {
+    type: 'equation',
+    notation: 'mathematics',
+    expression: 'x = (−b ± √(b² − 4 a c)) / (2 a)\n(x + 1)^2 >= 10 أس ناقص ٣',
+  },
+  { type: 'heading', text: 'من شعر المتنبي', level: 1 },
+  {
+    type: 'poetry',
+    poet: 'المتنبي',
+    verses: [
+      { firstHalf: 'على قدر أهل العزم تأتي العزائم', secondHalf: 'وتأتي على قدر الكرام المكارم' },
+      { firstHalf: 'وتعظم في عين الصغير صغارها', secondHalf: 'وتصغر في عين العظيم العظائم' },
+    ],
+  },
+];

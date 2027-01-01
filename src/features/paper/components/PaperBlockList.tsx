@@ -3,6 +3,7 @@ import { isQuestion } from '@/features/documents';
 import { t } from '@/shared/lib/i18n';
 import type { AssetRecord } from '@/shared/lib/schema';
 import { instructedType, type PaperBlock } from '../paper-blocks';
+import type { PaperContent } from '../paper-content';
 import type { PaperFormat } from '../paper-format';
 import { PaperAnswer } from './PaperAnswer';
 import { PaperBlockView } from './PaperBlockView';
@@ -18,12 +19,19 @@ const INSTRUCTION_KEYS = {
 interface PaperBlockListProps {
   blocks: PaperBlock[];
   assetsById: Map<string, AssetRecord>;
+  quran: PaperContent['quran'];
   format: PaperFormat;
   isAnswerKey: boolean;
 }
 
 /** Blocks one after another, with the instructions that the app writes above questions. */
-export function PaperBlockList({ blocks, assetsById, format, isAnswerKey }: PaperBlockListProps) {
+export function PaperBlockList({
+  blocks,
+  assetsById,
+  quran,
+  format,
+  isAnswerKey,
+}: PaperBlockListProps) {
   return blocks.map(({ id, content: blockContent, questionNumber }, index) => {
     if (!isQuestion(blockContent)) {
       return (
@@ -32,6 +40,7 @@ export function PaperBlockList({ blocks, assetsById, format, isAnswerKey }: Pape
           id={id}
           content={blockContent}
           assetsById={assetsById}
+          quran={quran}
           format={format}
         />
       );

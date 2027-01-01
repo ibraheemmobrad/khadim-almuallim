@@ -6,6 +6,7 @@ import {
   type EditableContent,
   type QuestionContent,
 } from '@/features/documents';
+import { mathParse } from '@/features/math';
 import type { BlockRecord, DocumentKind } from '@/shared/lib/schema';
 import { paperBlocks } from './paper-blocks';
 
@@ -18,10 +19,12 @@ type PaperProblem =
         | 'noAnswer'
         | 'noBlank'
         | 'fewItems'
-        | 'noMarks';
+        | 'noMarks'
+        | 'incompleteEquation';
     }
   | {
-      problem: 'emptyCells' | 'emptyOptions' | 'missingAnswers' | 'incompletePairs';
+      problem:
+        'emptyCells' | 'incompleteVerses' | 'emptyOptions' | 'missingAnswers' | 'incompletePairs';
       count: number;
     };
 
@@ -93,6 +96,14 @@ function blockProblems(content: EditableContent, documentKind: DocumentKind): Pa
   if (content.type === 'table') {
     const count = emptyCount(content.rows.flat());
     return count > 0 ? [{ problem: 'emptyCells', count }] : [];
+  }
+  if (content.type === 'poetry') {
+    const count = content.verses.filter(({ secondHalf }) => secondHalf.trim() === '').length;
+    return count > 0 ? [{ problem: 'incompleteVerses', count }] : [];
+  }
+  if (content.type === 'equation') {
+    const isComplete = mathParse(content.expression).every((line) => line.isComplete);
+    return isComplete ? [] : [{ problem: 'incompleteEquation' }];
   }
   if (!isQuestion(content)) return [];
   const problems = answerProblems(content);

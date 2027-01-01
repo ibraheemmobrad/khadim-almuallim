@@ -5,6 +5,7 @@ import type { BlockFieldsProps, ContentOf } from './block-fields-props';
 import { ImageFields } from './ImageFields';
 import { LineCountField } from './LineCountField';
 import { QuestionFields } from './QuestionFields';
+import { SubjectFields } from './SubjectFields';
 import { TableFields } from './TableFields';
 
 /** The fields for writing one block, by its type. */
@@ -45,6 +46,10 @@ export function BlockFields({ content, onChange }: BlockFieldsProps<EditableCont
       return <p>{t('blocks.pageBreakHelp')}</p>;
     case 'passage':
       return <PassageFields content={content} onChange={onChange} />;
+    case 'quranVerses':
+    case 'equation':
+    case 'poetry':
+      return <SubjectFields content={content} onChange={onChange} />;
     default:
       return <QuestionFields content={content} onChange={onChange} />;
   }

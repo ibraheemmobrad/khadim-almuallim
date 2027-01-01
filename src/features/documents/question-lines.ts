@@ -1,5 +1,5 @@
 import { decimalNumberParse } from '@/shared/lib/typed-number';
-import { anyWord, comparableText } from './arabic-pattern';
+import { anyWord, comparableText } from '@/shared/lib/arabic-pattern';
 
 /** Reading of single lines for the question parser: what kind of line it is, and what it says. */
 

@@ -48,6 +48,12 @@ export function AboutCard() {
             </Detail>
           </>
         )}
+        <Detail label={t('quran.sourceLabel')}>
+          {t('quran.source')}{' '}
+          <a href="https://tanzil.net" className="inline-block min-h-11 content-center underline">
+            {t('quran.sourceLink')}
+          </a>
+        </Detail>
         <Detail label={t('settings.versionLabel')}>{__APP_VERSION__}</Detail>
       </dl>
       {hasUpdate && (

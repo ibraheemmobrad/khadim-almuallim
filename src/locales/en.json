@@ -170,7 +170,11 @@
     "essay": "Essay question",
     "passage": "Reading passage",
     "generalTypes": "General content",
-    "questionTypes": "Questions"
+    "questionTypes": "Questions",
+    "quranVerses": "Quran ayahs",
+    "equation": "Equation",
+    "poetry": "Poetry",
+    "subjectTypes": "Subject content"
   },
   "questions": {
     "label": "Question {number}: {type}",
@@ -458,7 +462,9 @@
     "noPrompt": "The question text is missing.",
     "lessonParts": "Lesson parts not written",
     "emptyChapter": "An empty chapter; it will not be printed.",
-    "itemInChapter": "{chapter}, item {position}, {type}"
+    "itemInChapter": "{chapter}, item {position}, {type}",
+    "incompleteVerses": "Verses with one half: {count}",
+    "incompleteEquation": "A part of the equation is missing, or a bracket is not closed."
   },
   "design": {
     "title": "Paper design",
@@ -494,5 +500,65 @@
     "playful": "Bright colours and rounded, colourful headings. Suits the early grades.",
     "inkSaver": "Black on white with no coloured backgrounds. Suits printing many copies.",
     "largePrint": "Larger text, high contrast and thick lines. Suits readers with low vision."
+  },
+  "quran": {
+    "surah": "Surah",
+    "surahOption": "{number}. {name}",
+    "ayahCount": "Ayahs in this surah: {count}",
+    "firstAyah": "From ayah",
+    "lastAyah": "To ayah",
+    "ayahInvalid": "Write a number from {first} to {last}.",
+    "oneAyah": "{surah}: {first}",
+    "ayahs": "{surah}: {first} - {last}",
+    "loadFailed": "The text of the Quran did not load. Connect to the internet, then open the app again.",
+    "sourceLabel": "Text of the Quran",
+    "source": "From the Tanzil Project, in Uthmani script, copied unchanged.",
+    "sourceLink": "Tanzil website"
+  },
+  "math": {
+    "equations": "Equations",
+    "hint": "Write each equation on its own line, in words or signs.",
+    "preview": "As the app understood it",
+    "incomplete": "A part of the equation is missing, or a bracket is not closed.",
+    "helpTitle": "How do I write equations?",
+    "helpFraction": "Fraction: ٣ على ٤",
+    "helpWhole": "Fraction with a long top: س زائد ١ الكل على ٢",
+    "helpPower": "Power: س تربيع، س تكعيب، س أس ٥",
+    "helpRoot": "Root: جذر ٩، الجذر التكعيبي ٨",
+    "helpBrackets": "Brackets: ٢ ضرب قوس س زائد ١ أغلق القوس",
+    "plus": "plus",
+    "minus": "minus",
+    "negative": "negative",
+    "plusMinus": "plus or minus",
+    "times": "times",
+    "dividedBy": "divided by",
+    "equals": "equals",
+    "notEqual": "does not equal",
+    "almostEqual": "almost equals",
+    "greater": "is greater than",
+    "less": "is less than",
+    "greaterOrEqual": "is greater than or equal to",
+    "lessOrEqual": "is less than or equal to",
+    "percent": "percent",
+    "degrees": "degrees",
+    "pi": "pi",
+    "squared": "{base} squared",
+    "cubed": "{base} cubed",
+    "power": "{base} to the power {exponent}",
+    "longPower": "{base} to the power {exponent}, end power,",
+    "fraction": "{numerator} over {denominator}",
+    "longFraction": "fraction {numerator}, over {denominator}, end fraction,",
+    "root": "root of {radicand}",
+    "longRoot": "root of {radicand}, end root,",
+    "cubeRoot": "cube root of {radicand}",
+    "longCubeRoot": "cube root of {radicand}, end root,",
+    "group": "bracket {content} end bracket",
+    "missing": "missing part"
+  },
+  "poetry": {
+    "verses": "Verses",
+    "versesHint": "Write each half on its own line: the first half, then the second.",
+    "verseCount": "Verses: {count}",
+    "poet": "Poet"
   }
 }

@@ -13,7 +13,13 @@ import {
   useCloseScreen,
   type Status,
 } from '@/shared/ui';
-import { BLOCK_ICONS, EXERCISE_TYPES, GENERAL_TYPES, type BlockType } from '../../block-catalog';
+import {
+  BLOCK_ICONS,
+  EXERCISE_TYPES,
+  GENERAL_TYPES,
+  SUBJECT_TYPES,
+  type BlockType,
+} from '../../block-catalog';
 import { lastOpenedBlockSet } from '../../last-opened-block';
 import { WithDocument } from '../WithDocument';
 import { newContentCreate } from '../../new-content';
@@ -25,6 +31,7 @@ const TILE_CLASSES =
 
 const GENERAL_GROUP = { titleKey: 'blocks.generalTypes', types: GENERAL_TYPES } as const;
 const QUESTION_GROUP = { titleKey: 'blocks.questionTypes', types: EXERCISE_TYPES } as const;
+const SUBJECT_GROUP = { titleKey: 'blocks.subjectTypes', types: SUBJECT_TYPES } as const;
 
 export function BlockAddScreen() {
   return <WithDocument>{(document) => <BlockTypeGrid document={document} />}</WithDocument>;
@@ -36,7 +43,9 @@ function BlockTypeGrid({ document }: { document: DocumentRecord }) {
   const closeScreen = useCloseScreen(documentPath);
   const { insertBlock, search } = useBlockInsert(document.id);
   const isExercise = document.kind === 'exam' || document.kind === 'worksheet';
-  const typeGroups = isExercise ? [QUESTION_GROUP, GENERAL_GROUP] : [GENERAL_GROUP, QUESTION_GROUP];
+  const typeGroups = isExercise
+    ? [QUESTION_GROUP, SUBJECT_GROUP, GENERAL_GROUP]
+    : [GENERAL_GROUP, SUBJECT_GROUP, QUESTION_GROUP];
   const [status, setStatus] = useState<Status | null>(null);
 
   async function handleAdd(type: Exclude<BlockType, 'image'>): Promise<void> {

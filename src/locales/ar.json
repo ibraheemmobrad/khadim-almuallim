@@ -170,7 +170,11 @@
     "essay": "سؤال مقالي",
     "passage": "نص للقراءة",
     "generalTypes": "محتوى عام",
-    "questionTypes": "أسئلة"
+    "questionTypes": "أسئلة",
+    "quranVerses": "آيات قرآنية",
+    "equation": "معادلة رياضية",
+    "poetry": "أبيات شعر",
+    "subjectTypes": "محتوى المواد"
   },
   "questions": {
     "label": "سؤال {number}: {type}",
@@ -458,7 +462,9 @@
     "noPrompt": "نص السؤال غير مكتوب.",
     "lessonParts": "عناصر من الدرس لم تُكتب",
     "emptyChapter": "فصل فارغ، ولن يُطبع.",
-    "itemInChapter": "{chapter}، العنصر {position}، {type}"
+    "itemInChapter": "{chapter}، العنصر {position}، {type}",
+    "incompleteVerses": "أبيات بشطر واحد: {count}",
+    "incompleteEquation": "في المعادلة جزء ناقص أو قوس غير مغلق."
   },
   "design": {
     "title": "تصميم الورقة",
@@ -494,5 +500,65 @@
     "playful": "ألوان زاهية وعناوين ملونة بزوايا دائرية. يناسب الصفوف الأولى.",
     "inkSaver": "أسود على أبيض بلا خلفيات ملونة. يناسب الطباعة بأعداد كبيرة.",
     "largePrint": "خط أكبر وتباين عالٍ وخطوط سميكة. يناسب ضعاف البصر."
+  },
+  "quran": {
+    "surah": "السورة",
+    "surahOption": "{number}. {name}",
+    "ayahCount": "عدد آيات السورة: {count}",
+    "firstAyah": "من الآية",
+    "lastAyah": "إلى الآية",
+    "ayahInvalid": "اكتب رقمًا من {first} إلى {last}.",
+    "oneAyah": "{surah}: {first}",
+    "ayahs": "{surah}: {first} - {last}",
+    "loadFailed": "تعذر تحميل نص القرآن. اتصل بالإنترنت ثم أعد فتح التطبيق.",
+    "sourceLabel": "نص القرآن الكريم",
+    "source": "من مشروع تنزيل، بالرسم العثماني، منقول كما هو.",
+    "sourceLink": "موقع تنزيل"
+  },
+  "math": {
+    "equations": "المعادلات",
+    "hint": "اكتب كل معادلة في سطر، بالكلمات أو بالرموز. مثل: س تربيع زائد ٣ يساوي ١٢",
+    "preview": "كما فهمها التطبيق",
+    "incomplete": "في المعادلة جزء ناقص أو قوس غير مغلق.",
+    "helpTitle": "كيف أكتب المعادلات؟",
+    "helpFraction": "الكسر: ٣ على ٤",
+    "helpWhole": "كسر بسطه طويل: س زائد ١ الكل على ٢",
+    "helpPower": "القوة: س تربيع، س تكعيب، س أس ٥",
+    "helpRoot": "الجذر: جذر ٩، الجذر التكعيبي ٨",
+    "helpBrackets": "الأقواس: ٢ ضرب قوس س زائد ١ أغلق القوس",
+    "plus": "زائد",
+    "minus": "ناقص",
+    "negative": "سالب",
+    "plusMinus": "زائد أو ناقص",
+    "times": "ضرب",
+    "dividedBy": "تقسيم",
+    "equals": "يساوي",
+    "notEqual": "لا يساوي",
+    "almostEqual": "يساوي تقريبًا",
+    "greater": "أكبر من",
+    "less": "أصغر من",
+    "greaterOrEqual": "أكبر من أو يساوي",
+    "lessOrEqual": "أصغر من أو يساوي",
+    "percent": "بالمئة",
+    "degrees": "درجة",
+    "pi": "باي",
+    "squared": "{base} تربيع",
+    "cubed": "{base} تكعيب",
+    "power": "{base} أس {exponent}",
+    "longPower": "{base} أس {exponent}، نهاية الأس،",
+    "fraction": "{numerator} على {denominator}",
+    "longFraction": "كسر بسطه {numerator}، ومقامه {denominator}، نهاية الكسر،",
+    "root": "جذر {radicand}",
+    "longRoot": "جذر {radicand}، نهاية الجذر،",
+    "cubeRoot": "الجذر التكعيبي {radicand}",
+    "longCubeRoot": "الجذر التكعيبي {radicand}، نهاية الجذر،",
+    "group": "قوس {content} نهاية القوس",
+    "missing": "مكان فارغ"
+  },
+  "poetry": {
+    "verses": "الأبيات",
+    "versesHint": "اكتب كل شطر في سطر: الشطر الأول ثم الثاني.",
+    "verseCount": "عدد الأبيات: {count}",
+    "poet": "الشاعر"
   }
 }

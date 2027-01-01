@@ -1,7 +1,10 @@
+import { MathExpression } from '@/features/math';
+import { ayahRangeText, QuranVerses } from '@/features/quran';
 import { t } from '@/shared/lib/i18n';
 import type { EditableContent, QuestionContent } from '@/features/documents';
 import type { AssetRecord } from '@/shared/lib/schema';
 import { BlobImage } from '@/shared/ui';
+import type { PaperContent } from '../paper-content';
 import type { PaperFormat } from '../paper-format';
 import { paperTargetId } from '../paper-book';
 import { isLatinText } from '../text-direction';
@@ -11,8 +14,12 @@ interface PaperBlockViewProps {
   id: string;
   content: Exclude<EditableContent, QuestionContent>;
   assetsById: Map<string, AssetRecord>;
+  quran: PaperContent['quran'];
   format: PaperFormat;
 }
+
+/** Quotations longer than this may be divided between two pages. */
+const LONG_AYAH_COUNT = 5;
 
 const TONE_LABEL_KEYS = {
   note: 'blocks.toneNote',
@@ -21,7 +28,7 @@ const TONE_LABEL_KEYS = {
 } as const;
 
 /** One block as it appears on paper. */
-export function PaperBlockView({ id, content, assetsById, format }: PaperBlockViewProps) {
+export function PaperBlockView({ id, content, assetsById, quran, format }: PaperBlockViewProps) {
   switch (content.type) {
     case 'heading':
       return content.level === 1 ? (
@@ -85,7 +92,40 @@ export function PaperBlockView({ id, content, assetsById, format }: PaperBlockVi
           <p className="paper-text">{content.text}</p>
         </div>
       );
+    case 'quranVerses':
+      return (
+        <figure
+          className="paper-quran"
+          data-long={content.lastAyah - content.firstAyah >= LONG_AYAH_COUNT || undefined}
+        >
+          {quran ? (
+            <QuranVerses quran={quran} range={content} numberText={format.number} />
+          ) : (
+            <p>{t('quran.loadFailed')}</p>
+          )}
+          <figcaption>{`[${ayahRangeText(content, format.number)}]`}</figcaption>
+        </figure>
+      );
+    case 'equation':
+      return (
+        <MathExpression expression={content.expression} numeralSystem={format.numeralSystem} />
+      );
+    case 'poetry':
+      return <PaperPoetry content={content} />;
   }
+}
+
+function PaperPoetry({ content }: { content: Extract<EditableContent, { type: 'poetry' }> }) {
+  return (
+    <figure className="paper-poetry">
+      {content.verses.map(({ firstHalf, secondHalf }, index) => (
+        <p key={index}>
+          <span>{firstHalf}</span> <span>{secondHalf}</span>
+        </p>
+      ))}
+      {content.poet.trim() !== '' && <figcaption>{content.poet}</figcaption>}
+    </figure>
+  );
 }
 
 /** Undefined keeps the direction of the table, which also suits cells that hold only numbers. */

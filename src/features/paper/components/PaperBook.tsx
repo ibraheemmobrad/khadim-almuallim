@@ -19,7 +19,7 @@ interface PaperBookProps {
 
 /** A book: cover, table of contents, then every chapter on a new page. */
 export function PaperBook({ document, content, format, isAnswerKey }: PaperBookProps) {
-  const { sections, blocks, assetsById, profile, logo } = content;
+  const { sections, blocks, assetsById, quran, profile, logo } = content;
 
   if (isAnswerKey) {
     return (
@@ -38,6 +38,7 @@ export function PaperBook({ document, content, format, isAnswerKey }: PaperBookP
             <PaperBlockList
               blocks={chapter.blocks}
               assetsById={assetsById}
+              quran={quran}
               format={format}
               isAnswerKey
             />
@@ -62,6 +63,7 @@ export function PaperBook({ document, content, format, isAnswerKey }: PaperBookP
           <PaperBlockList
             blocks={chapter.blocks}
             assetsById={assetsById}
+            quran={quran}
             format={format}
             isAnswerKey={false}
           />

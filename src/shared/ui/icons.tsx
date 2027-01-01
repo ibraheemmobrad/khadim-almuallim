@@ -376,3 +376,28 @@ export function CoverIcon() {
     </Icon>
   );
 }
+
+export function QuranIcon() {
+  return (
+    <Icon>
+      <rect x="5" y="3.5" width="14" height="17" rx="2" />
+      <path d="M9.5 9.5h5v5h-5zM12 8.5l3.5 3.5-3.5 3.5L8.5 12z" />
+    </Icon>
+  );
+}
+
+export function EquationIcon() {
+  return (
+    <Icon>
+      <path d="m3 13 2-1 3 7L11.5 5H21M14 11l5 6M19 11l-5 6" />
+    </Icon>
+  );
+}
+
+export function PoetryIcon() {
+  return (
+    <Icon>
+      <path d="M14 6h6M4 6h6M14 12h6M4 12h6M14 18h6M4 18h6" />
+    </Icon>
+  );
+}
