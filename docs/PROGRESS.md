@@ -58,6 +58,8 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 
 ## Known issues and open checks
 
+- The `v1.0.0` tag is not on GitHub yet: the cloud session could not push it. The owner creates it, as
+  `docs/release-checklist.md` explains.
 - Blocks of the general and question types are now user data: changing their shapes needs a schema version.
 - Only books use more than one section (their chapters). Parts of an exam are headings.
 - Page numbers in the table of contents matched the PDF in 72 random books in desktop Chromium. They

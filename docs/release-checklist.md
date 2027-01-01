@@ -8,6 +8,8 @@
 4. Open the live site in a browser that has the previous version and a saved document. Accept the
    update, then check the version in Settings, the saved document, and that the app works offline.
 5. Tag the deployed commit: `git tag -a v1.2.3 -m "v1.2.3"`, then `git push origin v1.2.3`.
+   Claude Code cloud sessions may not push tags (HTTP 403). The owner then creates the tag on GitHub:
+   Releases, "Draft a new release", type the tag name, choose `main`, "Publish release".
 
 ## On real phones
 
