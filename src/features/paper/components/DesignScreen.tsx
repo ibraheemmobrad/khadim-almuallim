@@ -55,7 +55,7 @@ function LookFields({ document }: { document: DocumentRecord }) {
     <>
       <p className="text-muted">{t('design.autosave')}</p>
       <StatusMessage status={status} />
-      <fieldset>
+      <fieldset className="min-w-0">
         <legend className="float-start mb-4 w-full text-xl font-semibold">
           {t('design.choose')}
         </legend>
@@ -87,7 +87,7 @@ function LookFields({ document }: { document: DocumentRecord }) {
                 aria-describedby={`design-${designKey}-description`}
                 checked={look.designKey === designKey}
                 onChange={() => void changeLook({ ...look, designKey })}
-                className="size-6 shrink-0 accent-primary outline-none"
+                className="size-[24px] shrink-0 accent-primary outline-none"
               />
             </label>
           ))}

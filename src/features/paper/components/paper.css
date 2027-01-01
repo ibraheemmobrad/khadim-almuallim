@@ -833,8 +833,8 @@
   flex: none;
   gap: 5px;
   align-content: start;
-  inline-size: 4rem;
-  block-size: 5.25rem;
+  inline-size: 64px;
+  block-size: 84px;
   padding: 6px;
   overflow: hidden;
   border: 1px solid var(--paper-line);

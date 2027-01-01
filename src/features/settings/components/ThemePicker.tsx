@@ -13,15 +13,15 @@ export function ThemePicker() {
   const [selected, setSelected] = useState<ThemePreference>(themePreferenceRead);
 
   return (
-    <fieldset className="card bg-surface">
+    <fieldset className="card @container min-w-0 bg-surface">
       <legend className="float-start mb-4 w-full text-xl font-semibold">
         {t('settings.appearance')}
       </legend>
-      <div className="clear-both grid gap-2 min-[400px]:grid-cols-3">
+      <div className="clear-both grid gap-2 @min-[19.5rem]:grid-cols-3">
         {THEME_OPTIONS.map(({ preference, labelKey, OptionIcon }) => (
           <label
             key={preference}
-            className="pressable flex min-h-14 cursor-pointer items-center gap-3 rounded-3xl bg-background p-4 has-checked:bg-primary has-checked:font-semibold has-checked:text-on-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary-strong min-[400px]:flex-col min-[400px]:text-center"
+            className="pressable flex min-h-14 cursor-pointer items-center gap-3 rounded-3xl bg-background p-4 has-checked:bg-primary has-checked:font-semibold has-checked:text-on-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary-strong @min-[19.5rem]:flex-col @min-[19.5rem]:text-center"
           >
             <input
               type="radio"

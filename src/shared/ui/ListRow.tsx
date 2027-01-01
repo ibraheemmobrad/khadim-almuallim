@@ -18,7 +18,7 @@ export function ListRow({ to, icon, title, description, className = '', ref }: L
       <Link
         ref={ref}
         to={to}
-        className={`pressable flex min-h-18 items-center gap-4 rounded-3xl px-4 py-3 ${className}`}
+        className={`pressable flex min-h-18 items-center gap-[min(1rem,5vw)] rounded-3xl px-[min(1rem,5vw)] py-3 ${className}`}
       >
         {icon}
         <span className="min-w-0 flex-1">

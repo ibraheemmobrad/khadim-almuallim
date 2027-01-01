@@ -123,7 +123,8 @@
 
 @layer components {
   .card {
-    padding: 1.5rem;
+    /* Leaves the room to the words when the reader's text is very large. */
+    padding: min(1.5rem, 7.5vw);
     border-radius: 2rem;
   }
 
@@ -157,13 +158,15 @@
     display: flex;
     flex: 1;
     flex-direction: column;
+    min-inline-size: 0;
     align-items: center;
     justify-content: center;
     gap: 0.125rem;
     max-inline-size: 12rem;
     min-block-size: var(--tab-bar-height);
     color: var(--muted);
-    font-size: 0.875rem;
+    /* Grows with the reader's text size until the three names fill the bar. */
+    font-size: min(0.875rem, 5.5vw);
     font-weight: 500;
   }
 
@@ -174,7 +177,7 @@
   .tab-icon {
     display: grid;
     place-items: center;
-    inline-size: 4rem;
+    inline-size: min(4rem, 100%);
     block-size: 2rem;
     border-radius: 999px;
     transition: background-color 180ms;
