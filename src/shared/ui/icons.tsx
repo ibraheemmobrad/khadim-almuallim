@@ -30,6 +30,33 @@ export function BackIcon() {
   );
 }
 
+/** Points to the screen a list row opens. */
+export function ForwardIcon() {
+  return (
+    <Icon className="size-5 shrink-0 rtl:-scale-x-100">
+      <path d="m9 5 7 7-7 7" />
+    </Icon>
+  );
+}
+
+export function PersonIcon() {
+  return (
+    <Icon className="size-6 shrink-0">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+    </Icon>
+  );
+}
+
+export function BackupIcon() {
+  return (
+    <Icon className="size-6 shrink-0">
+      <path d="M12 3.5 5 6v5.500c0 4.3 2.9 7.5 7 9 4.1-1.5 7-4.7 7-9V6z" />
+      <path d="m9 12 2.2 2.200L15.3 10" />
+    </Icon>
+  );
+}
+
 export function HomeIcon() {
   return (
     <Icon>

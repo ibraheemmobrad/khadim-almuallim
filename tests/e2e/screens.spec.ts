@@ -4,6 +4,8 @@ import { expect, test } from '@playwright/test';
 const SCREENS = [
   { name: 'home', path: './' },
   { name: 'settings', path: './#/settings' },
+  { name: 'profile', path: './#/profile' },
+  { name: 'backup', path: './#/backup' },
   { name: 'print trial', path: './#/print-trial' },
 ];
 

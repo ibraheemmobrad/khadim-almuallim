@@ -1,0 +1,317 @@
+import type { Table } from 'dexie';
+import { db } from '@/shared/lib/db';
+import {
+  AssetSchema,
+  BlockSchema,
+  DocumentInputSchema,
+  DocumentSchema,
+  recordStampCreate,
+  SectionSchema,
+  type AssetRecord,
+  type BlockContent,
+  type BlockRecord,
+  type DocumentInput,
+  type DocumentRecord,
+  type SectionRecord,
+} from '@/shared/lib/schema';
+import { storagePersistRequest } from '@/shared/lib/storage';
+
+export type MoveDirection = 'up' | 'down';
+
+/** Any change inside a document counts as a change of the document: backups compare this date. */
+async function documentTouch(documentId: string): Promise<void> {
+  const changedCount = await db.documents.update(documentId, {
+    updatedAt: new Date().toISOString(),
+  });
+  if (changedCount === 0) throw new Error(`Document not found: ${documentId}`);
+}
+
+async function requireRecord<T>(table: Table<T, string>, id: string): Promise<T> {
+  const record = await table.get(id);
+  if (!record) throw new Error(`Record not found in ${table.name}: ${id}`);
+  return record;
+}
+
+/** Saves the given order as positions 0, 1, 2… and writes only the records that moved. */
+async function positionsSave<T extends { position: number; updatedAt: string }>(
+  table: Table<T, string>,
+  orderedRecords: T[],
+): Promise<void> {
+  const updatedAt = new Date().toISOString();
+  const movedRecords = orderedRecords
+    .map((record, position) => ({ record, position }))
+    .filter(({ record, position }) => record.position !== position)
+    .map(({ record, position }) => ({ ...record, position, updatedAt }));
+  await table.bulkPut(movedRecords);
+}
+
+/** Returns the records with one of them swapped with its neighbour, or null at the edge. */
+function moveRecord<T extends { id: string }>(
+  records: T[],
+  id: string,
+  direction: MoveDirection,
+): T[] | null {
+  const from = records.findIndex((record) => record.id === id);
+  const to = direction === 'up' ? from - 1 : from + 1;
+  const moving = records[from];
+  const neighbour = records[to];
+  if (!moving || !neighbour) return null;
+  return records.with(from, neighbour).with(to, moving);
+}
+
+// Documents
+
+/** Creates the document with one empty section, ready for blocks. */
+export async function documentCreate(input: DocumentInput): Promise<DocumentRecord> {
+  const document = DocumentSchema.parse({
+    ...DocumentInputSchema.parse(input),
+    ...recordStampCreate(),
+  });
+  const section = SectionSchema.parse({
+    ...recordStampCreate(),
+    documentId: document.id,
+    title: '',
+    position: 0,
+  });
+  await db.transaction('rw', db.documents, db.sections, async () => {
+    await db.documents.add(document);
+    await db.sections.add(section);
+  });
+  void storagePersistRequest();
+  return document;
+}
+
+/** Most recently changed first. */
+export function documentList(): Promise<DocumentRecord[]> {
+  return db.documents.orderBy('updatedAt').reverse().toArray();
+}
+
+export function documentRead(id: string): Promise<DocumentRecord | undefined> {
+  return db.documents.get(id);
+}
+
+/** Replaces the document's own fields. Its kind never changes, because details depend on it. */
+export async function documentUpdate(id: string, input: DocumentInput): Promise<DocumentRecord> {
+  const parsed = DocumentInputSchema.parse(input);
+  return db.transaction('rw', db.documents, async () => {
+    const stored = await requireRecord(db.documents, id);
+    if (stored.kind !== parsed.kind) throw new Error('A document cannot change its kind');
+    const updated = DocumentSchema.parse({
+      ...parsed,
+      id,
+      createdAt: stored.createdAt,
+      updatedAt: new Date().toISOString(),
+    });
+    await db.documents.put(updated);
+    return updated;
+  });
+}
+
+/** Copies the document with everything in it under new ids. */
+export async function documentDuplicate(id: string, title: string): Promise<DocumentRecord> {
+  return db.transaction('rw', db.documents, db.sections, db.blocks, db.assets, async () => {
+    const source = await requireRecord(db.documents, id);
+    const [sections, blocks, assets] = await Promise.all([
+      db.sections.where({ documentId: id }).toArray(),
+      db.blocks.where({ documentId: id }).toArray(),
+      db.assets.where({ documentId: id }).toArray(),
+    ]);
+    const copy = DocumentSchema.parse({ ...source, ...recordStampCreate(), title });
+    const newIds = new Map(
+      [...sections, ...assets].map((record) => [record.id, crypto.randomUUID()]),
+    );
+    const newIdOf = (oldId: string) => newIds.get(oldId) ?? oldId;
+
+    await db.documents.add(copy);
+    await db.sections.bulkAdd(
+      sections.map((section) => ({
+        ...section,
+        ...recordStampCreate(),
+        id: newIdOf(section.id),
+        documentId: copy.id,
+      })),
+    );
+    await db.assets.bulkAdd(
+      assets.map((asset) => ({
+        ...asset,
+        ...recordStampCreate(),
+        id: newIdOf(asset.id),
+        documentId: copy.id,
+      })),
+    );
+    await db.blocks.bulkAdd(
+      blocks.map((block) => ({
+        ...block,
+        ...recordStampCreate(),
+        documentId: copy.id,
+        sectionId: newIdOf(block.sectionId),
+        content:
+          block.content.type === 'image'
+            ? { ...block.content, assetId: newIdOf(block.content.assetId) }
+            : block.content,
+      })),
+    );
+    return copy;
+  });
+}
+
+/** Deletes the document with its sections, blocks and images. */
+export async function documentDelete(id: string): Promise<void> {
+  await db.transaction('rw', db.documents, db.sections, db.blocks, db.assets, async () => {
+    for (const table of [db.sections, db.blocks, db.assets]) {
+      await table.where('documentId').equals(id).delete();
+    }
+    await db.documents.delete(id);
+  });
+}
+
+// Sections
+
+export function sectionList(documentId: string): Promise<SectionRecord[]> {
+  return db.sections.where({ documentId }).sortBy('position');
+}
+
+export async function sectionCreate(documentId: string, title: string): Promise<SectionRecord> {
+  return db.transaction('rw', db.documents, db.sections, async () => {
+    const section = SectionSchema.parse({
+      ...recordStampCreate(),
+      documentId,
+      title,
+      position: await db.sections.where({ documentId }).count(),
+    });
+    await documentTouch(documentId);
+    await db.sections.add(section);
+    return section;
+  });
+}
+
+export async function sectionRename(id: string, title: string): Promise<void> {
+  await db.transaction('rw', db.documents, db.sections, async () => {
+    const section = await requireRecord(db.sections, id);
+    const updatedAt = new Date().toISOString();
+    await db.sections.put(SectionSchema.parse({ ...section, title, updatedAt }));
+    await documentTouch(section.documentId);
+  });
+}
+
+/** Returns false when the section is already first or last. */
+export async function sectionMove(id: string, direction: MoveDirection): Promise<boolean> {
+  return db.transaction('rw', db.documents, db.sections, async () => {
+    const { documentId } = await requireRecord(db.sections, id);
+    const reordered = moveRecord(await sectionList(documentId), id, direction);
+    if (!reordered) return false;
+    await positionsSave(db.sections, reordered);
+    await documentTouch(documentId);
+    return true;
+  });
+}
+
+/** Deletes the section and its blocks. A document always keeps at least one section. */
+export async function sectionDelete(id: string): Promise<void> {
+  await db.transaction('rw', db.documents, db.sections, db.blocks, db.assets, async () => {
+    const { documentId } = await requireRecord(db.sections, id);
+    const remaining = (await sectionList(documentId)).filter((section) => section.id !== id);
+    if (remaining.length === 0) throw new Error('A document must keep at least one section');
+    await blocksDeleteWithImages(await blockList(id));
+    await db.sections.delete(id);
+    await positionsSave(db.sections, remaining);
+    await documentTouch(documentId);
+  });
+}
+
+// Blocks
+
+export function blockList(sectionId: string): Promise<BlockRecord[]> {
+  return db.blocks
+    .where('[sectionId+position]')
+    .between([sectionId, 0], [sectionId, Infinity])
+    .toArray();
+}
+
+/** Adds the block at a position, or at the end of the section when none is given. */
+export async function blockCreate(
+  sectionId: string,
+  content: BlockContent,
+  position?: number,
+): Promise<BlockRecord> {
+  return db.transaction('rw', db.documents, db.sections, db.blocks, async () => {
+    const { documentId } = await requireRecord(db.sections, sectionId);
+    const blocks = await blockList(sectionId);
+    const block = BlockSchema.parse({
+      ...recordStampCreate(),
+      documentId,
+      sectionId,
+      position: Math.min(position ?? blocks.length, blocks.length),
+      content,
+    });
+    await positionsSave(db.blocks, blocks.toSpliced(block.position, 0, block));
+    await db.blocks.put(block);
+    await documentTouch(documentId);
+    return block;
+  });
+}
+
+export async function blockUpdate(id: string, content: BlockContent): Promise<void> {
+  await db.transaction('rw', db.documents, db.blocks, async () => {
+    const block = await requireRecord(db.blocks, id);
+    const updatedAt = new Date().toISOString();
+    await db.blocks.put(BlockSchema.parse({ ...block, content, updatedAt }));
+    await documentTouch(block.documentId);
+  });
+}
+
+/** Moves the block within its section. Returns false when it is already first or last. */
+export async function blockMove(id: string, direction: MoveDirection): Promise<boolean> {
+  return db.transaction('rw', db.documents, db.blocks, async () => {
+    const { documentId, sectionId } = await requireRecord(db.blocks, id);
+    const reordered = moveRecord(await blockList(sectionId), id, direction);
+    if (!reordered) return false;
+    await positionsSave(db.blocks, reordered);
+    await documentTouch(documentId);
+    return true;
+  });
+}
+
+export async function blockDelete(id: string): Promise<void> {
+  await db.transaction('rw', db.documents, db.blocks, db.assets, async () => {
+    const block = await requireRecord(db.blocks, id);
+    await blocksDeleteWithImages([block]);
+    await positionsSave(db.blocks, await blockList(block.sectionId));
+    await documentTouch(block.documentId);
+  });
+}
+
+async function blocksDeleteWithImages(blocks: BlockRecord[]): Promise<void> {
+  const assetIds = blocks.flatMap(({ content }) =>
+    content.type === 'image' ? [content.assetId] : [],
+  );
+  await db.assets.bulkDelete(assetIds);
+  await db.blocks.bulkDelete(blocks.map(({ id }) => id));
+}
+
+// Images
+
+export type AssetInput = Pick<AssetRecord, 'blob' | 'width' | 'height' | 'altText'>;
+
+/** Stores an image and the block that shows it, so neither can exist without the other. */
+export async function imageBlockCreate(
+  sectionId: string,
+  input: AssetInput,
+  caption: string,
+): Promise<BlockRecord> {
+  return db.transaction('rw', db.documents, db.sections, db.blocks, db.assets, async () => {
+    const { documentId } = await requireRecord(db.sections, sectionId);
+    const asset = AssetSchema.parse({
+      ...input,
+      ...recordStampCreate(),
+      documentId,
+      mimeType: input.blob.type,
+    });
+    await db.assets.add(asset);
+    return blockCreate(sectionId, { type: 'image', assetId: asset.id, caption });
+  });
+}
+
+export function assetRead(id: string): Promise<AssetRecord | undefined> {
+  return db.assets.get(id);
+}

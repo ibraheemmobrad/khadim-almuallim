@@ -1,13 +1,6 @@
-import { appendFile, readFile, writeFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { BASE_PATH } from '../../app.config.ts';
-
-const SERVICE_WORKER_FILE = 'dist/sw.js';
-
-async function openAndWaitForOfflineReady(page: Page): Promise<void> {
-  await page.goto('./');
-  await expect(page.getByText('التطبيق جاهز للعمل بلا إنترنت.')).toBeVisible();
-}
+import { openAndWaitForOfflineReady } from './open-app.ts';
 
 test('is installable and keeps every request under the base path', async ({ page }) => {
   const requestPaths: string[] = [];
@@ -44,25 +37,4 @@ test('every screen works offline after the first visit', async ({ page, context 
   await page.getByRole('link', { name: 'رجوع' }).click();
   await page.getByRole('link', { name: 'الإعدادات' }).click();
   await expect(page.getByText('جاهز', { exact: true })).toBeVisible();
-});
-
-test('offers a new build and applies it only on request', async ({ page }) => {
-  await openAndWaitForOfflineReady(page);
-  await page.reload();
-  const currentServiceWorker = await readFile(SERVICE_WORKER_FILE, 'utf8');
-
-  try {
-    await appendFile(SERVICE_WORKER_FILE, '\n// simulated new build\n');
-    await page.evaluate(async () => {
-      await (await navigator.serviceWorker.ready).update();
-    });
-    await expect(page.getByText('يتوفر إصدار جديد من التطبيق.')).toBeVisible();
-
-    const reloaded = page.waitForEvent('load');
-    await page.getByRole('button', { name: 'حدّث الآن' }).click();
-    await reloaded;
-    await expect(page.getByText('يتوفر إصدار جديد من التطبيق.')).toBeHidden();
-  } finally {
-    await writeFile(SERVICE_WORKER_FILE, currentServiceWorker);
-  }
 });

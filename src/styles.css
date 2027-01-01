@@ -62,6 +62,8 @@
   --on-tonal: light-dark(#0b3a29, #c8f3dd);
   --accent: light-dark(#ffd492, #5f3f0a);
   --on-accent: light-dark(#4b2e00, #ffddae);
+  --danger: light-dark(#a3271b, #ffb4a8);
+  --on-danger: light-dark(#ffffff, #5c0f06);
   --tab-bar-height: 5rem;
 }
 
@@ -87,6 +89,8 @@
   --color-on-tonal: var(--on-tonal);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
 }
 
 @layer base {
@@ -175,6 +179,28 @@
     .tab-icon {
       background: var(--tonal);
       color: var(--on-tonal);
+    }
+  }
+
+  /* Dialogs open from the bottom edge, within reach of the thumb. */
+  .sheet {
+    position: fixed;
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: 100%;
+    max-inline-size: 40rem;
+    max-block-size: 90dvh;
+    margin-inline: auto;
+    padding: 1.75rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-start-start-radius: 2rem;
+    border-start-end-radius: 2rem;
+    background: var(--background);
+    color: var(--ink);
+
+    &::backdrop {
+      background: rgb(0 0 0 / 0.5);
     }
   }
 

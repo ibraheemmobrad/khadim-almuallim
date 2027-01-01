@@ -20,6 +20,14 @@ export const router = createHashRouter([
         ],
       },
       {
+        path: 'profile',
+        lazy: async () => ({ Component: (await import('@/features/profile')).ProfileScreen }),
+      },
+      {
+        path: 'backup',
+        lazy: async () => ({ Component: (await import('@/features/backup')).BackupScreen }),
+      },
+      {
         path: 'print-trial',
         lazy: async () => ({
           Component: (await import('@/features/print-trial')).PrintTrialScreen,
