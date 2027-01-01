@@ -2,8 +2,9 @@
 
 ## Status
 
-Phase 0 is built and pushed to GitHub. Next: confirm the live site, test on a real phone, then get
-the owner's approval for Phase 1.
+Phase 0 is live at https://ibraheemmobrad.github.io/khadim-almuallim/. A Chromium check of the live
+site passed: installable, and both screens work offline. Next: the owner tests install, offline use
+and PDF export on the teacher's Android phone with TalkBack, then approves Phase 1.
 
 ## Phases (the owner reviews after each one)
 
