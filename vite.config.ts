@@ -69,6 +69,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // The page of the first visit works offline at once. Updates still wait for consent.
+        clientsClaim: true,
       },
     }),
   ],
