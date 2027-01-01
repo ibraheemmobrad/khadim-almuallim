@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.9.0]
+
+### Added
+
+- Lesson plans: objectives, teaching aids, warm-up, procedures, assessment and homework on one
+  screen, printed as a framed table in every design.
+- The check before printing names the parts that are not written.
+
+### Changed
+
+- Database version 3 adds these parts to lesson plans. Older backups are still accepted.
+
 ## [0.8.0]
 
 ### Added

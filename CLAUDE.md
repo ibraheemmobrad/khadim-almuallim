@@ -74,6 +74,8 @@ origin, so names of databases and storage keys must stay specific.
 
 - Version 1 (app 0.3.0): `documents`, `sections`, `blocks`, `assets`, `profiles`.
 - Version 2 (app 0.8.0): adds `drafts`, the text of quick entry, at most one per document.
+- Version 3 (app 0.9.0): lesson plans gain `objectives`, `aids`, `warmUp`, `procedures`, `assessment`
+  and `homework` in `details`.
 
 To change the schema: add `db.version(n)` with `upgrade()`, raise `SCHEMA_VERSION`, add the matching
 entry to `BACKUP_MIGRATIONS` in `backup.ts`, test both against data of the previous version, and

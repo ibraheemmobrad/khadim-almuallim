@@ -2,9 +2,9 @@
 
 ## Status
 
-Phases 0 to 2 and Phase 3 parts 1 to 5 are done and live at
+Phases 0 to 2 and Phase 3 parts 1 to 6 are done and live at
 https://ibraheemmobrad.github.io/khadim-almuallim/. The owner confirmed that PDF export works on the
-teacher's phone. Next: the owner tries quick entry, then part 6.
+teacher's phone. Next: the owner tries lesson plans, then part 7.
 
 ## Phases (the owner reviews after each one)
 
@@ -17,7 +17,7 @@ teacher's phone. Next: the owner tries quick entry, then part 6.
   3. Print designs, the pre-export text check, and the profile's logo and paper defaults (done)
   4. Exams, worksheets and answer key (done)
   5. Quick entry: plain text to questions (done)
-  6. Lesson plans
+  6. Lesson plans (done)
   7. Books: cover, chapters, table of contents
   8. Subject-specific blocks
 - [ ] Phase 4: hardening, USER_GUIDE.ar.md, release 1.0.0
@@ -33,7 +33,7 @@ teacher's phone. Next: the owner tries quick entry, then part 6.
 - Lesson plans start with common fields: objectives, warm-up, aids, procedures, assessment,
   homework. The owner has not supplied an official form.
 
-## Data model (schema version 2)
+## Data model (schema version 3)
 
 Every record has a UUID `id`, `createdAt` and `updatedAt`; `profiles` is one record with a fixed id.
 
