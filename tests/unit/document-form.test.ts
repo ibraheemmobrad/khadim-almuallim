@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { documentFormParse } from '@/features/documents/document-form';
 import type { DocumentInput } from '@/shared/lib/schema';
-import { wholeNumberParse } from '@/shared/lib/whole-number';
+import { wholeNumberParse } from '@/shared/lib/typed-number';
 
 const EXAM: DocumentInput = {
   kind: 'exam',

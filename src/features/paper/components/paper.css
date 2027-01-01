@@ -108,7 +108,7 @@
   }
 
   /* Each text takes its direction from its own language. */
-  :is(h2, h3, h4, p, td, th, figcaption) {
+  :is(h2, h3, h4, p, figcaption) {
     unicode-bidi: plaintext;
   }
 
@@ -292,6 +292,99 @@
 .paper-answer-line {
   block-size: 1cm;
   border-block-end: 1px solid var(--paper-line);
+}
+
+.paper-subtitle {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.paper-task {
+  color: var(--paper-brand);
+  font-weight: 700;
+}
+
+/* The number, the marks and the answers follow the language of the question. */
+.paper-question {
+  p {
+    unicode-bidi: normal;
+  }
+
+  > * + * {
+    margin-block-start: 0.3em;
+  }
+}
+
+.paper-prompt {
+  white-space: pre-line;
+}
+
+.paper-question-number,
+.paper-question b {
+  color: var(--paper-brand);
+  font-weight: 700;
+}
+
+.paper-marks {
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.paper-blank {
+  display: inline-block;
+  inline-size: 7em;
+  margin-inline: 0.3em;
+  border-block-end: 1.5px dotted var(--paper-ink);
+}
+
+.paper-brackets {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The brackets stand at the end of the line, where the student writes. */
+.paper-question[data-type='trueFalse'] {
+  display: flex;
+  gap: 1em;
+  align-items: start;
+  justify-content: space-between;
+
+  > * + * {
+    margin-block-start: 0;
+  }
+}
+
+.paper :is(.paper-options, .paper-order) {
+  display: grid;
+  gap: 0.1em 1.5em;
+  padding-inline-start: 1.6em;
+  list-style: none;
+}
+
+.paper .paper-matching {
+  th:first-child {
+    inline-size: 4em;
+  }
+}
+
+.paper-answer {
+  padding-inline-start: 1.6em;
+  color: var(--paper-brand);
+  font-weight: 700;
+  white-space: pre-line;
+}
+
+.paper-passage {
+  padding: 0.5em 0.9em;
+  border: var(--paper-rule) solid var(--paper-line);
+  border-radius: var(--paper-radius);
+}
+
+.paper-passage-title {
+  color: var(--paper-brand);
+  font-size: 1.1em;
+  font-weight: 700;
+  text-align: center;
 }
 
 .paper-page-break {
@@ -509,12 +602,26 @@
 
   .paper-student {
     grid-template-columns: 2fr 1fr;
+
+    /* Name, class and mark share the line. */
+    &:has(> :nth-child(3)) {
+      grid-template-columns: 2.4fr 1fr 1fr;
+    }
+  }
+
+  .paper-options[data-columns='4'] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .paper-options[data-columns='2'] {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .paper {
     h3,
     h4,
-    thead {
+    thead,
+    .paper-task {
       break-after: avoid;
     }
 
@@ -522,6 +629,7 @@
     h4,
     tr,
     figure,
+    .paper-question,
     .paper-header,
     .paper-callout {
       break-inside: avoid;

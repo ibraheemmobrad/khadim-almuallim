@@ -263,3 +263,73 @@ export function DesignIcon() {
     </Icon>
   );
 }
+
+export function MultipleChoiceIcon() {
+  return (
+    <Icon>
+      <circle cx="18.5" cy="6.5" r="2" />
+      <circle cx="18.5" cy="12" r="2" fill="currentColor" />
+      <circle cx="18.5" cy="17.5" r="2" />
+      <path d="M3.5 6.5H13M3.5 12H13M3.5 17.5H13" />
+    </Icon>
+  );
+}
+
+export function TrueFalseIcon() {
+  return (
+    <Icon>
+      <path d="m13.5 9 2.5 2.5L20.5 6M4 13l5.5 5.5M9.5 13 4 18.5" />
+    </Icon>
+  );
+}
+
+export function FillBlankIcon() {
+  return (
+    <Icon>
+      <path d="M4 7.5h16M15 13h5M4 14.5h7M4 19h16" />
+    </Icon>
+  );
+}
+
+export function MatchingIcon() {
+  return (
+    <Icon>
+      <path d="M7 6.5 17 17.5M17 6.5 7 17.5" />
+      <path d="M4.5 6.5h.01M4.5 17.5h.01M19.5 6.5h.01M19.5 17.5h.01" strokeWidth="3.5" />
+    </Icon>
+  );
+}
+
+export function OrderingIcon() {
+  return (
+    <Icon>
+      <path d="M7 4.5v15M4 16.5l3 3 3-3M20 6h-6M20 12h-5M20 18h-4" />
+    </Icon>
+  );
+}
+
+export function EssayIcon() {
+  return (
+    <Icon>
+      <path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.45-1.2.95-1.2 1.8M12 16.5h.01" />
+      <circle cx="12" cy="12" r="8.5" />
+    </Icon>
+  );
+}
+
+export function PassageIcon() {
+  return (
+    <Icon>
+      <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13" />
+    </Icon>
+  );
+}
+
+export function AnswerKeyIcon() {
+  return (
+    <Icon>
+      <rect x="5" y="4.5" width="14" height="16" rx="2" />
+      <path d="M9 4.5V3h6v1.5M8.5 13l2.5 2.5 4.5-5" />
+    </Icon>
+  );
+}

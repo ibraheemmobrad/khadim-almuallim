@@ -1,7 +1,7 @@
 import { formatNumber } from '@/shared/lib/format';
 import { t, type MessageKey } from '@/shared/lib/i18n';
 import { DocumentInputSchema, type DocumentInput, type DocumentKind } from '@/shared/lib/schema';
-import { wholeNumberParse } from '@/shared/lib/whole-number';
+import { wholeNumberParse } from '@/shared/lib/typed-number';
 
 export type DetailName =
   | 'unitTitle'

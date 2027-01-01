@@ -1,11 +1,13 @@
 import { t } from '@/shared/lib/i18n';
-import type { EditableContent } from '@/features/documents';
+import type { EditableContent, QuestionContent } from '@/features/documents';
 import type { AssetRecord } from '@/shared/lib/schema';
 import { BlobImage } from '@/shared/ui';
 import type { PaperFormat } from '../paper-format';
+import { isLatinText } from '../text-direction';
+import { AnswerLines } from './AnswerLines';
 
 interface PaperBlockViewProps {
-  content: EditableContent;
+  content: Exclude<EditableContent, QuestionContent>;
   assetsById: Map<string, AssetRecord>;
   format: PaperFormat;
 }
@@ -64,19 +66,22 @@ export function PaperBlockView({ content, assetsById, format }: PaperBlockViewPr
         </div>
       );
     case 'answerSpace':
-      return (
-        <div
-          role="img"
-          aria-label={t('paper.answerSpace', { count: format.number(content.lineCount) })}
-        >
-          {Array.from({ length: content.lineCount }, (_, line) => (
-            <div key={line} className="paper-answer-line" />
-          ))}
-        </div>
-      );
+      return <AnswerLines lineCount={content.lineCount} format={format} />;
     case 'pageBreak':
       return <div className="paper-page-break" />;
+    case 'passage':
+      return (
+        <div className="paper-passage">
+          {content.title.trim() !== '' && <p className="paper-passage-title">{content.title}</p>}
+          <p className="paper-text">{content.text}</p>
+        </div>
+      );
   }
+}
+
+/** Undefined keeps the direction of the table, which also suits cells that hold only numbers. */
+function cellDirection(text: string): 'ltr' | undefined {
+  return isLatinText(text) ? 'ltr' : undefined;
 }
 
 function PaperTable({ content }: { content: Extract<EditableContent, { type: 'table' }> }) {
@@ -92,7 +97,7 @@ function PaperTable({ content }: { content: Extract<EditableContent, { type: 'ta
               cell.trim() === '' ? (
                 <td key={index} />
               ) : (
-                <th key={index} scope="col">
+                <th key={index} scope="col" dir={cellDirection(cell)}>
                   {cell}
                 </th>
               ),
@@ -104,7 +109,9 @@ function PaperTable({ content }: { content: Extract<EditableContent, { type: 'ta
         {bodyRows.map((row, rowIndex) => (
           <tr key={rowIndex}>
             {row.map((cell, index) => (
-              <td key={index}>{cell}</td>
+              <td key={index} dir={cellDirection(cell)}>
+                {cell}
+              </td>
             ))}
           </tr>
         ))}

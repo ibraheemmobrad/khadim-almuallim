@@ -4,12 +4,12 @@ import { Link } from 'react-router';
 import { WithDocument } from '@/features/documents';
 import { t } from '@/shared/lib/i18n';
 import type { DocumentRecord } from '@/shared/lib/schema';
-import { Button, buttonClassName, DesignIcon, ListRow, PrintIcon, Screen } from '@/shared/ui';
-import { paperBlocks } from '../paper-blocks';
+import { AnswerKeyIcon, buttonClassName, DesignIcon, ListRow, Screen } from '@/shared/ui';
+import { answerKeyBlocks, paperBlocks } from '../paper-blocks';
 import { paperContentRead, type PaperContent } from '../paper-content';
-import { paperPrint } from '../paper-print';
 import { CheckCard } from './CheckCard';
 import { Paper } from './Paper';
+import { PrintButton } from './PrintButton';
 
 export function ExportScreen() {
   return <WithDocument>{(document) => <DocumentExport document={document} />}</WithDocument>;
@@ -48,30 +48,25 @@ function PrintableDocument({
 
   return (
     <>
-      <div className="space-y-4 print:hidden">
-        <p id="print-help" className="text-muted">
-          {t('paper.help')}
-        </p>
-        <Button
-          className="w-full"
-          aria-describedby="print-help"
-          onClick={() => {
-            if (paperRef.current) void paperPrint(paperRef.current);
-          }}
-        >
-          <PrintIcon />
-          {t('paper.print')}
-        </Button>
-        <ul>
+      <PrintButton paperRef={paperRef} />
+      <ul className="grid gap-2 print:hidden">
+        <ListRow
+          className="bg-surface"
+          to={`/documents/${document.id}/design`}
+          icon={<DesignIcon />}
+          title={t('paper.design', { design: t(`designNames.${document.designKey}`) })}
+          description={t(`designDescriptions.${document.designKey}`)}
+        />
+        {answerKeyBlocks(content.blocks).length > 0 && (
           <ListRow
             className="bg-surface"
-            to={`/documents/${document.id}/design`}
-            icon={<DesignIcon />}
-            title={t('paper.design', { design: t(`designNames.${document.designKey}`) })}
-            description={t(`designDescriptions.${document.designKey}`)}
+            to={`/documents/${document.id}/answer-key`}
+            icon={<AnswerKeyIcon />}
+            title={t('paper.answerKey')}
+            description={t('paper.answerKeyHint')}
           />
-        </ul>
-      </div>
+        )}
+      </ul>
       <CheckCard document={document} content={content} />
       <section aria-label={t('paper.preview')}>
         <Paper ref={paperRef} document={document} content={content} />

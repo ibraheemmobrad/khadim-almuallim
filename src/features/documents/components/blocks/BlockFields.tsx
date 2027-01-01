@@ -1,20 +1,11 @@
-import { useState } from 'react';
 import { t } from '@/shared/lib/i18n';
-import type { BlockContent } from '@/shared/lib/schema';
-import { wholeNumberParse } from '@/shared/lib/whole-number';
 import { SelectField, TextAreaField, TextField } from '@/shared/ui';
 import type { EditableContent } from '../../block-catalog';
+import type { BlockFieldsProps, ContentOf } from './block-fields-props';
 import { ImageFields } from './ImageFields';
+import { LineCountField } from './LineCountField';
+import { QuestionFields } from './QuestionFields';
 import { TableFields } from './TableFields';
-
-interface BlockFieldsProps<Content extends BlockContent> {
-  content: Content;
-  onChange: (content: Content) => void;
-}
-
-type ContentOf<Type extends BlockContent['type']> = Extract<BlockContent, { type: Type }>;
-
-const MAX_LINE_COUNT = 60;
 
 /** The fields for writing one block, by its type. */
 export function BlockFields({ content, onChange }: BlockFieldsProps<EditableContent>) {
@@ -41,9 +32,21 @@ export function BlockFields({ content, onChange }: BlockFieldsProps<EditableCont
     case 'callout':
       return <CalloutFields content={content} onChange={onChange} />;
     case 'answerSpace':
-      return <AnswerSpaceFields content={content} onChange={onChange} />;
+      return (
+        <LineCountField
+          label={t('blocks.lineCount')}
+          lineCount={content.lineCount}
+          onChange={(lineCount) => {
+            onChange({ ...content, lineCount });
+          }}
+        />
+      );
     case 'pageBreak':
       return <p>{t('blocks.pageBreakHelp')}</p>;
+    case 'passage':
+      return <PassageFields content={content} onChange={onChange} />;
+    default:
+      return <QuestionFields content={content} onChange={onChange} />;
   }
 }
 
@@ -143,21 +146,26 @@ function CalloutFields({ content, onChange }: BlockFieldsProps<ContentOf<'callou
   );
 }
 
-function AnswerSpaceFields({ content, onChange }: BlockFieldsProps<ContentOf<'answerSpace'>>) {
-  const [isInvalid, setIsInvalid] = useState(false);
+function PassageFields({ content, onChange }: BlockFieldsProps<ContentOf<'passage'>>) {
   return (
-    <TextField
-      label={t('blocks.lineCount')}
-      inputMode="numeric"
-      defaultValue={content.lineCount}
-      error={isInvalid ? t('blocks.lineCountInvalid') : undefined}
-      autoComplete="off"
-      onChange={(event) => {
-        const lineCount = wholeNumberParse(event.target.value);
-        const isValid = lineCount !== null && lineCount >= 1 && lineCount <= MAX_LINE_COUNT;
-        setIsInvalid(!isValid);
-        if (isValid) onChange({ ...content, lineCount });
-      }}
-    />
+    <>
+      <TextField
+        label={t('questions.passageTitle')}
+        value={content.title}
+        autoComplete="off"
+        onChange={(event) => {
+          onChange({ ...content, title: event.target.value });
+        }}
+      />
+      <TextAreaField
+        label={t('questions.passageText')}
+        hint={t('questions.passageHint')}
+        rows={8}
+        value={content.text}
+        onChange={(event) => {
+          onChange({ ...content, text: event.target.value });
+        }}
+      />
+    </>
   );
 }

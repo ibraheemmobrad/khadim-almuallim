@@ -41,11 +41,16 @@ function kindFacts(document: DocumentRecord, format: PaperFormat): PaperFact[] {
 }
 
 /** The line of facts under the title. Anything the teacher left out is skipped. */
-export function paperFacts(document: DocumentRecord, format: PaperFormat): PaperFact[] {
+export function paperFacts(
+  document: DocumentRecord,
+  totalMarks: number,
+  format: PaperFormat,
+): PaperFact[] {
   const hasSubject = document.subjectKey !== 'other' || document.customSubject !== '';
   return [
     { label: t('paper.subject'), value: hasSubject ? documentSubjectText(document) : '' },
     { label: t('paper.grade'), value: document.gradeLabel },
     ...kindFacts(document, format),
+    { label: t('paper.totalMarks'), value: totalMarks === 0 ? '' : format.number(totalMarks) },
   ].filter(({ value }) => value !== '');
 }

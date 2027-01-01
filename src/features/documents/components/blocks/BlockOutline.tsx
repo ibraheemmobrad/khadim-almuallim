@@ -1,11 +1,19 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
+import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
 import type { BlockRecord } from '@/shared/lib/schema';
 import { buttonClassName } from '@/shared/ui';
-import { BLOCK_ICONS, blockSummaryText, isEditableContent } from '../../block-catalog';
+import {
+  BLOCK_ICONS,
+  blockSummaryText,
+  isEditableContent,
+  questionNumbers,
+  type EditableContent,
+} from '../../block-catalog';
 import { lastOpenedBlockRead, lastOpenedBlockSet } from '../../last-opened-block';
+import { isQuestion, marksTotal } from '../../question';
 import { documentBlockList } from '../../repository';
 import { StoredImage } from './StoredImage';
 
@@ -13,12 +21,14 @@ import { StoredImage } from './StoredImage';
 export function BlockOutline({ documentId }: { documentId: string }) {
   const blocks = useLiveQuery(() => documentBlockList(documentId), [documentId]);
   if (!blocks) return null;
+  const numbers = questionNumbers(blocks);
 
   return (
     <section aria-labelledby="content-heading">
       <h2 id="content-heading" className="mb-4 text-xl font-semibold">
         {t('blocks.content')}
       </h2>
+      <QuestionOverview blocks={blocks} />
       {blocks.length === 0 ? (
         <p className="rounded-4xl border-2 border-dashed border-muted px-6 py-10 text-center text-muted">
           {t('blocks.empty')}
@@ -27,7 +37,7 @@ export function BlockOutline({ documentId }: { documentId: string }) {
         <ol className="grid gap-2">
           {blocks.map((block) => (
             <li key={block.id}>
-              <BlockRow block={block} />
+              <BlockRow block={block} questionNumber={numbers.get(block.id)} />
             </li>
           ))}
         </ol>
@@ -42,7 +52,36 @@ export function BlockOutline({ documentId }: { documentId: string }) {
   );
 }
 
-function BlockRow({ block: { id, documentId, content } }: { block: BlockRecord }) {
+function QuestionOverview({ blocks }: { blocks: BlockRecord[] }) {
+  const { size } = questionNumbers(blocks);
+  if (size === 0) return null;
+  const marks = marksTotal(blocks);
+  return (
+    <p className="mb-4 rounded-3xl bg-tonal px-5 py-3 font-semibold text-on-tonal">
+      {t(marks === 0 ? 'questions.overview' : 'questions.overviewMarks', {
+        count: formatNumber(size),
+        marks: formatNumber(marks),
+      })}
+    </p>
+  );
+}
+
+function blockLabel(content: EditableContent, questionNumber: number | undefined): string {
+  const type = t(`blocks.${content.type}`);
+  if (questionNumber === undefined || !isQuestion(content)) return type;
+  return t(content.marks === 0 ? 'questions.label' : 'questions.labelMarks', {
+    number: formatNumber(questionNumber),
+    type,
+    marks: formatNumber(content.marks),
+  });
+}
+
+interface BlockRowProps {
+  block: BlockRecord;
+  questionNumber: number | undefined;
+}
+
+function BlockRow({ block: { id, documentId, content }, questionNumber }: BlockRowProps) {
   const linkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -65,7 +104,7 @@ function BlockRow({ block: { id, documentId, content } }: { block: BlockRecord }
         <BlockIcon />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm text-muted">{t(`blocks.${content.type}`)}</span>{' '}
+        <span className="block text-sm text-muted">{blockLabel(content, questionNumber)}</span>{' '}
         {content.type === 'image' && (
           <StoredImage
             assetId={content.assetId}

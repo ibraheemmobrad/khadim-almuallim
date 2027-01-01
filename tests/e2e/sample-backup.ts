@@ -43,7 +43,72 @@ const CONTENTS = [
   { type: 'paragraph', text: '' },
 ];
 
-export function sampleBackup({ designKey = 'official' } = {}): string {
+/** Every kind of question. */
+export const QUESTION_CONTENTS = [
+  {
+    type: 'multipleChoice',
+    prompt: 'ما أكبر كواكب المجموعة الشمسية؟',
+    options: ['الأرض', 'المشتري', 'المريخ', 'عطارد'],
+    correctOptionIndex: 1,
+    marks: 2,
+  },
+  {
+    type: 'multipleChoice',
+    prompt: 'ما الذي يسبب تعاقب الليل والنهار؟',
+    options: ['دوران الأرض حول نفسها', 'دوران الأرض حول الشمس', 'دوران القمر حول الأرض'],
+    correctOptionIndex: 0,
+    marks: 2,
+  },
+  { type: 'trueFalse', statement: 'الشمس نجم.', isTrue: true, marks: 1 },
+  { type: 'trueFalse', statement: 'القمر مضيء بذاته.', isTrue: false, marks: 1 },
+  {
+    type: 'fillBlank',
+    text: 'تدور الأرض حول ... في مدة ... يومًا.',
+    answers: ['الشمس', '٣٦٥'],
+    marks: 2,
+  },
+  {
+    type: 'matching',
+    prompt: '',
+    pairs: [
+      { left: 'عطارد', right: 'أقرب الكواكب إلى الشمس' },
+      { left: 'زحل', right: 'له حلقات واضحة' },
+      { left: 'المريخ', right: 'الكوكب الأحمر' },
+    ],
+    marks: 3,
+  },
+  {
+    type: 'ordering',
+    prompt: 'رتّب الكواكب من الأقرب إلى الشمس:',
+    items: ['عطارد', 'الزهرة', 'الأرض'],
+    marks: 1.5,
+  },
+  { type: 'passage', title: 'المذنبات', text: 'المذنب جرم صغير من الجليد والغبار.' },
+  {
+    type: 'essay',
+    prompt: 'كيف يتكون ذيل المذنب؟',
+    modelAnswer: 'تسخّن الشمس الجليد فيتبخر وينطلق معه الغبار.',
+    lineCount: 3,
+    marks: 2.5,
+  },
+  {
+    type: 'multipleChoice',
+    prompt: 'Which planet is red?',
+    options: ['Mars', 'Venus', 'Earth'],
+    correctOptionIndex: 0,
+    marks: 1,
+  },
+];
+
+interface SampleOptions {
+  designKey?: string;
+  contents?: readonly object[];
+}
+
+export function sampleBackup({
+  designKey = 'official',
+  contents = CONTENTS,
+}: SampleOptions = {}): string {
   const icon = {
     ...STAMP,
     mimeType: 'image/png',
@@ -75,7 +140,7 @@ export function sampleBackup({ designKey = 'official' } = {}): string {
       sections: [
         { ...STAMP, id: SECTION_ID, documentId: SAMPLE_DOCUMENT_ID, title: '', position: 0 },
       ],
-      blocks: CONTENTS.map((content, position) => ({
+      blocks: contents.map((content, position) => ({
         ...STAMP,
         id: crypto.randomUUID(),
         documentId: SAMPLE_DOCUMENT_ID,

@@ -8,7 +8,7 @@ import type { PaperContent } from '../paper-content';
 const ROW_CLASSES = 'pressable block min-h-14 rounded-3xl bg-background px-4 py-3';
 
 function issueText(issue: PaperIssue): string {
-  const count = issue.problem === 'emptyCells' ? formatNumber(issue.count) : '';
+  const count = 'count' in issue ? formatNumber(issue.count) : '';
   return t(`check.${issue.problem}`, { count });
 }
 
@@ -19,7 +19,7 @@ interface CheckCardProps {
 
 /** Says in words what may be wrong on the paper. Each point opens the place to fix it. */
 export function CheckCard({ document, content: { blocks, profile } }: CheckCardProps) {
-  const issues = paperCheck(blocks);
+  const issues = paperCheck(blocks, document.kind);
   const isLetterheadMissing = document.pageSettings.hasHeader && profile.schoolName === '';
   const isClear = issues.length === 0 && !isLetterheadMissing;
 
@@ -32,7 +32,7 @@ export function CheckCard({ document, content: { blocks, profile } }: CheckCardP
       {!isClear && (
         <ul className="mt-4 grid gap-2">
           {issues.map((issue) => (
-            <li key={issue.blockId}>
+            <li key={`${issue.blockId}-${issue.problem}`}>
               <Link
                 to={`/documents/${document.id}/blocks/${issue.blockId}`}
                 className={ROW_CLASSES}

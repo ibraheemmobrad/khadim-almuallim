@@ -1,21 +1,29 @@
 import type { ComponentType } from 'react';
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
-import type { BlockContent } from '@/shared/lib/schema';
+import type { BlockContent, BlockRecord } from '@/shared/lib/schema';
 import {
   AnswerSpaceIcon,
   CalloutIcon,
+  EssayIcon,
+  FillBlankIcon,
   HeadingIcon,
   ImageIcon,
   ListIcon,
+  MatchingIcon,
+  MultipleChoiceIcon,
+  OrderingIcon,
   PageBreakIcon,
   ParagraphIcon,
+  PassageIcon,
   TableIcon,
+  TrueFalseIcon,
 } from '@/shared/ui';
+import { isQuestion, QUESTION_TYPES } from './question';
 import { tableColumnCount } from './table';
 
-/** Block types that have an editor. Question and subject types join in later versions. */
-export const BLOCK_TYPES = [
+/** Block types that have an editor. Subject types join in later versions. */
+export const GENERAL_TYPES = [
   'paragraph',
   'heading',
   'list',
@@ -25,6 +33,14 @@ export const BLOCK_TYPES = [
   'answerSpace',
   'pageBreak',
 ] as const satisfies BlockContent['type'][];
+
+/** A passage is listed with the questions that are asked about it, but is not a question itself. */
+export const EXERCISE_TYPES = [
+  ...QUESTION_TYPES,
+  'passage',
+] as const satisfies BlockContent['type'][];
+
+export const BLOCK_TYPES = [...GENERAL_TYPES, ...EXERCISE_TYPES] as const;
 
 export type BlockType = (typeof BLOCK_TYPES)[number];
 export type EditableContent = Extract<BlockContent, { type: BlockType }>;
@@ -38,6 +54,13 @@ export const BLOCK_ICONS: Record<BlockType, ComponentType> = {
   callout: CalloutIcon,
   answerSpace: AnswerSpaceIcon,
   pageBreak: PageBreakIcon,
+  multipleChoice: MultipleChoiceIcon,
+  trueFalse: TrueFalseIcon,
+  fillBlank: FillBlankIcon,
+  matching: MatchingIcon,
+  ordering: OrderingIcon,
+  essay: EssayIcon,
+  passage: PassageIcon,
 };
 
 /** Content of a new block. Images are missing because they need a file and a description first. */
@@ -56,6 +79,28 @@ export const NEW_CONTENT: Record<Exclude<BlockType, 'image'>, EditableContent> =
   callout: { type: 'callout', tone: 'note', title: '', text: '' },
   answerSpace: { type: 'answerSpace', lineCount: 4 },
   pageBreak: { type: 'pageBreak' },
+  multipleChoice: {
+    type: 'multipleChoice',
+    prompt: '',
+    options: ['', '', '', ''],
+    correctOptionIndex: null,
+    marks: 0,
+  },
+  trueFalse: { type: 'trueFalse', statement: '', isTrue: null, marks: 0 },
+  fillBlank: { type: 'fillBlank', text: '', answers: [], marks: 0 },
+  matching: {
+    type: 'matching',
+    prompt: '',
+    pairs: [
+      { left: '', right: '' },
+      { left: '', right: '' },
+      { left: '', right: '' },
+    ],
+    marks: 0,
+  },
+  ordering: { type: 'ordering', prompt: '', items: [], marks: 0 },
+  essay: { type: 'essay', prompt: '', modelAnswer: '', lineCount: 4, marks: 0 },
+  passage: { type: 'passage', title: '', text: '' },
 };
 
 export function isEditableContent(content: BlockContent): content is EditableContent {
@@ -68,6 +113,14 @@ export function isBlankText(content: EditableContent): boolean {
     !['table', 'image', 'answerSpace', 'pageBreak'].includes(content.type) &&
     blockSummaryText(content) === ''
   );
+}
+
+/** Numbers of the written questions, by block id. The editor and the paper count alike. */
+export function questionNumbers(blocks: BlockRecord[]): Map<string, number> {
+  const written = blocks.filter(
+    ({ content }) => isQuestion(content) && isEditableContent(content) && !isBlankText(content),
+  );
+  return new Map(written.map(({ id }, index) => [id, index + 1]));
 }
 
 function joinTexts(texts: string[]): string {
@@ -99,5 +152,21 @@ export function blockSummaryText(content: EditableContent): string {
       return content.caption.trim();
     case 'pageBreak':
       return '';
+    case 'multipleChoice':
+      return content.prompt.trim() || joinTexts(content.options);
+    case 'trueFalse':
+      return content.statement.trim();
+    case 'fillBlank':
+      return content.text.trim();
+    case 'matching':
+      return (
+        content.prompt.trim() || joinTexts(content.pairs.flatMap((pair) => Object.values(pair)))
+      );
+    case 'ordering':
+      return content.prompt.trim() || joinTexts(content.items);
+    case 'essay':
+      return content.prompt.trim();
+    case 'passage':
+      return joinTexts([content.title, content.text]);
   }
 }

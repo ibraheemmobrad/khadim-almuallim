@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
 import type { BlockRecord } from '@/shared/lib/schema';
@@ -17,7 +17,9 @@ import {
 } from '@/shared/ui';
 import { isEditableContent, type EditableContent } from '../../block-catalog';
 import { lastOpenedBlockSet } from '../../last-opened-block';
+import { isQuestion, similarQuestionCreate, type QuestionContent } from '../../question';
 import {
+  blockCreate,
   blockDelete,
   blockMove,
   blockRead,
@@ -57,6 +59,7 @@ interface BlockEditorProps {
 function BlockEditor({ block, initialContent }: BlockEditorProps) {
   const { id, documentId } = block;
   const documentPath = `/documents/${documentId}`;
+  const navigate = useNavigate();
   const closeScreen = useCloseScreen(documentPath);
   const blocks = useLiveQuery(() => documentBlockList(documentId), [documentId]);
   const [content, setContent] = useState(initialContent);
@@ -95,6 +98,20 @@ function BlockEditor({ block, initialContent }: BlockEditorProps) {
     }
   }
 
+  async function handleSimilarAdd(question: QuestionContent): Promise<void> {
+    setStatus(null);
+    try {
+      const similar = await blockCreate(
+        block.sectionId,
+        similarQuestionCreate(question),
+        block.position + 1,
+      );
+      await navigate(`${documentPath}/blocks/${similar.id}`, { replace: true });
+    } catch (error) {
+      setStatus({ tone: 'error', text: t(storageErrorMessageKey(error)) });
+    }
+  }
+
   async function handleDelete(): Promise<void> {
     setIsConfirmingDelete(false);
     autosaver.cancel();
@@ -122,7 +139,16 @@ function BlockEditor({ block, initialContent }: BlockEditorProps) {
       </div>
 
       <div className="grid gap-3">
-        <Link to={addPath(documentId, id)} replace className={buttonClassName('primary')}>
+        {isQuestion(content) && (
+          <Button onClick={() => void handleSimilarAdd(content)}>
+            {t('questions.addSimilar')}
+          </Button>
+        )}
+        <Link
+          to={addPath(documentId, id)}
+          replace
+          className={buttonClassName(isQuestion(content) ? 'tonal' : 'primary')}
+        >
           {t('blocks.addAfter')}
         </Link>
         <Button variant="tonal" onClick={closeScreen}>

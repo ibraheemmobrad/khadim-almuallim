@@ -11,3 +11,14 @@ export { WithDocument } from './components/WithDocument';
 export { isBlankText, isEditableContent, type EditableContent } from './block-catalog';
 export { documentSubjectText } from './document-text';
 export { documentAssetList, documentBlockList, documentLookUpdate } from './repository';
+export { questionNumbers } from './block-catalog';
+export {
+  blankCount,
+  blankSplit,
+  isQuestion,
+  marksTotal,
+  optionLetter,
+  QUESTION_TYPES,
+  type QuestionContent,
+  type QuestionType,
+} from './question';

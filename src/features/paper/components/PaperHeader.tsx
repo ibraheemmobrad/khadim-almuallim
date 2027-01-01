@@ -8,12 +8,22 @@ interface PaperHeaderProps {
   document: DocumentRecord;
   profile: ProfileRecord;
   logo: AssetRecord | undefined;
+  totalMarks: number;
+  isAnswerKey: boolean;
   format: PaperFormat;
 }
 
-export function PaperHeader({ document, profile, logo, format }: PaperHeaderProps) {
-  const facts = paperFacts(document, format);
-  const hasStudentFields = document.kind === 'exam' || document.kind === 'worksheet';
+export function PaperHeader({
+  document,
+  profile,
+  logo,
+  totalMarks,
+  isAnswerKey,
+  format,
+}: PaperHeaderProps) {
+  const facts = paperFacts(document, totalMarks, format);
+  const hasStudentFields =
+    !isAnswerKey && (document.kind === 'exam' || document.kind === 'worksheet');
   const instructions = 'instructions' in document.details ? document.details.instructions : '';
 
   return (
@@ -21,6 +31,7 @@ export function PaperHeader({ document, profile, logo, format }: PaperHeaderProp
       <div className="paper-header">
         {document.pageSettings.hasHeader && <Letterhead profile={profile} logo={logo} />}
         <h2>{document.title}</h2>
+        {isAnswerKey && <p className="paper-subtitle">{t('paper.answerKey')}</p>}
         {document.kind === 'book' && document.details.subtitle !== '' && (
           <p className="paper-subtitle">{document.details.subtitle}</p>
         )}
@@ -38,9 +49,12 @@ export function PaperHeader({ document, profile, logo, format }: PaperHeaderProp
         <div className="paper-student">
           <p>{t('paper.studentName')}</p>
           <p>{t('paper.studentClass')}</p>
+          {totalMarks > 0 && <p>{t('paper.studentMarks')}</p>}
         </div>
       )}
-      {instructions.trim() !== '' && <p className="paper-instructions">{instructions}</p>}
+      {!isAnswerKey && instructions.trim() !== '' && (
+        <p className="paper-instructions">{instructions}</p>
+      )}
     </>
   );
 }

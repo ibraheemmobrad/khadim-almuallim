@@ -51,12 +51,13 @@ test('lists only the facts that the teacher wrote', () => {
     subjectKey: 'science',
     details: { durationMinutes: 45 },
   });
-  expect(paperFacts(exam, format)).toEqual([
+  expect(paperFacts(exam, 12.5, format)).toEqual([
     { label: 'المادة', value: 'العلوم' },
     { label: 'الزمن', value: '٤٥ دقيقة' },
+    { label: 'الدرجة الكلية', value: '١٢٫٥' },
   ]);
   const freeform = DocumentSchema.parse({ ...recordStampCreate(), kind: 'freeform', title: 'حر' });
-  expect(paperFacts(freeform, format)).toEqual([]);
+  expect(paperFacts(freeform, 0, format)).toEqual([]);
 });
 
 test('leaves out empty texts and page breaks that would print an empty page', () => {
@@ -94,14 +95,16 @@ test('reports empty blocks, lonely headings and empty cells with their place', (
     },
     heading('أخير'),
   );
-  expect(paperCheck(blocks).map(({ blockNumber, problem }) => ({ blockNumber, problem }))).toEqual([
+  expect(
+    paperCheck(blocks, 'freeform').map(({ blockNumber, problem }) => ({ blockNumber, problem })),
+  ).toEqual([
     { blockNumber: 4, problem: 'headingAlone' },
     { blockNumber: 5, problem: 'emptyBlock' },
     { blockNumber: 7, problem: 'emptyCells' },
     { blockNumber: 8, problem: 'headingAlone' },
   ]);
-  expect(paperCheck(blocks)[2]).toMatchObject({ count: 2, blockType: 'table' });
-  expect(paperCheck(blocksOf(paragraph('نص')))).toEqual([]);
+  expect(paperCheck(blocks, 'freeform')[2]).toMatchObject({ count: 2, blockType: 'table' });
+  expect(paperCheck(blocksOf(paragraph('نص')), 'freeform')).toEqual([]);
 });
 
 test('sets the page from the margins, the digits and the design', () => {

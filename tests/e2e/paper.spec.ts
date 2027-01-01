@@ -44,6 +44,28 @@ test('the paper shows the letterhead, the facts and the content', async ({ page 
   await expect(paper.getByRole('columnheader', { name: 'المرحلة' })).toBeVisible();
 });
 
+test('table cells start at the side of their language, numbers included', async ({ page }) => {
+  const table = {
+    type: 'table',
+    rows: [
+      ['العدد', 'الكلمة'],
+      ['١٢', 'word'],
+    ],
+    hasHeaderRow: true,
+  };
+  await sampleExportOpen(page, sampleBackup({ contents: [table] }));
+  const textSide = (name: string) =>
+    page.getByRole('cell', { name }).evaluate((cell) => {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      const text = range.getBoundingClientRect();
+      const box = cell.getBoundingClientRect();
+      return text.left - box.left > box.right - text.right ? 'right' : 'left';
+    });
+  expect(await textSide('١٢')).toBe('right');
+  expect(await textSide('word')).toBe('left');
+});
+
 test('the print button opens the print window with the title as file name', async ({ page }) => {
   await page.addInitScript(() => {
     window.print = () => {
