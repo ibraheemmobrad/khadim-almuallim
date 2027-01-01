@@ -41,11 +41,13 @@ const PageSettingsSchema = z.object({
   hasHeader: z.boolean().default(true),
 });
 
-const shortText = z.string().max(200).default('');
+export const TITLE_MAX_LENGTH = 200;
+
+const shortText = z.string().trim().max(200).default('');
 const longText = z.string().max(5000).default('');
 
 const documentShape = {
-  title: z.string().trim().min(1).max(200),
+  title: z.string().trim().min(1).max(TITLE_MAX_LENGTH),
   subjectKey: z.enum(SUBJECT_KEYS).default('other'),
   /** Subject name when subjectKey is "other". */
   customSubject: shortText,
@@ -125,3 +127,5 @@ export const DocumentSchema = z.discriminatedUnion('kind', [
 /** What a caller must provide; fields with defaults are optional. */
 export type DocumentInput = z.input<typeof DocumentInputSchema>;
 export type DocumentRecord = z.output<typeof DocumentSchema>;
+export type DocumentKind = DocumentRecord['kind'];
+export type SubjectKey = (typeof SUBJECT_KEYS)[number];

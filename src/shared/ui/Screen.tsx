@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { t } from '@/shared/lib/i18n';
 import { BackIcon } from './icons';
+import { ScreenTitle } from './ScreenTitle';
 import { useReturnTo } from './useReturnTo';
 
 interface ScreenProps {
@@ -38,9 +39,9 @@ export function Screen({
             <BackIcon />
           </Link>
         )}
-        <h1 tabIndex={-1} className={backTo ? 'text-2xl font-bold' : 'text-3xl font-bold'}>
+        <ScreenTitle className={backTo ? 'text-2xl font-bold' : 'text-3xl font-bold'}>
           {title}
-        </h1>
+        </ScreenTitle>
       </header>
       {children}
     </main>

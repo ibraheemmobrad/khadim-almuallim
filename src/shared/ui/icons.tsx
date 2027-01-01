@@ -39,6 +39,66 @@ export function ForwardIcon() {
   );
 }
 
+export function DocumentsIcon() {
+  return (
+    <Icon>
+      <path d="M8 3.5h6l5 5V17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2zM14 3.5v5h5" />
+      <path d="M9.5 12.5h6m-6 3h4" />
+    </Icon>
+  );
+}
+
+export function LessonPlanIcon({ className = 'size-8' }: IconProps) {
+  return (
+    <Icon className={className}>
+      <rect x="4" y="5" width="16" height="15.5" rx="2.5" />
+      <path d="M8 3v4m8-4v4M4 10h16M8.5 15.5l2.2 2 4.3-4" />
+    </Icon>
+  );
+}
+
+export function ExamIcon({ className = 'size-8' }: IconProps) {
+  return (
+    <Icon className={className}>
+      <rect x="4.5" y="3" width="15" height="18" rx="2.5" />
+      <path d="m8 8.5 1.2 1.2L11.5 7.5M8 15l1.2 1.2 2.3-2.2M14 8.8h2.5M14 15.3h2.5" />
+    </Icon>
+  );
+}
+
+export function WorksheetIcon({ className = 'size-8' }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M19 11V5.5A2.5 2.5 0 0 0 16.5 3h-9A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21H11M9 8h6m-6 4h3" />
+      <path d="m14 20.5.7-3 4.8-4.8a1.6 1.6 0 0 1 2.3 2.3L17 19.8z" />
+    </Icon>
+  );
+}
+
+export function BookIcon({ className = 'size-8' }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M12 6.5C9.8 4.8 7 4.2 3 4.5v13.5c4-.3 6.8.3 9 2 2.2-1.7 5-2.3 9-2V4.5c-4-.3-6.8.3-9 2zM12 6.5V20" />
+    </Icon>
+  );
+}
+
+export function SummaryIcon({ className = 'size-8' }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M9.5 17.5h5M10 20.5h4M12 3a6.5 6.5 0 0 0-3.8 11.8c.7.5 1.3 1.4 1.3 2.7h5c0-1.3.6-2.2 1.3-2.7A6.5 6.5 0 0 0 12 3z" />
+    </Icon>
+  );
+}
+
+export function FreeformIcon({ className = 'size-8' }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M4 20l1.2-4.8L16.5 3.9a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8zM14 6.5l3.5 3.5" />
+    </Icon>
+  );
+}
+
 export function PersonIcon() {
   return (
     <Icon className="size-6 shrink-0">
@@ -51,8 +111,8 @@ export function PersonIcon() {
 export function BackupIcon() {
   return (
     <Icon className="size-6 shrink-0">
-      <path d="M12 3.5 5 6v5.500c0 4.3 2.9 7.5 7 9 4.1-1.5 7-4.7 7-9V6z" />
-      <path d="m9 12 2.2 2.200L15.3 10" />
+      <path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.5 7 9 4.1-1.5 7-4.7 7-9V6z" />
+      <path d="m9 12 2.2 2.2L15.3 10" />
     </Icon>
   );
 }

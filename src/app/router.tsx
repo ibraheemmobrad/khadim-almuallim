@@ -14,10 +14,38 @@ export const router = createHashRouter([
         children: [
           { index: true, Component: HomeScreen },
           {
+            path: 'documents',
+            lazy: async () => ({
+              Component: (await import('@/features/documents')).DocumentsScreen,
+            }),
+          },
+          {
             path: 'settings',
             lazy: async () => ({ Component: (await import('@/features/settings')).SettingsScreen }),
           },
         ],
+      },
+      {
+        path: 'documents/new',
+        lazy: async () => ({
+          Component: (await import('@/features/documents')).DocumentKindScreen,
+        }),
+      },
+      {
+        path: 'documents/new/:kind',
+        lazy: async () => ({
+          Component: (await import('@/features/documents')).DocumentCreateScreen,
+        }),
+      },
+      {
+        path: 'documents/:documentId',
+        lazy: async () => ({ Component: (await import('@/features/documents')).DocumentScreen }),
+      },
+      {
+        path: 'documents/:documentId/details',
+        lazy: async () => ({
+          Component: (await import('@/features/documents')).DocumentDetailsScreen,
+        }),
       },
       {
         path: 'profile',

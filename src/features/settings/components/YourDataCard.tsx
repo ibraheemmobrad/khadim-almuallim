@@ -1,35 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import type { ReactNode } from 'react';
-import { Link } from 'react-router';
 import { lastBackupText } from '@/features/backup';
 import { profileRead } from '@/features/profile';
 import { t } from '@/shared/lib/i18n';
-import { BackupIcon, ForwardIcon, PersonIcon } from '@/shared/ui';
-
-interface RowProps {
-  to: string;
-  icon: ReactNode;
-  title: string;
-  description: string;
-}
-
-function Row({ to, icon, title, description }: RowProps) {
-  return (
-    <li>
-      <Link
-        to={to}
-        className="pressable flex min-h-18 items-center gap-4 rounded-3xl bg-background px-4 py-3"
-      >
-        {icon}
-        <span className="flex-1">
-          <span className="block font-semibold">{title}</span>
-          <span className="block text-sm text-muted">{description}</span>
-        </span>
-        <ForwardIcon />
-      </Link>
-    </li>
-  );
-}
+import { BackupIcon, ListRow, PersonIcon } from '@/shared/ui';
 
 export function YourDataCard() {
   const profile = useLiveQuery(profileRead);
@@ -41,13 +14,15 @@ export function YourDataCard() {
         {t('settings.yourData')}
       </h2>
       <ul className="mt-4 grid gap-2">
-        <Row
+        <ListRow
+          className="bg-background"
           to="/profile"
           icon={<PersonIcon />}
           title={t('settings.profileLink')}
           description={teacherName === '' ? t('settings.profileHint') : teacherName}
         />
-        <Row
+        <ListRow
+          className="bg-background"
           to="/backup"
           icon={<BackupIcon />}
           title={t('settings.backupLink')}

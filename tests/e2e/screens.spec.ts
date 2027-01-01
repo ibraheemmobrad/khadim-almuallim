@@ -3,6 +3,10 @@ import { expect, test } from '@playwright/test';
 
 const SCREENS = [
   { name: 'home', path: './' },
+  { name: 'documents', path: './#/documents' },
+  { name: 'new document', path: './#/documents/new' },
+  { name: 'new exam', path: './#/documents/new/exam' },
+  { name: 'missing document', path: './#/documents/none' },
   { name: 'settings', path: './#/settings' },
   { name: 'profile', path: './#/profile' },
   { name: 'backup', path: './#/backup' },

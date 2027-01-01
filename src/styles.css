@@ -64,6 +64,12 @@
   --on-accent: light-dark(#4b2e00, #ffddae);
   --danger: light-dark(#a3271b, #ffb4a8);
   --on-danger: light-dark(#ffffff, #5c0f06);
+  --tint-lesson-plan: light-dark(#c9ead8, #1d4636);
+  --tint-exam: light-dark(#ffd9a0, #5a3b0c);
+  --tint-worksheet: light-dark(#cfe3fb, #1f3f5e);
+  --tint-book: light-dark(#f7d0cf, #5c2b2d);
+  --tint-summary: light-dark(#e2d8f7, #41336a);
+  --tint-freeform: light-dark(#dbe3d3, #38432f);
   --tab-bar-height: 5rem;
 }
 
@@ -99,6 +105,8 @@
     color: var(--ink);
     line-height: 1.75;
     overscroll-behavior-y: none;
+    /* Keeps focused controls clear of the tab bar. */
+    scroll-padding-block-end: calc(var(--tab-bar-height) + 1rem);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -221,6 +229,15 @@
     background: #14251d;
     color: #e6eee9;
     box-shadow: 0 8px 28px rgb(0 0 0 / 0.3);
+  }
+
+  /* Leaves room to scroll the last control above the bar. */
+  :root:has(.snackbar) {
+    scroll-padding-block-end: 14rem;
+
+    .screen {
+      padding-block-end: 14rem;
+    }
   }
 
   .pressable {

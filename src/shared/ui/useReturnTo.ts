@@ -25,3 +25,12 @@ export function useReturnTo(): (event: MouseEvent) => void {
     void navigate(-1);
   };
 }
+
+/** Closes the current screen from code, for example after saving. */
+export function useCloseScreen(parentPath: string): () => void {
+  const navigate = useNavigate();
+  return () => {
+    if (hasPreviousScreen()) void navigate(-1);
+    else void navigate(parentPath, { replace: true });
+  };
+}

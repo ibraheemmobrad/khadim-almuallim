@@ -1,37 +1,51 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
+import { KindGrid } from '@/shared/catalog';
 import { t } from '@/shared/lib/i18n';
 import { InstallCard } from '@/shared/pwa';
-import { buttonClassName } from '@/shared/ui';
+import { buttonClassName, ScreenTitle } from '@/shared/ui';
+
+// Loaded after the first paint, because it brings the database code with it.
+const RecentDocuments = lazy(async () => ({
+  default: (await import('@/features/documents')).RecentDocuments,
+}));
 
 export function HomeScreen() {
   return (
     <main className="screen screen-with-tabs">
       <title>{t('app.name')}</title>
-      <header className="flex flex-col items-center gap-4 pt-6 text-center">
+      <header className="flex items-center gap-4">
         <img
           src={`${import.meta.env.BASE_URL}favicon.svg`}
           alt=""
-          width={104}
-          height={104}
-          className="size-26"
+          width={64}
+          height={64}
+          className="size-16 shrink-0"
         />
-        <h1 tabIndex={-1} className="text-4xl font-bold text-primary-strong">
-          {t('app.name')}
-        </h1>
-        <p className="max-w-xs text-lg text-balance text-muted">{t('app.tagline')}</p>
+        <div>
+          <ScreenTitle className="text-3xl font-bold text-primary-strong">
+            {t('app.name')}
+          </ScreenTitle>
+          <p className="text-muted">{t('app.tagline')}</p>
+        </div>
       </header>
 
       <InstallCard />
 
-      <section aria-labelledby="welcome-heading" className="card bg-surface">
-        <h2 id="welcome-heading" className="text-2xl font-semibold">
-          {t('home.createTitle')}
+      <section aria-labelledby="create-heading">
+        <h2 id="create-heading" className="mb-4 text-xl font-semibold">
+          {t('documents.chooseKind')}
         </h2>
-        <p className="mt-2 text-muted">{t('home.createIntro')}</p>
-        <Link to="/print-trial" className={buttonClassName('primary', 'mt-6 w-full')}>
-          {t('home.openTrial')}
-        </Link>
+        <KindGrid />
       </section>
+
+      <Suspense fallback={null}>
+        <RecentDocuments />
+      </Suspense>
+
+      <Link to="/print-trial" className={buttonClassName('tonal', 'w-full')}>
+        {t('home.openTrial')}
+      </Link>
     </main>
   );
 }

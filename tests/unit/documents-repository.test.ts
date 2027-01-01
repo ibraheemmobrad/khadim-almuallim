@@ -20,7 +20,7 @@ import {
   sectionList,
   sectionMove,
   sectionRename,
-} from '@/features/documents';
+} from '@/features/documents/repository';
 import { db } from '@/shared/lib/db';
 import type { BlockRecord } from '@/shared/lib/schema';
 

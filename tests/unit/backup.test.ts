@@ -1,7 +1,12 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, test } from 'vitest';
-import { blockCreate, documentCreate, imageBlockCreate, sectionList } from '@/features/documents';
+import {
+  blockCreate,
+  documentCreate,
+  imageBlockCreate,
+  sectionList,
+} from '@/features/documents/repository';
 import {
   BackupError,
   backupDataMigrate,
