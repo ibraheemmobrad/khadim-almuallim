@@ -4,6 +4,19 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.4.0]
+
+### Added
+
+- Create lesson plans, exams, worksheets, books, summaries and free documents.
+- Documents tab and recent work on the home screen.
+- Edit a document's details, copy it, or delete it after confirmation.
+- New documents start with the subject and grade of the latest one.
+
+### Fixed
+
+- Messages at the bottom of the screen no longer cover the last button.
+
 ## [0.3.0]
 
 ### Added

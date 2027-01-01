@@ -28,6 +28,12 @@ sighted people and behave like a native mobile app.
 - Only repositories and `backup.ts` use Dexie. Each write is parsed first, and any change inside a
   document updates the document's `updatedAt`, which merging relies on.
 - Show failures with `storageErrorMessageKey()` and `StatusMessage`.
+- `shared/catalog/` holds document kinds with their icons and colours. It imports schema **types**
+  only, so the home screen renders without Dexie and Zod.
+- Forms: `document-form.ts` checks `FormData` with Zod and returns messages by field name. Focus moves
+  to the first invalid field. Typed numbers go through `wholeNumberParse()`.
+- `toastShow()` confirms an action that leaves the screen; `StatusMessage` is for the same screen.
+- After delete or save, leave with `useCloseScreen()`, which keeps the back history clean.
 - Theme: `shared/lib/theme.ts` sets `data-theme` on `<html>`; colour tokens use `light-dark()`.
 - No backend and no runtime network calls. The CSP is added at build time in `vite.config.ts`.
 
@@ -35,7 +41,7 @@ sighted people and behave like a native mobile app.
 
 - Every user-facing string goes through `t()`. Numbers go through `formatNumber()`.
 - Logical CSS only. Colours come from the tokens in `src/styles.css`; never raw colours in screens.
-- Build screens with `Screen` from `shared/ui`. Each screen has one `<h1 tabIndex={-1}>` (focused on navigation) and sets its own `<title>`.
+- Build screens with `Screen` (or `ScreenTitle`, which moves focus to the title) from `shared/ui`. Each screen has one `<h1 tabIndex={-1}>` (focused on navigation) and sets its own `<title>`.
 - Touch targets are at least 44px. Nothing depends on sight, drag and drop, or gestures.
 - Papers keep their own colours and ignore dark mode.
 - Exact dependency versions. Ask the owner before adding any dependency.

@@ -2,9 +2,10 @@
 
 ## Status
 
-Phases 0 to 2 are done and live at https://ibraheemmobrad.github.io/khadim-almuallim/. The owner has
-not reported detailed results of the phone trials. Next: the owner tries backup and restore on the
-teacher's phone and approves Phase 3.
+Phases 0 to 2 and Phase 3 part 1 are done and live at
+https://ibraheemmobrad.github.io/khadim-almuallim/. The owner was asked twice whether PDF export
+works from the installed app with TalkBack and has not answered; this must be settled before part 3.
+Next: the owner tries creating documents and approves part 2, the editor.
 
 ## Phases (the owner reviews after each one)
 
@@ -12,9 +13,9 @@ teacher's phone and approves Phase 3.
 - [x] Phase 1: app shell: navigation, theme override, install prompt, update prompt, offline status
 - [x] Phase 2: Dexie schema, repositories, backup export and import
 - [ ] Phase 3: features, one at a time
-  1. Document list, and the profile's logo and defaults (names were done in Phase 2)
+  1. Document list, details, copy and delete (done)
   2. Editor with general blocks
-  3. Print designs and the pre-export text check
+  3. Print designs, the pre-export text check, and the profile's logo and paper defaults
   4. Exams, worksheets and answer key
   5. Quick entry: plain text to questions
   6. Lesson plans
@@ -55,13 +56,12 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 
 ## Known issues and open checks
 
-- The documents repository has no screens yet; block shapes may still change until Phase 3 ships
-  them, because no user data of that kind exists.
+- Sections and blocks have no screens yet; their shapes may still change until part 2 ships, because
+  no user data of that kind exists.
 - The space shown in Settings covers all of the owner's GitHub Pages sites, which share an origin.
 - No detailed result was reported for printing from the installed app or for the print window with
   TalkBack. Confirm both before the export work in Phase 3.
 - Losing the connection is not announced: nothing stops working, so it would only distract.
-- The third tab, for the teacher's documents, arrives with the document list in Phase 3.
 - `print-trial` is temporary. Remove it when the real export feature lands in Phase 3.
-- Initial JavaScript is about 109 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
+- Initial JavaScript is about 111 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
   the screens that need them.
