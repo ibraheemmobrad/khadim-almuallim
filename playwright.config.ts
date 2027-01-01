@@ -5,10 +5,17 @@ const appUrl = `http://localhost:${String(PREVIEW_PORT)}${BASE_PATH}`;
 // Optional: use an already installed Chromium instead of the one Playwright downloads.
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
 
+const UPDATE_TEST = 'update.spec.ts';
+
 export default defineConfig({
   testDir: 'tests/e2e',
-  // Tests share one dist/ folder and the update test replaces its service worker for a moment.
-  workers: 1,
+  fullyParallel: true,
+  workers: 3,
+  projects: [
+    { name: 'app', testIgnore: UPDATE_TEST },
+    // Runs alone at the end, because it changes the service worker that all tests share.
+    { name: 'update', testMatch: UPDATE_TEST, dependencies: ['app'] },
+  ],
   forbidOnly: Boolean(process.env.CI),
   reporter: 'list',
   use: {
