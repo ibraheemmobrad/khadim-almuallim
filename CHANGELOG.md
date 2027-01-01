@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.8.0]
+
+### Added
+
+- Quick entry: write, paste or dictate many questions as one text. The app recognises their types,
+  options, answers and marks, and shows what it understood before adding them.
+- The text is saved as it is typed, and is part of backups until its questions are added.
+
+### Changed
+
+- Database version 2 adds the `drafts` table. Backups of version 1 are still accepted.
+
 ## [0.7.0]
 
 ### Added

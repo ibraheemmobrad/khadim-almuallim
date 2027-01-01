@@ -48,6 +48,9 @@ sighted people and behave like a native mobile app.
 - Questions: `documents/question.ts` knows the question types, `question-parts.ts` turns one into what
   both the paper and the answer key print. The mixed order comes from the block id (`shuffle.ts`), so
   the two always agree: never replace it with a random order.
+- Quick entry: `question-lines.ts` says what a single line is, `question-parser.ts` joins lines into
+  questions. Both are pure. Text that is not understood must stay visible in the review, never
+  vanish. Add an example to `question-parser.test.ts` for every new form.
 - A question whose text starts with a Latin letter is laid out from left to right.
 - After changing paper styles, export PDFs of all designs and look at every page. The sample in
   `tests/e2e/sample-backup.ts` has every block type.
@@ -70,6 +73,7 @@ Database `khadim-almuallim` in `src/shared/lib/db.ts`. All of the owner's GitHub
 origin, so names of databases and storage keys must stay specific.
 
 - Version 1 (app 0.3.0): `documents`, `sections`, `blocks`, `assets`, `profiles`.
+- Version 2 (app 0.8.0): adds `drafts`, the text of quick entry, at most one per document.
 
 To change the schema: add `db.version(n)` with `upgrade()`, raise `SCHEMA_VERSION`, add the matching
 entry to `BACKUP_MIGRATIONS` in `backup.ts`, test both against data of the previous version, and
