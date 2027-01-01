@@ -1,0 +1,47 @@
+# Khadim Al-Muallim
+
+Offline-first Arabic PWA for a blind teacher to create lesson plans, books and exams and export
+them as PDF. The main user works on **Android with TalkBack**. The app must also look attractive to
+sighted people and behave like a native mobile app.
+
+## Commands
+
+- `pnpm dev`, `pnpm build`, `pnpm preview`
+- `pnpm lint` (ESLint + Prettier check), `pnpm format`, `pnpm typecheck`, `pnpm test`
+- `pnpm test:e2e` runs against `dist/`, so build first. Set `PLAYWRIGHT_CHROMIUM_PATH` to use an
+  already installed Chromium. Vite allows one preview server per project at a time.
+- `pnpm icons` regenerates `public/icons/` from `public/favicon.svg`.
+
+## Architecture
+
+- `app.config.ts`: base path, shared by Vite and Playwright. It must match the repository name.
+- `src/app/`: hash router, layout, focus handling. Screens other than home are lazy-loaded.
+- `src/features/<feature>/`: exposes only its `index.ts` (enforced by ESLint).
+- `src/shared/`: `ui/`, `lib/`, `pwa/`. Never imports from `features/` or `app/` (enforced).
+- `src/locales/`: `ar.json` is the source of message keys; `en.json` must have the same keys.
+- No backend and no runtime network calls. The CSP is added at build time in `vite.config.ts`.
+
+## Conventions
+
+- Every user-facing string goes through `t()`. Numbers go through `formatNumber()`.
+- Logical CSS only. Colours come from the tokens in `src/styles.css`; never raw colours in screens.
+- Each screen has one `<h1 tabIndex={-1}>` (focused on navigation) and sets its own `<title>`.
+- Touch targets are at least 44px. Nothing depends on sight, drag and drop, or gestures.
+- Papers keep their own colours and ignore dark mode.
+- Exact dependency versions. Ask the owner before adding any dependency.
+- Conventional Commits. TypeScript stays on 6.0.x until typescript-eslint supports 7.
+
+## Data schema versions
+
+None yet. The first version arrives in Phase 2. The database must be named `khadim-almuallim`:
+all of the owner's GitHub Pages sites share one origin, so generic names could collide.
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`: lint, types, unit tests, build, e2e, then
+deploy to GitHub Pages. Never commit `dist/`.
+
+## Project documents
+
+- `docs/PROGRESS.md`: status and the approved plan. Read it first in a new session.
+- `docs/decisions/`: architecture decision records.
