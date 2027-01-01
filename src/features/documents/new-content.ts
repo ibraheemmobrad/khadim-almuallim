@@ -13,6 +13,9 @@ export async function newContentCreate(
   type: Exclude<BlockType, 'image'>,
 ): Promise<BlockContent> {
   const newContent = NEW_CONTENT[type];
+  if (newContent.type === 'equation' && document.subjectKey === 'chemistry') {
+    return { ...newContent, notation: 'chemistry' };
+  }
   if (!isQuestion(newContent)) return newContent;
 
   const blocks = await documentBlockList(document.id);

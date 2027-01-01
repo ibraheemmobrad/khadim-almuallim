@@ -269,3 +269,70 @@ export const SUBJECT_CONTENTS = [
     ],
   },
 ];
+
+/** The blocks that are written as lines or in several fields. */
+export const MORE_SUBJECT_CONTENTS = [
+  {
+    type: 'hadith',
+    narrator: 'عن عمر بن الخطاب رضي الله عنه',
+    text: 'إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى',
+    source: 'متفق عليه',
+  },
+  {
+    type: 'grammarAnalysis',
+    rows: [
+      { word: 'العلمُ', analysis: 'مبتدأ مرفوع، وعلامة رفعه الضمة الظاهرة على آخره.' },
+      { word: 'نورٌ', analysis: 'خبر مرفوع، وعلامة رفعه الضمة الظاهرة على آخره.' },
+    ],
+  },
+  {
+    type: 'timeline',
+    events: [
+      { date: '١ هـ', description: 'الهجرة النبوية' },
+      { date: '٢ هـ', description: 'غزوة بدر' },
+      { date: '٨ هـ', description: 'فتح مكة' },
+    ],
+  },
+  {
+    type: 'solutionSteps',
+    problem: 'أوجد قيمة س: ٢س + ٣ = ١١',
+    steps: ['نطرح ٣ من الطرفين: ٢س = ٨', 'نقسم الطرفين على ٢'],
+    answer: 'س = ٤',
+  },
+  {
+    type: 'equation',
+    notation: 'chemistry',
+    expression: [
+      'CaCO3(s) ينتج [حرارة] CaO(s) + CO2(g)',
+      'N2 + 3H2 تفاعل عكسي 2NH3',
+      'Zn + Cu^2+ -> Zn^2+ + Cu',
+      'هيدروجين + أكسجين ينتج ماء',
+    ].join('\n'),
+  },
+  {
+    type: 'experiment',
+    title: 'تبخر الماء',
+    materials: ['كأس زجاجي', 'ماء'],
+    steps: ['نضع الماء في الكأس', 'نتركه تحت الشمس يومًا'],
+    observation: 'نقص مستوى الماء.',
+    conclusion: 'يتحول الماء إلى بخار بالحرارة.',
+  },
+  {
+    type: 'vocabulary',
+    languageCode: 'en',
+    entries: [
+      { term: 'water', meaning: 'ماء' },
+      { term: 'to evaporate', meaning: 'يتبخر' },
+    ],
+  },
+  {
+    type: 'foreignText',
+    languageCode: 'en',
+    text: 'The sun warms the sea.\nWater rises into the air, and then it rains.',
+  },
+  {
+    type: 'code',
+    languageName: 'Python',
+    code: 'for day in range(3):\n    if day > 0:\n        print("Hello", day)',
+  },
+];

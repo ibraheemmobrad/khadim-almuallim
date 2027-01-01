@@ -431,6 +431,91 @@
   }
 }
 
+.paper-hadith {
+  padding: 0.6em 1em;
+  border-inline: 3pt solid var(--paper-brand);
+  background: var(--paper-tint);
+}
+
+.paper-hadith-text {
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+:is(.paper-hadith-narrator, .paper-label) {
+  color: var(--paper-brand);
+}
+
+.paper-label {
+  font-weight: 700;
+}
+
+.paper .paper-pairs {
+  th:first-child {
+    inline-size: 32%;
+  }
+
+  td:first-child {
+    font-weight: 700;
+  }
+}
+
+:is(.paper-steps, .paper-experiment) {
+  padding: 0.5em 0.9em;
+  border: var(--paper-rule) solid var(--paper-line);
+  border-radius: var(--paper-radius);
+
+  > * + * {
+    margin-block-start: 0.4em;
+  }
+}
+
+/* The dots stay inside the list, because anything wider than the page shrinks every page. */
+.paper .paper-timeline {
+  padding-inline-start: 0.5em;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 0 1.2em 0.6em;
+    border-inline-start: 2pt solid var(--paper-line);
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.5em;
+    inset-inline-start: calc(-0.35em - 1pt);
+    inline-size: 0.7em;
+    block-size: 0.7em;
+    border-radius: 50%;
+    background: var(--paper-brand);
+  }
+
+  b {
+    display: block;
+    color: var(--paper-brand);
+  }
+
+  span {
+    white-space: pre-line;
+  }
+}
+
+.paper-code pre {
+  padding: 0.6em 0.9em;
+  border: var(--paper-rule) solid var(--paper-line);
+  border-radius: min(var(--paper-radius), 0.4em);
+  background: var(--paper-tint);
+  font-family: 'Roboto Mono', 'DejaVu Sans Mono', monospace;
+  font-size: 0.75em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* The cover of a book fills its page: A4 without the margins given in paper-page.ts. */
 .paper-cover {
   display: flex;
@@ -873,7 +958,8 @@
     h3,
     h4,
     thead,
-    .paper-task {
+    .paper-task,
+    .paper-label {
       break-after: avoid;
     }
 
@@ -881,6 +967,9 @@
     h4,
     tr,
     figure,
+    .paper-timeline li,
+    .paper-steps,
+    .paper-experiment,
     .paper-question,
     .paper-header,
     .paper-callout {

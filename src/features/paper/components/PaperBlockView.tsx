@@ -1,4 +1,4 @@
-import { MathExpression } from '@/features/math';
+import { EquationView } from '@/features/math';
 import { ayahRangeText, QuranVerses } from '@/features/quran';
 import { t } from '@/shared/lib/i18n';
 import type { EditableContent, QuestionContent } from '@/features/documents';
@@ -9,6 +9,7 @@ import type { PaperFormat } from '../paper-format';
 import { paperTargetId } from '../paper-book';
 import { isLatinText } from '../text-direction';
 import { AnswerLines } from './AnswerLines';
+import { PaperSubject } from './PaperSubject';
 
 interface PaperBlockViewProps {
   id: string;
@@ -107,11 +108,11 @@ export function PaperBlockView({ id, content, assetsById, quran, format }: Paper
         </figure>
       );
     case 'equation':
-      return (
-        <MathExpression expression={content.expression} numeralSystem={format.numeralSystem} />
-      );
+      return <EquationView equation={content} numeralSystem={format.numeralSystem} />;
     case 'poetry':
       return <PaperPoetry content={content} />;
+    default:
+      return <PaperSubject content={content} />;
   }
 }
 

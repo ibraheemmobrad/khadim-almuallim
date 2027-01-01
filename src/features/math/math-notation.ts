@@ -9,6 +9,16 @@ export interface MathNotation {
   digits: (text: string) => string;
 }
 
+/** The notation of one line. A line without letters follows the lines around it. */
+export function mathLineNotation(
+  line: string,
+  expression: string,
+  numeralSystem: ProfileRecord['numeralSystem'],
+): MathNotation {
+  const hasName = mathTokensRead(line).some(({ type }) => type === 'name');
+  return mathNotation(hasName ? line : expression, numeralSystem);
+}
+
 /**
  * Equations with Latin letters read from left to right with Western digits, as in textbooks.
  * Others follow the teacher's choice of digits, and those with Arabic letters always read from

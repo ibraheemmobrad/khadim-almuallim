@@ -4,6 +4,22 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.12.0]
+
+### Added
+
+- Hadith, grammar analysis, timelines, solution steps, experiments, vocabulary, foreign texts and
+  code.
+- Chemical equations, with subscripts, charges, states, conditions and reversible reactions. The
+  editor names letters that are not the symbol of an element.
+- The check before printing finds a hadith without a source, missing steps, and lines without a
+  second half.
+
+### Fixed
+
+- Root signs were mirrored in equations with Latin letters.
+- An Arabic equation beside one with Latin letters was drawn from left to right.
+
 ## [0.11.0]
 
 ### Added

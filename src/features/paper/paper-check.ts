@@ -6,7 +6,7 @@ import {
   type EditableContent,
   type QuestionContent,
 } from '@/features/documents';
-import { mathParse } from '@/features/math';
+import { equationCheck } from '@/features/math';
 import type { BlockRecord, DocumentKind } from '@/shared/lib/schema';
 import { paperBlocks } from './paper-blocks';
 
@@ -20,13 +20,21 @@ type PaperProblem =
         | 'noBlank'
         | 'fewItems'
         | 'noMarks'
-        | 'incompleteEquation';
+        | 'incompleteEquation'
+        | 'noSource'
+        | 'noSteps';
     }
   | {
       problem:
-        'emptyCells' | 'incompleteVerses' | 'emptyOptions' | 'missingAnswers' | 'incompletePairs';
+        | 'emptyCells'
+        | 'incompleteVerses'
+        | 'incompleteLines'
+        | 'emptyOptions'
+        | 'missingAnswers'
+        | 'incompletePairs';
       count: number;
-    };
+    }
+  | { problem: 'unknownSymbols'; symbols: string };
 
 export type PaperIssue = PaperProblem & {
   blockId: string;
@@ -91,6 +99,20 @@ function answerProblems(content: QuestionContent): PaperProblem[] {
   }
 }
 
+/** What stands after the colon, in blocks that are written as pairs. */
+function lineSecondHalves(content: EditableContent): string[] | null {
+  switch (content.type) {
+    case 'grammarAnalysis':
+      return content.rows.map(({ analysis }) => analysis);
+    case 'vocabulary':
+      return content.entries.map(({ meaning }) => meaning);
+    case 'timeline':
+      return content.events.map(({ description }) => description);
+    default:
+      return null;
+  }
+}
+
 function blockProblems(content: EditableContent, documentKind: DocumentKind): PaperProblem[] {
   if (isBlankText(content)) return [{ problem: 'emptyBlock' }];
   if (content.type === 'table') {
@@ -102,8 +124,23 @@ function blockProblems(content: EditableContent, documentKind: DocumentKind): Pa
     return count > 0 ? [{ problem: 'incompleteVerses', count }] : [];
   }
   if (content.type === 'equation') {
-    const isComplete = mathParse(content.expression).every((line) => line.isComplete);
-    return isComplete ? [] : [{ problem: 'incompleteEquation' }];
+    const { isComplete, unknownSymbols } = equationCheck(content);
+    const problems: PaperProblem[] = isComplete ? [] : [{ problem: 'incompleteEquation' }];
+    if (unknownSymbols.length > 0) {
+      problems.push({ problem: 'unknownSymbols', symbols: unknownSymbols.join('، ') });
+    }
+    return problems;
+  }
+  if (content.type === 'hadith') {
+    return content.source.trim() === '' ? [{ problem: 'noSource' }] : [];
+  }
+  if (content.type === 'solutionSteps' || content.type === 'experiment') {
+    return content.steps.length === 0 ? [{ problem: 'noSteps' }] : [];
+  }
+  const secondHalves = lineSecondHalves(content);
+  if (secondHalves) {
+    const count = emptyCount(secondHalves);
+    return count > 0 ? [{ problem: 'incompleteLines', count }] : [];
   }
   if (!isQuestion(content)) return [];
   const problems = answerProblems(content);

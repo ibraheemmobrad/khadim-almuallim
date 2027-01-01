@@ -4,6 +4,7 @@ import type { EditableContent } from '../../block-catalog';
 import type { BlockFieldsProps, ContentOf } from './block-fields-props';
 import { ImageFields } from './ImageFields';
 import { LineCountField } from './LineCountField';
+import { LinesField } from './LinesField';
 import { QuestionFields } from './QuestionFields';
 import { SubjectFields } from './SubjectFields';
 import { TableFields } from './TableFields';
@@ -49,6 +50,14 @@ export function BlockFields({ content, onChange }: BlockFieldsProps<EditableCont
     case 'quranVerses':
     case 'equation':
     case 'poetry':
+    case 'hadith':
+    case 'grammarAnalysis':
+    case 'solutionSteps':
+    case 'experiment':
+    case 'vocabulary':
+    case 'foreignText':
+    case 'timeline':
+    case 'code':
       return <SubjectFields content={content} onChange={onChange} />;
     default:
       return <QuestionFields content={content} onChange={onChange} />;
@@ -83,15 +92,12 @@ function HeadingFields({ content, onChange }: BlockFieldsProps<ContentOf<'headin
 function ListFields({ content, onChange }: BlockFieldsProps<ContentOf<'list'>>) {
   return (
     <>
-      <TextAreaField
+      <LinesField
         label={t('blocks.listItems')}
         hint={t('blocks.listHint')}
-        rows={6}
-        // Uncontrolled, because empty lines are dropped from the list but must stay while typing.
-        defaultValue={content.items.join('\n')}
-        onChange={(event) => {
-          const lines = event.target.value.split('\n').map((line) => line.trim());
-          onChange({ ...content, items: lines.filter((line) => line !== '') });
+        lines={content.items}
+        onChange={(items) => {
+          onChange({ ...content, items });
         }}
       />
       <SelectField

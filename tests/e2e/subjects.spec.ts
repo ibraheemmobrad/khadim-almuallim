@@ -1,6 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoViolations } from './accessibility';
-import { sampleBackup, sampleExportOpen, SUBJECT_CONTENTS } from './sample-backup';
+import {
+  sampleBackup,
+  sampleExportOpen,
+  MORE_SUBJECT_CONTENTS,
+  SUBJECT_CONTENTS,
+} from './sample-backup';
 
 const saved = (page: Page) => page.getByText('محفوظ.', { exact: true });
 
@@ -39,12 +44,12 @@ test('chooses ayahs offline and prints them', async ({ page, context }) => {
 });
 
 test('writes an equation in words and warns about what is missing', async ({ page }) => {
-  await blockAdd(page, 'معادلة رياضية');
+  await blockAdd(page, 'معادلة');
   const field = page.getByRole('textbox', { name: 'المعادلات' });
   await field.fill('س زائد ١ الكل على');
   await expect(page.getByText('في المعادلة جزء ناقص أو قوس غير مغلق.')).toBeVisible();
   const paper = await paperOpen(page);
-  await page.getByRole('link', { name: /معادلة رياضية/ }).click();
+  await page.getByRole('link', { name: /معادلة/ }).click();
   await field.fill('س زائد ١ الكل على ٢ يساوي ٥');
   await expect(saved(page)).toBeVisible();
   await expectNoViolations(page);
@@ -83,11 +88,96 @@ test('a very long equation stays inside the paper', async ({ page }) => {
 
 test('papers with subject blocks are accessible and fit a narrow phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  await sampleExportOpen(page, sampleBackup({ contents: SUBJECT_CONTENTS }));
+  await sampleExportOpen(
+    page,
+    sampleBackup({ contents: [...SUBJECT_CONTENTS, ...MORE_SUBJECT_CONTENTS] }),
+  );
   await expect(page.getByText('[الإخلاص: ١ - ٤]')).toBeVisible();
   await expectNoViolations(page);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBe(0);
+});
+
+test('writes a chemical equation and hears about a wrong symbol', async ({ page }) => {
+  await blockAdd(page, 'معادلة');
+  await page.getByRole('combobox', { name: 'نوع المعادلة' }).selectOption('كيميائية');
+  const field = page.getByRole('textbox', { name: 'المعادلات' });
+  await field.fill('2H2 زائد O2 ينتج 2h2O');
+  await expect(page.getByText(/رموز ليست لعناصر معروفة: h\./)).toBeVisible();
+  await field.fill('2H2 زائد O2 ينتج 2H2O');
+  await expect(page.getByRole('img', { name: '2 H 2 زائد O 2 ينتج 2 H 2 O' })).toBeVisible();
+  await expect(page.getByText(/رموز ليست/)).toBeHidden();
+  await expect(saved(page)).toBeVisible();
+  await expectNoViolations(page);
+});
+
+test('writes words with their meanings and finds the line without one', async ({ page }) => {
+  await blockAdd(page, 'مفردات');
+  await page.getByRole('textbox', { name: 'الكلمات ومعانيها' }).fill('book: كتاب\npen');
+  await expect(page.getByText('عدد الأسطر: ٢، منها ناقصة: ١')).toBeVisible();
+  await expect(saved(page)).toBeVisible();
+  await expectNoViolations(page);
+  const paper = await paperOpen(page);
+  await expect(paper.getByText('book')).toHaveAttribute('lang', 'en');
+  await expect(paper.getByRole('columnheader', { name: 'المعنى' })).toBeVisible();
+  await expect(page.getByText('أسطر بلا نقطتين أو بلا نص بعدهما: ١')).toBeVisible();
+});
+
+test('code keeps its spaces and foreign text its direction', async ({ page }) => {
+  await blockAdd(page, 'نص برمجي');
+  const code = 'if a:\n    b = 1';
+  await page.getByRole('textbox', { name: 'النص البرمجي' }).fill(code);
+  await expect(saved(page)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('textbox', { name: 'النص البرمجي' })).toHaveValue(code);
+  const paper = await paperOpen(page);
+  expect(await paper.locator('code').textContent()).toBe(code);
+});
+
+for (const [name, fields] of [
+  ['حديث شريف', ['نص الحديث', 'الراوي', 'من أخرجه']],
+  ['إعراب', ['الإعراب']],
+  ['خط زمني', ['الأحداث']],
+  ['خطوات حل', ['المسألة', 'الخطوات', 'الناتج']],
+  ['تجربة علمية', ['اسم التجربة', 'الأدوات والمواد', 'الخطوات', 'الملاحظة', 'الاستنتاج']],
+  ['نص بلغة أجنبية', ['النص']],
+] as const) {
+  test(`every field of ${name} is saved and printed`, async ({ page }) => {
+    await blockAdd(page, name);
+    const written = fields.map((_, index) => `سطر${String(index)}: تتمة`);
+    for (const [index, field] of fields.entries()) {
+      await page.getByRole('textbox', { name: field, exact: true }).fill(written[index] ?? '');
+    }
+    await expect(saved(page)).toBeVisible();
+    await expectNoViolations(page);
+    await page.reload();
+    for (const [index, field] of fields.entries()) {
+      const textbox = page.getByRole('textbox', { name: field, exact: true });
+      await expect(textbox).toHaveValue(written[index] ?? '');
+    }
+    const paper = await paperOpen(page);
+    for (const index of fields.keys()) {
+      await expect(paper.getByText(`سطر${String(index)}`)).toBeVisible();
+    }
+    await expect(page.getByText('العنصر ١، ')).toBeHidden();
+  });
+}
+
+test('arrows and root signs follow the direction of their equation', async ({ page }) => {
+  const contents = [
+    { type: 'equation', notation: 'chemistry', expression: 'Zn -> Cu\nماء ينتج بخار' },
+    { type: 'equation', notation: 'mathematics', expression: '√x\n√س' },
+  ];
+  await sampleExportOpen(page, sampleBackup({ contents }));
+  const isMirrored = (name: string) =>
+    page
+      .getByRole('img', { name, exact: true })
+      .locator('svg')
+      .evaluate((sign) => getComputedStyle(sign).transform.startsWith('matrix(-1'));
+  expect(await isMirrored('Zn ينتج Cu')).toBe(false);
+  expect(await isMirrored('ماء ينتج بخار')).toBe(true);
+  expect(await isMirrored('جذر x')).toBe(false);
+  expect(await isMirrored('جذر س')).toBe(true);
 });

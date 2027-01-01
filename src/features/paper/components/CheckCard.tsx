@@ -10,7 +10,8 @@ const ROW_CLASSES = 'pressable block min-h-14 rounded-3xl bg-background px-4 py-
 
 function issueText(issue: PaperIssue): string {
   const count = 'count' in issue ? formatNumber(issue.count) : '';
-  return t(`check.${issue.problem}`, { count });
+  const symbols = 'symbols' in issue ? issue.symbols : '';
+  return t(`check.${issue.problem}`, { count, symbols });
 }
 
 interface CheckGroup {

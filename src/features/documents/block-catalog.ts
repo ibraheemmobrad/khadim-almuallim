@@ -5,9 +5,14 @@ import type { BlockContent, BlockRecord } from '@/shared/lib/schema';
 import {
   AnswerSpaceIcon,
   CalloutIcon,
+  CodeIcon,
   EquationIcon,
   EssayIcon,
+  ExperimentIcon,
   FillBlankIcon,
+  ForeignTextIcon,
+  GrammarIcon,
+  HadithIcon,
   HeadingIcon,
   ImageIcon,
   ListIcon,
@@ -19,8 +24,11 @@ import {
   PassageIcon,
   PoetryIcon,
   QuranIcon,
+  StepsIcon,
   TableIcon,
+  TimelineIcon,
   TrueFalseIcon,
+  VocabularyIcon,
 } from '@/shared/ui';
 import { ayahRangeText } from '@/features/quran';
 import { isQuestion, QUESTION_TYPES } from './question';
@@ -44,11 +52,27 @@ export const EXERCISE_TYPES = [
   'passage',
 ] as const satisfies BlockContent['type'][];
 
-export const SUBJECT_TYPES = [
+export const HUMANITIES_TYPES = [
   'quranVerses',
-  'equation',
+  'hadith',
   'poetry',
+  'grammarAnalysis',
+  'timeline',
 ] as const satisfies BlockContent['type'][];
+
+export const SCIENCE_TYPES = [
+  'equation',
+  'solutionSteps',
+  'experiment',
+  'code',
+] as const satisfies BlockContent['type'][];
+
+export const LANGUAGE_TYPES = [
+  'vocabulary',
+  'foreignText',
+] as const satisfies BlockContent['type'][];
+
+const SUBJECT_TYPES = [...HUMANITIES_TYPES, ...SCIENCE_TYPES, ...LANGUAGE_TYPES] as const;
 
 export const BLOCK_TYPES = [...GENERAL_TYPES, ...EXERCISE_TYPES, ...SUBJECT_TYPES] as const;
 
@@ -76,6 +100,14 @@ export const BLOCK_ICONS: Record<BlockType, ComponentType> = {
   quranVerses: QuranIcon,
   equation: EquationIcon,
   poetry: PoetryIcon,
+  hadith: HadithIcon,
+  grammarAnalysis: GrammarIcon,
+  solutionSteps: StepsIcon,
+  experiment: ExperimentIcon,
+  vocabulary: VocabularyIcon,
+  foreignText: ForeignTextIcon,
+  timeline: TimelineIcon,
+  code: CodeIcon,
 };
 
 /** Content of a new block. Images are missing because they need a file and a description first. */
@@ -121,6 +153,21 @@ export const NEW_CONTENT: {
   quranVerses: { type: 'quranVerses', surahNumber: 1, firstAyah: 1, lastAyah: 1 },
   equation: { type: 'equation', notation: 'mathematics', expression: '' },
   poetry: { type: 'poetry', poet: '', verses: [] },
+  hadith: { type: 'hadith', text: '', narrator: '', source: '' },
+  grammarAnalysis: { type: 'grammarAnalysis', rows: [] },
+  solutionSteps: { type: 'solutionSteps', problem: '', steps: [], answer: '' },
+  experiment: {
+    type: 'experiment',
+    title: '',
+    materials: [],
+    steps: [],
+    observation: '',
+    conclusion: '',
+  },
+  vocabulary: { type: 'vocabulary', languageCode: 'en', entries: [] },
+  foreignText: { type: 'foreignText', languageCode: 'en', text: '' },
+  timeline: { type: 'timeline', events: [] },
+  code: { type: 'code', languageName: '', code: '' },
 };
 
 export function isEditableContent(content: BlockContent): content is EditableContent {
@@ -194,5 +241,22 @@ export function blockSummaryText(content: EditableContent): string {
       return content.expression.trim();
     case 'poetry':
       return joinTexts(content.verses.flatMap((verse) => Object.values(verse)));
+    case 'hadith':
+    case 'foreignText':
+      return content.text.trim();
+    case 'grammarAnalysis':
+      return joinTexts(content.rows.flatMap(({ word, analysis }) => [word, analysis]));
+    case 'solutionSteps':
+      return joinTexts([content.problem, ...content.steps, content.answer]);
+    case 'experiment': {
+      const { title, materials, steps, observation, conclusion } = content;
+      return joinTexts([title, ...materials, ...steps, observation, conclusion]);
+    }
+    case 'vocabulary':
+      return joinTexts(content.entries.flatMap(({ term, meaning }) => [term, meaning]));
+    case 'timeline':
+      return joinTexts(content.events.flatMap(({ date, description }) => [date, description]));
+    case 'code':
+      return content.code.trim();
   }
 }

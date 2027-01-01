@@ -36,7 +36,37 @@
     "art": "Art",
     "physicalEducation": "Physical education",
     "lifeSkills": "Life skills",
-    "other": "Another subject"
+    "other": "Another subject",
+    "language": "Language",
+    "pairCount": "Lines: {count}",
+    "pairCountIncomplete": "Lines: {count}, incomplete: {incomplete}",
+    "problem": "Problem",
+    "solution": "Solution",
+    "steps": "Steps",
+    "stepsHint": "Write each step on its own line. The app numbers them.",
+    "answer": "Answer",
+    "experimentTitle": "Name of the experiment",
+    "experimentName": "Experiment: {title}",
+    "materials": "Materials",
+    "materialsHint": "Write each one on its own line.",
+    "observation": "Observation",
+    "conclusion": "Conclusion",
+    "hadithText": "Text of the hadith",
+    "narrator": "Narrator",
+    "narratorHint": "Optional. It appears as you write it.",
+    "hadithSource": "Source",
+    "hadithSourceHint": "Such as: رواه البخاري",
+    "word": "Word",
+    "meaning": "Meaning",
+    "words": "Words and meanings",
+    "wordsHint": "Write each word on its own line, a colon, then its meaning.",
+    "analysis": "Analysis",
+    "analysisHint": "Write each word on its own line, a colon, then its analysis.",
+    "events": "Events",
+    "eventsHint": "Write each event on its own line: the date, a colon, then the event.",
+    "code": "Code",
+    "programmingLanguage": "Programming language",
+    "programmingLanguageHint": "Optional, such as: Python"
   },
   "documents": {
     "title": "My documents",
@@ -174,7 +204,17 @@
     "quranVerses": "Quran ayahs",
     "equation": "Equation",
     "poetry": "Poetry",
-    "subjectTypes": "Subject content"
+    "hadith": "Hadith",
+    "grammarAnalysis": "Grammar analysis",
+    "solutionSteps": "Solution steps",
+    "experiment": "Experiment",
+    "vocabulary": "Vocabulary",
+    "foreignText": "Foreign text",
+    "timeline": "Timeline",
+    "code": "Code",
+    "humanitiesTypes": "Religion, Arabic and history",
+    "scienceTypes": "Mathematics, science and computing",
+    "languageTypes": "Foreign languages"
   },
   "questions": {
     "label": "Question {number}: {type}",
@@ -464,7 +504,11 @@
     "emptyChapter": "An empty chapter; it will not be printed.",
     "itemInChapter": "{chapter}, item {position}, {type}",
     "incompleteVerses": "Verses with one half: {count}",
-    "incompleteEquation": "A part of the equation is missing, or a bracket is not closed."
+    "incompleteEquation": "A part of the equation is missing, or a bracket is not closed.",
+    "incompleteLines": "Lines without a colon or without text after it: {count}",
+    "noSource": "The source of the hadith is not written.",
+    "noSteps": "The steps are not written.",
+    "unknownSymbols": "Not symbols of known elements: {symbols}"
   },
   "design": {
     "title": "Paper design",
@@ -553,12 +597,36 @@
     "cubeRoot": "cube root of {radicand}",
     "longCubeRoot": "cube root of {radicand}, end root,",
     "group": "bracket {content} end bracket",
-    "missing": "missing part"
+    "missing": "missing part",
+    "notation": "Kind of equation",
+    "mathematics": "Mathematical",
+    "chemistry": "Chemical"
   },
   "poetry": {
     "verses": "Verses",
     "versesHint": "Write each half on its own line: the first half, then the second.",
     "verseCount": "Verses: {count}",
     "poet": "Poet"
+  },
+  "chemistry": {
+    "hint": "Write each equation on its own line.",
+    "helpSymbols": "The first letter of a symbol is a capital, such as Na and Cl. Numbers after a symbol are lowered.",
+    "helpArrow": "Arrow: ينتج, and for a reversible reaction: تفاعل عكسي",
+    "helpCondition": "A condition in square brackets after the arrow: ينتج [حرارة]",
+    "helpCharge": "Charge: Na موجب, or SO4 سالب 2",
+    "helpState": "State: (s) solid, (l) liquid, (g) gas, (aq) aqueous",
+    "unknownSymbols": "Not symbols of known elements: {symbols}. Check the capital letters.",
+    "yields": "yields",
+    "reversible": "reversibly yields",
+    "condition": "with {condition},",
+    "positive": "positive",
+    "negative": "negative",
+    "solid": "solid",
+    "liquid": "liquid",
+    "gas": "gas",
+    "aqueous": "aqueous",
+    "openBracket": "bracket",
+    "closeBracket": "end bracket",
+    "dot": "dot"
   }
 }

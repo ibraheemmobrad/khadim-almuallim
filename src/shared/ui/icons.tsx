@@ -401,3 +401,70 @@ export function PoetryIcon() {
     </Icon>
   );
 }
+
+export function HadithIcon() {
+  return (
+    <Icon>
+      <path d="M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5" />
+    </Icon>
+  );
+}
+
+export function GrammarIcon() {
+  return (
+    <Icon>
+      <path d="M5 4h14v5H5zM12 9v4M6 13h12M6 13v3M18 13v3M4 16h4v4H4zM16 16h4v4h-4z" />
+    </Icon>
+  );
+}
+
+export function StepsIcon() {
+  return (
+    <Icon>
+      <path d="M20 20h-4v-4h-4v-4H8V8H4" />
+    </Icon>
+  );
+}
+
+export function ExperimentIcon() {
+  return (
+    <Icon>
+      <path d="M9 3.5h6M10 3.5V10l-5 8.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 10V3.5M7.5 15h9" />
+    </Icon>
+  );
+}
+
+export function VocabularyIcon() {
+  return (
+    <Icon>
+      <path d="M4 5.5h7v13H4zM13 5.5h7v13h-7zM6 10h3M15 10h3M6 14h3M15 14h3" />
+    </Icon>
+  );
+}
+
+export function ForeignTextIcon() {
+  return (
+    <Icon>
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17" />
+      </>
+    </Icon>
+  );
+}
+
+export function TimelineIcon() {
+  return (
+    <Icon>
+      <path d="M17 3v18M17 7h-6M17 12H7M17 17h-8" />
+    </Icon>
+  );
+}
+
+export function CodeIcon() {
+  return (
+    <Icon>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
+    </Icon>
+  );
+}

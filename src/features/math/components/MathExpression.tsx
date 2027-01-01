@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import type { ProfileRecord } from '@/shared/lib/schema';
-import { mathNotation } from '../math-notation';
+import { mathLineNotation } from '../math-notation';
 import { mathParse, type MathNode } from '../math-parser';
 import { mathSpeech } from '../math-speech';
 import './math.css';
@@ -12,20 +12,23 @@ interface MathExpressionProps {
 
 /** Draws the equations, one on each line. Screen readers get each one in words. */
 export function MathExpression({ expression, numeralSystem }: MathExpressionProps) {
-  const { direction, digits } = mathNotation(expression, numeralSystem);
   return (
     <div className="math">
-      {mathParse(expression).map(({ nodes }, index) => (
-        <div
-          key={index}
-          role="img"
-          aria-label={mathSpeech(nodes, digits)}
-          dir={direction}
-          className="math-line"
-        >
-          <MathRow nodes={nodes} digits={digits} />
-        </div>
-      ))}
+      {expression.split('\n').map((line, index) => {
+        const { direction, digits } = mathLineNotation(line, expression, numeralSystem);
+        // An empty line has no equation.
+        return mathParse(line).map(({ nodes }) => (
+          <div
+            key={index}
+            role="img"
+            aria-label={mathSpeech(nodes, digits)}
+            dir={direction}
+            className="math-line"
+          >
+            <MathRow nodes={nodes} digits={digits} />
+          </div>
+        ));
+      })}
     </div>
   );
 }

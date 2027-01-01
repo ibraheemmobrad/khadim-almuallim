@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { mathNotation } from '@/features/math/math-notation';
+import { mathLineNotation, mathNotation } from '@/features/math/math-notation';
 import { mathParse, type MathNode } from '@/features/math/math-parser';
 import { mathSpeech } from '@/features/math/math-speech';
 
@@ -116,4 +116,13 @@ test('chooses the direction and the digits from the letters', () => {
   expect(mathNotation('3 زائد 2', 'latn').direction).toBe('ltr');
   expect(mathNotation('3 زائد 2', 'arab').direction).toBe('rtl');
   expect(mathNotation('3', 'arab').digits('1.5')).toBe('١٫٥');
+});
+
+test('every line has its own direction, and lines without letters follow the others', () => {
+  const expression = 'x = 2\nس = ٢\n٢ + ٢';
+  const directionOf = (line: string, all: string) => mathLineNotation(line, all, 'arab').direction;
+  expect(directionOf('x = 2', expression)).toBe('ltr');
+  expect(directionOf('س = ٢', expression)).toBe('rtl');
+  expect(directionOf('٢ + ٢', 'x = 2\n٢ + ٢')).toBe('ltr');
+  expect(directionOf('٢ + ٢', 'س = ٢\n٢ + ٢')).toBe('rtl');
 });

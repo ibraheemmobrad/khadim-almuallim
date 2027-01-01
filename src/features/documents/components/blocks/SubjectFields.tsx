@@ -8,6 +8,9 @@ import { TextAreaField, TextField } from '@/shared/ui';
 import type { SubjectType } from '../../block-catalog';
 import { versesParse, versesText } from '../../poetry';
 import type { BlockFieldsProps, ContentOf } from './block-fields-props';
+import { CodeFields, ForeignTextFields, HadithFields, VocabularyFields } from './LanguageFields';
+import { PairsField } from './PairsField';
+import { ExperimentFields, SolutionStepsFields } from './ScienceFields';
 
 /** The fields of the blocks that serve one subject. */
 export function SubjectFields({ content, onChange }: BlockFieldsProps<ContentOf<SubjectType>>) {
@@ -25,15 +28,50 @@ export function SubjectFields({ content, onChange }: BlockFieldsProps<ContentOf<
     case 'equation':
       return (
         <EquationFields
-          expression={content.expression}
+          equation={content}
           numeralSystem={profile?.numeralSystem ?? 'arab'}
-          onChange={(expression) => {
-            onChange({ ...content, expression });
+          onChange={(equation) => {
+            onChange({ ...content, ...equation });
           }}
         />
       );
     case 'poetry':
       return <PoetryFields content={content} onChange={onChange} />;
+    case 'hadith':
+      return <HadithFields content={content} onChange={onChange} />;
+    case 'solutionSteps':
+      return <SolutionStepsFields content={content} onChange={onChange} />;
+    case 'experiment':
+      return <ExperimentFields content={content} onChange={onChange} />;
+    case 'vocabulary':
+      return <VocabularyFields content={content} onChange={onChange} />;
+    case 'foreignText':
+      return <ForeignTextFields content={content} onChange={onChange} />;
+    case 'code':
+      return <CodeFields content={content} onChange={onChange} />;
+    case 'grammarAnalysis':
+      return (
+        <PairsField
+          label={t('subjects.analysis')}
+          hint={t('subjects.analysisHint')}
+          pairs={content.rows.map(({ word, analysis }) => [word, analysis])}
+          onChange={(pairs) => {
+            onChange({ ...content, rows: pairs.map(([word, analysis]) => ({ word, analysis })) });
+          }}
+        />
+      );
+    case 'timeline':
+      return (
+        <PairsField
+          label={t('subjects.events')}
+          hint={t('subjects.eventsHint')}
+          pairs={content.events.map(({ date, description }) => [date, description])}
+          onChange={(pairs) => {
+            const events = pairs.map(([date, description]) => ({ date, description }));
+            onChange({ ...content, events });
+          }}
+        />
+      );
   }
 }
 

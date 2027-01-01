@@ -26,6 +26,7 @@ import {
   sectionMove,
   sectionRename,
 } from '@/features/documents/repository';
+import { newContentCreate } from '@/features/documents/new-content';
 import { db } from '@/shared/lib/db';
 import type { BlockRecord } from '@/shared/lib/schema';
 
@@ -249,4 +250,11 @@ test('saves the parts of a lesson without touching its other details', async () 
   });
   const { exam } = await examCreate();
   await expect(lessonPartsUpdate(exam.id, parts)).rejects.toThrow('Not a lesson plan');
+});
+
+test('equations in chemistry documents start as chemical ones', async () => {
+  const chemistry = await documentCreate({ kind: 'exam', title: 'أ', subjectKey: 'chemistry' });
+  const physics = await documentCreate({ kind: 'exam', title: 'ب', subjectKey: 'physics' });
+  expect(await newContentCreate(chemistry, 'equation')).toMatchObject({ notation: 'chemistry' });
+  expect(await newContentCreate(physics, 'equation')).toMatchObject({ notation: 'mathematics' });
 });

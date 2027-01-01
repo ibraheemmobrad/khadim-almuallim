@@ -70,7 +70,8 @@
   stroke: currentcolor;
   stroke-width: 1.5px;
 
-  [dir='rtl'] & {
+  /* The line's own direction, because the page around it is always right to left. */
+  .math-line[dir='rtl'] & {
     transform: scaleX(-1);
   }
 }
@@ -96,4 +97,42 @@
   inline-size: 0.8em;
   block-size: 1em;
   border: 1.5px dashed;
+}
+
+.math :is(sub, sup) {
+  font-size: 0.65em;
+  line-height: 0;
+}
+
+.chemistry-coefficient {
+  margin-inline-end: 0.2em;
+}
+
+.chemistry-arrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: 0.5em;
+
+  /* Keeps the arrow level with the text when a condition stands above it. */
+  &:has(bdi) {
+    padding-block-end: 0.9em;
+  }
+
+  bdi {
+    font-size: 0.7em;
+    line-height: 1.3;
+  }
+
+  svg {
+    inline-size: 2.4em;
+    block-size: 0.7em;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5px;
+  }
+
+  .math-line[dir='rtl'] & svg {
+    transform: scaleX(-1);
+  }
 }

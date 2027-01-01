@@ -117,3 +117,29 @@ test('sets the page from the margins, the digits and the design', () => {
   expect(framed).toContain('border: 3pt double');
   expect(framed).toContain('counter(page, arabic-indic)');
 });
+
+test('finds what is missing in subject blocks', () => {
+  const blocks = blocksOf(
+    { type: 'hadith', text: 'نص', narrator: '', source: '' },
+    { type: 'solutionSteps', problem: 'مسألة', steps: [], answer: '' },
+    {
+      type: 'vocabulary',
+      languageCode: 'en',
+      entries: [
+        { term: 'book', meaning: 'كتاب' },
+        { term: 'pen', meaning: '' },
+      ],
+    },
+    { type: 'equation', notation: 'chemistry', expression: 'h2 +' },
+    { type: 'timeline', events: [{ date: '٢ هـ', description: 'غزوة بدر' }] },
+    { type: 'code', languageName: '', code: '' },
+  );
+  expect(paperCheck(blocks, 'freeform')).toMatchObject([
+    { problem: 'noSource', blockNumber: 1 },
+    { problem: 'noSteps', blockNumber: 2 },
+    { problem: 'incompleteLines', count: 1, blockNumber: 3 },
+    { problem: 'incompleteEquation', blockNumber: 4 },
+    { problem: 'unknownSymbols', symbols: 'h', blockNumber: 4 },
+    { problem: 'emptyBlock', blockNumber: 6 },
+  ]);
+});

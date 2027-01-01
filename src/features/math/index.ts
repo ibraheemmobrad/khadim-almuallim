@@ -1,3 +1,3 @@
 export { EquationFields } from './components/EquationFields';
-export { MathExpression } from './components/MathExpression';
-export { mathParse } from './math-parser';
+export { EquationView } from './components/EquationView';
+export { equationCheck } from './equation';
