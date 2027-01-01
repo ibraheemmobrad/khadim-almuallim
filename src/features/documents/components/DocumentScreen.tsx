@@ -9,6 +9,7 @@ import {
   Button,
   buttonClassName,
   Dialog,
+  MoreIcon,
   Screen,
   StatusMessage,
   toastShow,
@@ -17,6 +18,7 @@ import {
 } from '@/shared/ui';
 import { documentSummaryText } from '../document-text';
 import { documentDelete, documentDuplicate } from '../repository';
+import { BlockOutline } from './blocks/BlockOutline';
 import { WithDocument } from './WithDocument';
 
 export function DocumentScreen() {
@@ -30,11 +32,16 @@ export function DocumentScreen() {
 function DocumentView({ document }: { document: DocumentRecord }) {
   const navigate = useNavigate();
   const closeScreen = useCloseScreen('/documents');
-  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const [openDialog, setOpenDialog] = useState<'options' | 'delete' | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const { KindIcon, tintClass } = KIND_APPEARANCE[document.kind];
 
+  function closeDialog(): void {
+    setOpenDialog(null);
+  }
+
   async function runAction(action: () => Promise<void>): Promise<void> {
+    closeDialog();
     setStatus(null);
     try {
       await action();
@@ -51,56 +58,71 @@ function DocumentView({ document }: { document: DocumentRecord }) {
   }
 
   async function handleDelete(): Promise<void> {
-    setIsConfirmingDelete(false);
     await documentDelete(document.id);
     toastShow(t('documents.deleted'));
     closeScreen();
   }
 
   return (
-    <Screen title={document.title} backTo="/documents">
+    <Screen
+      title={document.title}
+      backTo="/documents"
+      action={
+        <button
+          type="button"
+          aria-label={t('documents.options')}
+          aria-haspopup="dialog"
+          onClick={() => {
+            setOpenDialog('options');
+          }}
+          className="pressable grid size-12 place-items-center rounded-full bg-surface text-primary-strong"
+        >
+          <MoreIcon />
+        </button>
+      }
+    >
       <section className={`card flex items-center gap-5 ${tintClass}`}>
-        <KindIcon className="size-12 shrink-0" />
+        <KindIcon className="size-10 shrink-0" />
         <div className="min-w-0">
-          <p className="text-lg font-semibold wrap-break-word">{documentSummaryText(document)}</p>
-          <p>{t('documents.changedAt', { date: formatDate(document.updatedAt) })}</p>
+          <p className="font-semibold wrap-break-word">{documentSummaryText(document)}</p>
+          <p className="text-sm">
+            {t('documents.changedAt', { date: formatDate(document.updatedAt) })}
+          </p>
         </div>
       </section>
-      <p className="text-muted">{t('documents.contentSoon')}</p>
-      <div className="grid gap-3">
-        <Link to={`/documents/${document.id}/details`} className={buttonClassName('primary')}>
-          {t('documents.editDetails')}
-        </Link>
-        <Button variant="tonal" onClick={() => void runAction(handleDuplicate)}>
-          {t('documents.duplicate')}
-        </Button>
-        <Button
-          variant="danger"
-          onClick={() => {
-            setIsConfirmingDelete(true);
-          }}
-        >
-          {t('documents.delete')}
-        </Button>
-      </div>
       <StatusMessage status={status} />
-      {isConfirmingDelete && (
-        <Dialog
-          title={t('documents.deleteTitle')}
-          onClose={() => {
-            setIsConfirmingDelete(false);
-          }}
-        >
+      <BlockOutline documentId={document.id} />
+
+      {openDialog === 'options' && (
+        <Dialog key="options" title={t('documents.options')} onClose={closeDialog}>
+          <div className="mt-5 grid gap-3">
+            <Link to={`/documents/${document.id}/details`} className={buttonClassName('primary')}>
+              {t('documents.editDetails')}
+            </Link>
+            <Button variant="tonal" onClick={() => void runAction(handleDuplicate)}>
+              {t('documents.duplicate')}
+            </Button>
+            <Button
+              variant="danger"
+              onClick={() => {
+                setOpenDialog('delete');
+              }}
+            >
+              {t('documents.delete')}
+            </Button>
+            <Button variant="tonal" onClick={closeDialog}>
+              {t('documents.close')}
+            </Button>
+          </div>
+        </Dialog>
+      )}
+      {openDialog === 'delete' && (
+        <Dialog key="delete" title={t('documents.deleteTitle')} onClose={closeDialog}>
           <p className="wrap-break-word">
             {t('documents.deleteWarning', { title: document.title })}
           </p>
           <div className="mt-6 grid gap-3">
-            <Button
-              variant="tonal"
-              onClick={() => {
-                setIsConfirmingDelete(false);
-              }}
-            >
+            <Button variant="tonal" onClick={closeDialog}>
               {t('documents.cancel')}
             </Button>
             <Button variant="danger" onClick={() => void runAction(handleDelete)}>

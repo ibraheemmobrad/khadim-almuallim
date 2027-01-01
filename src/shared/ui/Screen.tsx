@@ -11,6 +11,8 @@ interface ScreenProps {
   documentTitle?: string;
   /** Parent screen. Set it on screens that open above the tabs. */
   backTo?: string;
+  /** Control at the end of the title bar. */
+  action?: ReactNode;
   className?: string;
   children: ReactNode;
 }
@@ -19,6 +21,7 @@ export function Screen({
   title,
   documentTitle = title,
   backTo,
+  action,
   className = '',
   children,
 }: ScreenProps) {
@@ -42,6 +45,7 @@ export function Screen({
         <ScreenTitle className={backTo ? 'text-2xl font-bold' : 'text-3xl font-bold'}>
           {title}
         </ScreenTitle>
+        {action && <div className="ms-auto">{action}</div>}
       </header>
       {children}
     </main>

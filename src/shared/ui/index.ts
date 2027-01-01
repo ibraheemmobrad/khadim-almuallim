@@ -1,7 +1,9 @@
+export { BlobImage } from './BlobImage';
 export { Button } from './Button';
 export { buttonClassName } from './button-class-name';
 export { Dialog } from './Dialog';
 export * from './icons';
+export { FileButton } from './FileButton';
 export { ListRow } from './ListRow';
 export { Screen } from './Screen';
 export { StatusMessage, type Status } from './StatusMessage';

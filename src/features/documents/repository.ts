@@ -228,6 +228,17 @@ export function blockList(sectionId: string): Promise<BlockRecord[]> {
     .toArray();
 }
 
+export function blockRead(id: string): Promise<BlockRecord | undefined> {
+  return db.blocks.get(id);
+}
+
+/** All blocks of the document in reading order: by section, then by position. */
+export async function documentBlockList(documentId: string): Promise<BlockRecord[]> {
+  const sections = await sectionList(documentId);
+  const blocksBySection = await Promise.all(sections.map(({ id }) => blockList(id)));
+  return blocksBySection.flat();
+}
+
 /** Adds the block at a position, or at the end of the section when none is given. */
 export async function blockCreate(
   sectionId: string,
@@ -298,6 +309,7 @@ export async function imageBlockCreate(
   sectionId: string,
   input: AssetInput,
   caption: string,
+  position?: number,
 ): Promise<BlockRecord> {
   return db.transaction('rw', db.documents, db.sections, db.blocks, db.assets, async () => {
     const { documentId } = await requireRecord(db.sections, sectionId);
@@ -308,7 +320,16 @@ export async function imageBlockCreate(
       mimeType: input.blob.type,
     });
     await db.assets.add(asset);
-    return blockCreate(sectionId, { type: 'image', assetId: asset.id, caption });
+    return blockCreate(sectionId, { type: 'image', assetId: asset.id, caption }, position);
+  });
+}
+
+export async function assetAltTextUpdate(id: string, altText: string): Promise<void> {
+  await db.transaction('rw', db.documents, db.assets, async () => {
+    const asset = await requireRecord(db.assets, id);
+    const updatedAt = new Date().toISOString();
+    await db.assets.put(AssetSchema.parse({ ...asset, altText, updatedAt }));
+    if (asset.documentId) await documentTouch(asset.documentId);
   });
 }
 

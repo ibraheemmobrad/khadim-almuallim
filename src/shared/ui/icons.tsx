@@ -169,3 +169,79 @@ export function MoonIcon() {
     </Icon>
   );
 }
+
+export function HeadingIcon() {
+  return (
+    <Icon>
+      <path d="M6 5v14M18 5v14M6 12h12" />
+    </Icon>
+  );
+}
+
+export function ParagraphIcon() {
+  return (
+    <Icon>
+      <path d="M4 6h16M8 10.5h12M4 15h16M12 19.5h8" />
+    </Icon>
+  );
+}
+
+export function ListIcon() {
+  return (
+    <Icon>
+      <path d="M4 6h11M4 12h11M4 18h11M19.5 6h.01M19.5 12h.01M19.5 18h.01" strokeWidth="2.5" />
+    </Icon>
+  );
+}
+
+export function TableIcon() {
+  return (
+    <Icon>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+      <path d="M3.5 9.5h17M3.5 14.5h17M12 9.5v10" />
+    </Icon>
+  );
+}
+
+export function ImageIcon() {
+  return (
+    <Icon>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <circle cx="9" cy="9.5" r="1.5" />
+      <path d="m4 17 4.5-4 3.5 3 3.5-3.5 5 4.5" />
+    </Icon>
+  );
+}
+
+export function CalloutIcon() {
+  return (
+    <Icon>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+      <path d="M12 8.5v4M12 15.5h.01" />
+    </Icon>
+  );
+}
+
+export function AnswerSpaceIcon() {
+  return (
+    <Icon>
+      <path d="M4 19h16M4 14h9M14 11.5l5.5-5.5 2 2-5.5 5.5-2.5.5z" />
+    </Icon>
+  );
+}
+
+export function PageBreakIcon() {
+  return (
+    <Icon>
+      <path d="M6 3v5h12V3M6 21v-5h12v5M3 12h2m3.5 0h2m3 0h2m3.5 0h2" />
+    </Icon>
+  );
+}
+
+export function MoreIcon() {
+  return (
+    <Icon>
+      <path d="M12 5h.01M12 12h.01M12 19h.01" strokeWidth="3.5" />
+    </Icon>
+  );
+}

@@ -48,6 +48,18 @@ export const router = createHashRouter([
         }),
       },
       {
+        path: 'documents/:documentId/add',
+        lazy: async () => ({ Component: (await import('@/features/documents')).BlockAddScreen }),
+      },
+      {
+        path: 'documents/:documentId/add/image',
+        lazy: async () => ({ Component: (await import('@/features/documents')).ImageAddScreen }),
+      },
+      {
+        path: 'documents/:documentId/blocks/:blockId',
+        lazy: async () => ({ Component: (await import('@/features/documents')).BlockScreen }),
+      },
+      {
         path: 'profile',
         lazy: async () => ({ Component: (await import('@/features/profile')).ProfileScreen }),
       },

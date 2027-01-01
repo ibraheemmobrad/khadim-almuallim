@@ -11,6 +11,10 @@ async function examCreate(page: Page, title: string): Promise<void> {
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeFocused();
 }
 
+async function optionsOpen(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'خيارات المستند' }).click();
+}
+
 test('a new document is listed, described and kept after a reload', async ({ page }) => {
   await examCreate(page, 'امتحان الفصل الأول');
   await page.goto('./#/documents');
@@ -47,6 +51,7 @@ test('asks for the name of a subject that is not listed', async ({ page }) => {
 
 test('edits the details of a document and announces the save', async ({ page }) => {
   await examCreate(page, 'امتحان');
+  await optionsOpen(page);
   await page.getByRole('link', { name: 'عدّل التفاصيل' }).click();
   await page.getByRole('textbox', { name: 'العنوان' }).fill('امتحان نهائي');
   await page.getByRole('textbox', { name: 'مدة الامتحان بالدقائق' }).fill('٩٠');
@@ -54,6 +59,7 @@ test('edits the details of a document and announces the save', async ({ page }) 
 
   await expect(page.getByRole('status').getByText('تم الحفظ.')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: 'امتحان نهائي' })).toBeFocused();
+  await optionsOpen(page);
   await page.getByRole('link', { name: 'عدّل التفاصيل' }).click();
   await expect(page.getByRole('textbox', { name: 'مدة الامتحان بالدقائق' })).toHaveValue('90');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -61,15 +67,18 @@ test('edits the details of a document and announces the save', async ({ page }) 
 
 test('copies a document, then deletes the copy only after confirmation', async ({ page }) => {
   await examCreate(page, 'امتحان');
+  await optionsOpen(page);
   await page.getByRole('button', { name: 'أنشئ نسخة منه' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'امتحان (نسخة)' })).toBeFocused();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   const deleteButton = page.getByRole('button', { name: 'احذف المستند' });
+  await optionsOpen(page);
   await deleteButton.click();
   await page.getByRole('dialog').getByRole('button', { name: 'إلغاء' }).click();
-  await expect(deleteButton).toBeFocused();
+  await expect(page.getByRole('button', { name: 'خيارات المستند' })).toBeFocused();
 
+  await optionsOpen(page);
   await deleteButton.click();
   await page.getByRole('dialog').getByRole('button', { name: 'نعم، احذف' }).click();
   await expect(page.getByRole('status').getByText('حُذف المستند.')).toBeVisible();
@@ -84,6 +93,7 @@ test('the home tab always leads home after deleting from the list', async ({ pag
   await page.getByRole('link', { name: 'مستنداتي' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'مستنداتي' })).toBeFocused();
   await page.getByRole('main').getByRole('link', { name: 'امتحان' }).click();
+  await optionsOpen(page);
   await page.getByRole('button', { name: 'احذف المستند' }).click();
   await page.getByRole('button', { name: 'نعم، احذف' }).click();
   await expect(page.getByText('لا توجد مستندات بعد.')).toBeVisible();

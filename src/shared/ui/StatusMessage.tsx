@@ -6,7 +6,7 @@ export interface Status {
 /** Always keep this mounted: screen readers announce only changes inside an existing region. */
 export function StatusMessage({ status }: { status: Status | null }) {
   return (
-    <div role="status" aria-live="polite">
+    <div role="status" aria-live="polite" className="empty:absolute">
       {status && (
         <p
           className={`mt-4 rounded-3xl px-5 py-3 font-medium ${

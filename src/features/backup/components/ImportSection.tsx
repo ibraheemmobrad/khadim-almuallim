@@ -9,7 +9,7 @@ import {
 } from '@/shared/lib/backup';
 import { t, type MessageKey } from '@/shared/lib/i18n';
 import { storageErrorMessageKey, storagePersistRequest } from '@/shared/lib/storage';
-import { buttonClassName, StatusMessage, type Status } from '@/shared/ui';
+import { FileButton, StatusMessage, type Status } from '@/shared/ui';
 import { ImportDialog } from './ImportDialog';
 
 const ERROR_MESSAGE_KEYS: Record<BackupErrorReason, MessageKey> = {
@@ -62,21 +62,13 @@ export function ImportSection() {
       <p id="import-intro" className="mt-2 text-muted">
         {t('backup.importIntro')}
       </p>
-      <label
-        className={buttonClassName(
-          'tonal',
-          'mt-5 w-full cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary-strong',
-        )}
-      >
-        {t('backup.importChoose')}
-        <input
-          type="file"
-          accept=".json,application/json"
-          aria-describedby="import-intro"
-          className="sr-only"
-          onChange={(event) => void handleFileChange(event)}
-        />
-      </label>
+      <FileButton
+        label={t('backup.importChoose')}
+        accept=".json,application/json"
+        aria-describedby="import-intro"
+        className="mt-5"
+        onChange={(event) => void handleFileChange(event)}
+      />
       <StatusMessage status={status} />
       {backup && (
         <ImportDialog

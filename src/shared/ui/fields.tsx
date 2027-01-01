@@ -70,13 +70,16 @@ export function TextAreaField({
   label,
   hint,
   error,
+  rows = 3,
   ...textAreaProps
 }: FieldProps & ComponentPropsWithRef<'textarea'>) {
   return (
     <Field label={label} hint={hint} error={error}>
       {({ className, ...controlProps }) => (
         <textarea
-          rows={3}
+          rows={rows}
+          // The field grows with its text, but never below this height.
+          style={{ minBlockSize: `calc(${String(rows)}lh + 1.5rem)` }}
           className={`${className} field-sizing-content py-3`}
           {...controlProps}
           {...textAreaProps}
