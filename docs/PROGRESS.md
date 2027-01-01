@@ -2,10 +2,10 @@
 
 ## Status
 
-Phases 0 to 2 and Phase 3 part 1 are done and live at
-https://ibraheemmobrad.github.io/khadim-almuallim/. The owner was asked twice whether PDF export
-works from the installed app with TalkBack and has not answered; this must be settled before part 3.
-Next: the owner tries creating documents and approves part 2, the editor.
+Phases 0 to 2 and Phase 3 parts 1 and 2 are done and live at
+https://ibraheemmobrad.github.io/khadim-almuallim/. The owner was asked several times whether PDF
+export works from the installed app with TalkBack and has not answered; settle this before part 3.
+Next: the owner tries the editor, then part 3.
 
 ## Phases (the owner reviews after each one)
 
@@ -14,7 +14,7 @@ Next: the owner tries creating documents and approves part 2, the editor.
 - [x] Phase 2: Dexie schema, repositories, backup export and import
 - [ ] Phase 3: features, one at a time
   1. Document list, details, copy and delete (done)
-  2. Editor with general blocks
+  2. Editor with general blocks (done)
   3. Print designs, the pre-export text check, and the profile's logo and paper defaults
   4. Exams, worksheets and answer key
   5. Quick entry: plain text to questions
@@ -56,12 +56,13 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 
 ## Known issues and open checks
 
-- Sections and blocks have no screens yet; their shapes may still change until part 2 ships, because
-  no user data of that kind exists.
+- Blocks of the general types are now user data: changing their shapes needs a schema version.
+- The editor works inside the document's single section. Adding and naming sections comes with exams
+  and books.
 - The space shown in Settings covers all of the owner's GitHub Pages sites, which share an origin.
 - No detailed result was reported for printing from the installed app or for the print window with
   TalkBack. Confirm both before the export work in Phase 3.
 - Losing the connection is not announced: nothing stops working, so it would only distract.
 - `print-trial` is temporary. Remove it when the real export feature lands in Phase 3.
-- Initial JavaScript is about 111 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
+- Initial JavaScript is about 113 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
   the screens that need them.

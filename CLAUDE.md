@@ -34,6 +34,11 @@ sighted people and behave like a native mobile app.
   to the first invalid field. Typed numbers go through `wholeNumberParse()`.
 - `toastShow()` confirms an action that leaves the screen; `StatusMessage` is for the same screen.
 - After delete or save, leave with `useCloseScreen()`, which keeps the back history clean.
+- The editor lives in `features/documents/components/blocks/`. `block-catalog.ts` lists the block types
+  that have an editor: add a type there, its fields in `BlockFields.tsx`, and its name in the locales.
+- Editors save through `useAutosave()`: after a pause, on leaving a field, and on leaving the app.
+  Successful saves are shown but not announced, so they never interrupt dictation.
+- `last-opened-block.ts` returns focus to the edited block's row when its screen closes.
 - Theme: `shared/lib/theme.ts` sets `data-theme` on `<html>`; colour tokens use `light-dark()`.
 - No backend and no runtime network calls. The CSP is added at build time in `vite.config.ts`.
 

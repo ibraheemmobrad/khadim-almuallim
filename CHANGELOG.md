@@ -4,6 +4,16 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.5.0]
+
+### Added
+
+- Write documents with paragraphs, headings, lists, tables, images, highlighted boxes, answer spaces
+  and page breaks.
+- Everything written is saved automatically.
+- Reorder items with buttons, and delete them after confirmation.
+- Images are shrunk, lose hidden data such as their location, and always need a description.
+
 ## [0.4.0]
 
 ### Added
