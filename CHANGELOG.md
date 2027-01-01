@@ -4,6 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.10.0]
+
+### Added
+
+- Books are written in chapters that can be added, named, moved and deleted. The app numbers them,
+  and leaves titles such as a preface without a number.
+- Books print with a cover in every design, a table of contents with page numbers, and each chapter
+  on a new page. The answer key follows the chapters.
+- The check before printing names the chapter of each finding, and chapters that are empty.
+
+### Fixed
+
+- The ornament of the islamic design made browsers shrink every page slightly.
+
 ## [0.9.0]
 
 ### Added

@@ -2,9 +2,9 @@
 
 ## Status
 
-Phases 0 to 2 and Phase 3 parts 1 to 6 are done and live at
+Phases 0 to 2 and Phase 3 parts 1 to 7 are done and live at
 https://ibraheemmobrad.github.io/khadim-almuallim/. The owner confirmed that PDF export works on the
-teacher's phone. Next: the owner tries lesson plans, then part 7.
+teacher's phone. Next: the owner tries books, then part 8.
 
 ## Phases (the owner reviews after each one)
 
@@ -18,7 +18,7 @@ teacher's phone. Next: the owner tries lesson plans, then part 7.
   4. Exams, worksheets and answer key (done)
   5. Quick entry: plain text to questions (done)
   6. Lesson plans (done)
-  7. Books: cover, chapters, table of contents
+  7. Books: cover, chapters, table of contents (done)
   8. Subject-specific blocks
 - [ ] Phase 4: hardening, USER_GUIDE.ar.md, release 1.0.0
 
@@ -57,8 +57,9 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 ## Known issues and open checks
 
 - Blocks of the general and question types are now user data: changing their shapes needs a schema version.
-- The editor works inside the document's single section. Parts of an exam are
-  headings. Adding and naming sections comes with books.
+- Only books use more than one section (their chapters). Parts of an exam are headings.
+- Page numbers in the table of contents matched the PDF in 72 random books in desktop Chromium. They
+  are not checked on a real phone yet. A table header almost as tall as a page can make them wrong.
 - The space shown in Settings covers all of the owner's GitHub Pages sites, which share an origin.
 - Losing the connection is not announced: nothing stops working, so it would only distract.
 - Papers need a Chromium recent enough for page frames and page numbers (131 or later). Older ones

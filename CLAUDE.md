@@ -51,6 +51,10 @@ sighted people and behave like a native mobile app.
 - Quick entry: `question-lines.ts` says what a single line is, `question-parser.ts` joins lines into
   questions. Both are pure. Text that is not understood must stay visible in the review, never
   vanish. Add an example to `question-parser.test.ts` for every new form.
+- Books: a section is a chapter. `documents/chapter.ts` numbers chapters, `paper-book.ts` decides which
+  ones print and builds the table of contents. Add content to a chapter through `addPath()`.
+- `page-numbers.ts` counts pages by laying the paper out in columns (ADR 5). It relies on the page
+  sizes in `paper-page.ts`. Nothing on paper may stick out of the page: browsers then shrink it all.
 - A question whose text starts with a Latin letter is laid out from left to right.
 - After changing paper styles, export PDFs of all designs and look at every page. The sample in
   `tests/e2e/sample-backup.ts` has every block type.
