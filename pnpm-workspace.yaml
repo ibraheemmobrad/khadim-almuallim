@@ -1,0 +1,4 @@
+# eslint-plugin-jsx-a11y works with ESLint 10 but has not widened its peer range yet.
+peerDependencyRules:
+  allowedVersions:
+    'eslint-plugin-jsx-a11y>eslint': '10'
