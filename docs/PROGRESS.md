@@ -2,17 +2,17 @@
 
 ## Status
 
-Phases 0 and 1 are done and live at https://ibraheemmobrad.github.io/khadim-almuallim/. The owner
-approved moving on from Phase 0 after the phone trial was requested, without detailed results.
-Next: the owner reviews the shell on the teacher's phone and approves Phase 2.
+Phases 0 to 2 are done and live at https://ibraheemmobrad.github.io/khadim-almuallim/. The owner has
+not reported detailed results of the phone trials. Next: the owner tries backup and restore on the
+teacher's phone and approves Phase 3.
 
 ## Phases (the owner reviews after each one)
 
 - [x] Phase 0: scaffold, tooling, deployment, PDF trial
 - [x] Phase 1: app shell: navigation, theme override, install prompt, update prompt, offline status
-- [ ] Phase 2: Dexie schema, repositories, backup export and import
+- [x] Phase 2: Dexie schema, repositories, backup export and import
 - [ ] Phase 3: features, one at a time
-  1. Teacher profile and document list
+  1. Document list, and the profile's logo and defaults (names were done in Phase 2)
   2. Editor with general blocks
   3. Print designs and the pre-export text check
   4. Exams, worksheets and answer key
@@ -33,14 +33,14 @@ Next: the owner reviews the shell on the teacher's phone and approves Phase 2.
 - Lesson plans start with common fields: objectives, warm-up, aids, procedures, assessment,
   homework. The owner has not supplied an official form.
 
-## Data model (approved, for Phase 2)
+## Data model (schema version 1)
 
 Every record has a UUID `id`, `createdAt` and `updatedAt`; `profiles` is one record with a fixed id.
 
 - `documents`: kind, title, subjectKey, customSubject?, gradeLabel, designKey, details (by kind),
   pageSettings. Indexes: `id, kind, subjectKey, updatedAt`
 - `sections`: documentId, title, position. Indexes: `id, documentId, [documentId+position]`
-- `blocks`: documentId, sectionId, position, type, content (by type).
+- `blocks`: documentId, sectionId, position, content (shape by content.type).
   Indexes: `id, documentId, [sectionId+position], updatedAt`
 - `assets`: documentId?, blob, mimeType, width, height, altText. Indexes: `id, documentId`
 - `profiles`: teacherName, schoolName, authorityName, logoAssetId?, defaultDesignKey,
@@ -55,9 +55,13 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 
 ## Known issues and open checks
 
+- The documents repository has no screens yet; block shapes may still change until Phase 3 ships
+  them, because no user data of that kind exists.
+- The space shown in Settings covers all of the owner's GitHub Pages sites, which share an origin.
 - No detailed result was reported for printing from the installed app or for the print window with
   TalkBack. Confirm both before the export work in Phase 3.
 - Losing the connection is not announced: nothing stops working, so it would only distract.
 - The third tab, for the teacher's documents, arrives with the document list in Phase 3.
 - `print-trial` is temporary. Remove it when the real export feature lands in Phase 3.
-- Initial JavaScript is about 107 KB gzipped of the 150 KB budget, before Dexie and Zod.
+- Initial JavaScript is about 109 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
+  the screens that need them.

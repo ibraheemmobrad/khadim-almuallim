@@ -23,6 +23,11 @@ sighted people and behave like a native mobile app.
   to a parent use `useReturnTo()`, so Android's back button never repeats screens.
 - `PwaProvider` owns service worker state; read it with `usePwaStatus()`. `install-prompt.ts` listens
   at module load because Chrome may fire the install event before React renders.
+- Records: Zod schemas in `shared/lib/schema/` define every type. Import `z` from there, never from
+  `zod`: it turns off code generation that the CSP forbids.
+- Only repositories and `backup.ts` use Dexie. Each write is parsed first, and any change inside a
+  document updates the document's `updatedAt`, which merging relies on.
+- Show failures with `storageErrorMessageKey()` and `StatusMessage`.
 - Theme: `shared/lib/theme.ts` sets `data-theme` on `<html>`; colour tokens use `light-dark()`.
 - No backend and no runtime network calls. The CSP is added at build time in `vite.config.ts`.
 
@@ -38,8 +43,14 @@ sighted people and behave like a native mobile app.
 
 ## Data schema versions
 
-None yet. The first version arrives in Phase 2. The database must be named `khadim-almuallim`:
-all of the owner's GitHub Pages sites share one origin, so generic names could collide.
+Database `khadim-almuallim` in `src/shared/lib/db.ts`. All of the owner's GitHub Pages sites share one
+origin, so names of databases and storage keys must stay specific.
+
+- Version 1 (app 0.3.0): `documents`, `sections`, `blocks`, `assets`, `profiles`.
+
+To change the schema: add `db.version(n)` with `upgrade()`, raise `SCHEMA_VERSION`, add the matching
+entry to `BACKUP_MIGRATIONS` in `backup.ts`, test both against data of the previous version, and
+list the version here. New block types or changed record shapes count as schema changes.
 
 ## Deployment
 

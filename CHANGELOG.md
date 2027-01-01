@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.3.0]
+
+### Added
+
+- On-device database for documents, sections, blocks, images and the teacher profile.
+- Teacher details screen.
+- Backup to one file, and restore by merging or replacing, with confirmation.
+- Settings show the last backup, data protection and the space used.
+
 ## [0.2.0]
 
 ### Added
