@@ -1,10 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNoViolations } from './accessibility';
 import { sampleBackup, sampleExportOpen, SUBJECT_CONTENTS } from './sample-backup';
-
-async function expectNoViolations(page: Page): Promise<void> {
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-}
 
 const saved = (page: Page) => page.getByText('محفوظ.', { exact: true });
 

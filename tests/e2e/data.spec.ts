@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNoViolations } from './accessibility';
 
 async function teacherNameSave(page: Page, name: string): Promise<void> {
   await page.goto('./#/profile');
@@ -90,7 +90,7 @@ test('the restore dialog is accessible, closes with Escape and returns focus', a
   await backupChoose(page, backup);
 
   await expect(page.getByRole('dialog', { name: 'كيف تريد الاستعادة؟' })).toBeVisible();
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await expectNoViolations(page);
 
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();

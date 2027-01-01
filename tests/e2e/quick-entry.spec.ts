@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNoViolations } from './accessibility';
 
 const TEXT = `سؤال ما عاصمة مصر؟
 أ) الرباط
@@ -9,10 +9,6 @@ const TEXT = `سؤال ما عاصمة مصر؟
 سؤال الشمس نجم الإجابة صواب
 سؤال رتب الصلوات عنصر الفجر عنصر الظهر
 سؤال عاصمة العراق فراغ`;
-
-async function expectNoViolations(page: Page): Promise<void> {
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-}
 
 async function quickEntryOpen(page: Page): Promise<void> {
   await page.goto('./#/documents/new/exam');

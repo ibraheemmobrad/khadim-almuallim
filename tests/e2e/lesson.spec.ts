@@ -1,10 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNoViolations } from './accessibility';
 import { sampleBackup, sampleExportOpen } from './sample-backup';
-
-async function expectNoViolations(page: Page): Promise<void> {
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-}
 
 async function lessonCreate(page: Page): Promise<void> {
   await page.goto('./#/documents/new/lessonPlan');

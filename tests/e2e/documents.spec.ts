@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNoViolations } from './accessibility';
 
 async function examCreate(page: Page, title: string): Promise<void> {
   await page.goto('./');
@@ -62,7 +62,7 @@ test('edits the details of a document and announces the save', async ({ page }) 
   await optionsOpen(page);
   await page.getByRole('link', { name: 'عدّل التفاصيل' }).click();
   await expect(page.getByRole('textbox', { name: 'مدة الامتحان بالدقائق' })).toHaveValue('90');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await expectNoViolations(page);
 });
 
 test('copies a document, then deletes the copy only after confirmation', async ({ page }) => {
@@ -70,7 +70,7 @@ test('copies a document, then deletes the copy only after confirmation', async (
   await optionsOpen(page);
   await page.getByRole('button', { name: 'أنشئ نسخة منه' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'امتحان (نسخة)' })).toBeFocused();
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await expectNoViolations(page);
 
   const deleteButton = page.getByRole('button', { name: 'احذف المستند' });
   await optionsOpen(page);

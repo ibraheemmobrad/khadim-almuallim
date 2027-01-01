@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNoViolations } from './accessibility';
 
 async function documentCreate(page: Page): Promise<void> {
   await page.goto('./#/documents/new/freeform');
@@ -25,10 +25,6 @@ async function paragraphAdd(page: Page, text: string): Promise<void> {
 }
 
 const rows = (page: Page) => page.getByRole('main').getByRole('listitem');
-
-async function expectNoViolations(page: Page): Promise<void> {
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-}
 
 test('saves what is written without any button, and returns focus to the block', async ({
   page,

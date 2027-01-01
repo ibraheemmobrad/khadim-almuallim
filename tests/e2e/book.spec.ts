@@ -1,10 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNoViolations } from './accessibility';
 import { sampleBookBackup, sampleExportOpen } from './sample-backup';
-
-async function expectNoViolations(page: Page): Promise<void> {
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-}
 
 function pdfPageCount(pdf: Buffer): number {
   return pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length ?? 0;
@@ -39,6 +35,7 @@ test('writes a book of chapters, reorders them and deletes one', async ({ page }
   await page.goto('./#/documents/new/book');
   await page.getByRole('textbox', { name: 'العنوان', exact: true }).fill('كتاب الكسور');
   await page.getByRole('button', { name: 'أنشئ المستند' }).click();
+  await expect(title(page, 'كتاب الكسور')).toBeVisible();
   await expectNoViolations(page);
 
   await page.getByRole('link', { name: /الفصل ١/ }).click();

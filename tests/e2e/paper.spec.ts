@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { expectNoViolations } from './accessibility';
 import { sampleBackup, sampleExportOpen } from './sample-backup';
 
 const DESIGNS = [
@@ -16,10 +16,6 @@ const DESIGNS = [
 /** Chromium writes page objects as plain text, so they can be counted without a PDF library. */
 function pdfPageCount(pdf: Buffer): number {
   return pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length ?? 0;
-}
-
-async function expectNoViolations(page: Page): Promise<void> {
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 }
 
 for (const designKey of DESIGNS) {
