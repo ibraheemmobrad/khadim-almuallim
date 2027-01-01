@@ -39,53 +39,96 @@ export const router = createHashRouter([
       },
       {
         path: 'documents/:documentId',
-        lazy: async () => ({ Component: (await import('@/features/documents')).DocumentScreen }),
+        lazy: async () => {
+          const { DocumentScreen, documentLoader } = await import('@/features/documents');
+          return { Component: DocumentScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/details',
-        lazy: async () => ({
-          Component: (await import('@/features/documents')).DocumentDetailsScreen,
-        }),
+        lazy: async () => {
+          const { DocumentDetailsScreen, documentLoader } = await import('@/features/documents');
+          return { Component: DocumentDetailsScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/lesson',
-        lazy: async () => ({ Component: (await import('@/features/documents')).LessonScreen }),
+        lazy: async () => {
+          const { LessonScreen, documentLoader } = await import('@/features/documents');
+          return { Component: LessonScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/chapters/:sectionId',
-        lazy: async () => ({ Component: (await import('@/features/documents')).ChapterScreen }),
+        lazy: async () => {
+          const { ChapterScreen, chapterLoader } = await import('@/features/documents');
+          return { Component: ChapterScreen, loader: chapterLoader };
+        },
       },
       {
         path: 'documents/:documentId/export',
-        lazy: async () => ({ Component: (await import('@/features/paper')).ExportScreen }),
+        lazy: async () => {
+          const [{ ExportScreen }, { documentLoader }] = await Promise.all([
+            import('@/features/paper'),
+            import('@/features/documents'),
+          ]);
+          return { Component: ExportScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/answer-key',
-        lazy: async () => ({ Component: (await import('@/features/paper')).AnswerKeyScreen }),
+        lazy: async () => {
+          const [{ AnswerKeyScreen }, { documentLoader }] = await Promise.all([
+            import('@/features/paper'),
+            import('@/features/documents'),
+          ]);
+          return { Component: AnswerKeyScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/design',
-        lazy: async () => ({ Component: (await import('@/features/paper')).DesignScreen }),
+        lazy: async () => {
+          const [{ DesignScreen }, { documentLoader }] = await Promise.all([
+            import('@/features/paper'),
+            import('@/features/documents'),
+          ]);
+          return { Component: DesignScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/add',
-        lazy: async () => ({ Component: (await import('@/features/documents')).BlockAddScreen }),
+        lazy: async () => {
+          const { BlockAddScreen, documentLoader } = await import('@/features/documents');
+          return { Component: BlockAddScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/add/image',
-        lazy: async () => ({ Component: (await import('@/features/documents')).ImageAddScreen }),
+        lazy: async () => {
+          const { ImageAddScreen, documentLoader } = await import('@/features/documents');
+          return { Component: ImageAddScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/add/questions',
-        lazy: async () => ({ Component: (await import('@/features/documents')).QuickEntryScreen }),
+        lazy: async () => {
+          const { QuickEntryScreen, documentLoader } = await import('@/features/documents');
+          return { Component: QuickEntryScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/add/questions/review',
-        lazy: async () => ({ Component: (await import('@/features/documents')).QuickReviewScreen }),
+        lazy: async () => {
+          const { QuickReviewScreen, documentLoader } = await import('@/features/documents');
+          return { Component: QuickReviewScreen, loader: documentLoader };
+        },
       },
       {
         path: 'documents/:documentId/blocks/:blockId',
-        lazy: async () => ({ Component: (await import('@/features/documents')).BlockScreen }),
+        lazy: async () => {
+          const { BlockScreen, blockLoader } = await import('@/features/documents');
+          return { Component: BlockScreen, loader: blockLoader };
+        },
       },
       {
         path: 'profile',

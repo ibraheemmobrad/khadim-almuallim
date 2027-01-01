@@ -15,6 +15,7 @@ export { ChapterScreen } from './components/ChapterScreen';
 export { chapterLabel, chaptersOf, type Chapter } from './chapter';
 export { LessonScreen } from './components/LessonScreen';
 export { missingLessonParts, writtenLessonParts } from './lesson';
+export { blockLoader, chapterLoader, documentLoader } from './screen-loaders';
 export { documentSubjectText } from './document-text';
 export {
   documentAssetList,

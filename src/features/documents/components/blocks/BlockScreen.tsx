@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useLoaderData, useNavigate, useParams } from 'react-router';
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
 import type { BlockRecord } from '@/shared/lib/schema';
@@ -26,6 +26,7 @@ import {
   blockRead,
   blockUpdate,
 } from '../../repository';
+import type { blockLoader } from '../../screen-loaders';
 import { useAutosave } from '../../useAutosave';
 import { AutosaveStatus } from './AutosaveStatus';
 import { BlockFields } from './BlockFields';
@@ -34,10 +35,13 @@ import { addPath } from './useBlockInsert';
 
 export function BlockScreen() {
   const { documentId = '', blockId = '' } = useParams();
-  const block = useLiveQuery(async () => (await blockRead(blockId)) ?? null, [blockId]);
+  const block = useLiveQuery(
+    async () => (await blockRead(blockId)) ?? null,
+    [blockId],
+    useLoaderData<typeof blockLoader>(),
+  );
   const documentPath = `/documents/${documentId}`;
 
-  if (block === undefined) return null;
   if (!block || !isEditableContent(block.content)) {
     return (
       <Screen title={t('blocks.notFound')} backTo={documentPath}>

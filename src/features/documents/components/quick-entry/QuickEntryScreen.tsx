@@ -26,8 +26,11 @@ export function QuickEntryScreen() {
 
 function DraftLoader({ document }: { document: DocumentRecord }) {
   const draft = useLiveQuery(async () => (await draftRead(document.id)) ?? null, [document.id]);
-  if (draft === undefined) return null;
-  return <DraftEditor document={document} initialText={draft?.text ?? ''} />;
+  return (
+    <Screen title={t('quickEntry.title')} backTo={`/documents/${document.id}`}>
+      {draft !== undefined && <DraftEditor document={document} initialText={draft?.text ?? ''} />}
+    </Screen>
+  );
 }
 
 interface DraftEditorProps {
@@ -59,7 +62,7 @@ function DraftEditor({ document, initialText }: DraftEditorProps) {
   }
 
   return (
-    <Screen title={t('quickEntry.title')} backTo={documentPath}>
+    <>
       <div className="card space-y-4 bg-surface">
         <TextAreaField
           ref={textRef}
@@ -91,6 +94,6 @@ function DraftEditor({ document, initialText }: DraftEditorProps) {
           {t('quickEntry.example')}
         </p>
       </details>
-    </Screen>
+    </>
   );
 }

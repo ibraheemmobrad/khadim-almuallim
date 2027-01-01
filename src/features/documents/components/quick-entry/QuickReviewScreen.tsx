@@ -28,17 +28,28 @@ export function QuickReviewScreen() {
 }
 
 function QuickReview({ document }: { document: DocumentRecord }) {
+  const entries = useLiveQuery(async () => {
+    const draft = await draftRead(document.id);
+    return draft ? questionsParse(draft.text, await questionDefaultsRead(document)) : [];
+  }, [document]);
+  return (
+    <Screen title={t('quickEntry.reviewTitle')} backTo={`/documents/${document.id}`}>
+      {entries && <ReviewedEntries document={document} entries={entries} />}
+    </Screen>
+  );
+}
+
+interface ReviewedEntriesProps {
+  document: DocumentRecord;
+  entries: ReturnType<typeof questionsParse>;
+}
+
+function ReviewedEntries({ document, entries }: ReviewedEntriesProps) {
   const documentPath = `/documents/${document.id}`;
   const closeScreen = useCloseScreen(documentPath);
   const { insertDraft, search } = useBlockInsert(document.id);
   const [isAdding, setIsAdding] = useState(false);
   const [status, setStatus] = useState<Status | null>(null);
-  const entries = useLiveQuery(async () => {
-    const draft = await draftRead(document.id);
-    return draft ? questionsParse(draft.text, await questionDefaultsRead(document)) : [];
-  }, [document]);
-
-  if (!entries) return null;
   const contents = entries.map(({ content }) => content);
   const questions = contents.filter(isQuestion);
   const unansweredCount = questions.filter((question) => !hasAnswer(question)).length;
@@ -58,7 +69,7 @@ function QuickReview({ document }: { document: DocumentRecord }) {
   }
 
   return (
-    <Screen title={t('quickEntry.reviewTitle')} backTo={documentPath}>
+    <>
       <div className="rounded-3xl bg-tonal px-5 py-4 text-on-tonal">
         {questions.length === 0 ? (
           <p className="font-semibold">{t('quickEntry.empty')}</p>
@@ -111,6 +122,6 @@ function QuickReview({ document }: { document: DocumentRecord }) {
           </ol>
         </>
       )}
-    </Screen>
+    </>
   );
 }

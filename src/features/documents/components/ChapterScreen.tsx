@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLoaderData, useParams } from 'react-router';
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
 import type { SectionRecord } from '@/shared/lib/schema';
@@ -19,6 +19,7 @@ import {
 import { chapterLabel, chaptersOf } from '../chapter';
 import { lastOpenedBlockRead, lastOpenedBlockSet } from '../last-opened-block';
 import { sectionDelete, sectionList, sectionMove, sectionRead, sectionRename } from '../repository';
+import type { chapterLoader } from '../screen-loaders';
 import { useAutosave } from '../useAutosave';
 import { AutosaveStatus } from './blocks/AutosaveStatus';
 import { BlockOutline } from './blocks/BlockOutline';
@@ -28,10 +29,14 @@ const TITLE_MAX_LENGTH = 200;
 
 export function ChapterScreen() {
   const { documentId = '', sectionId = '' } = useParams();
-  const section = useLiveQuery(async () => (await sectionRead(sectionId)) ?? null, [sectionId]);
+  const loaded = useLoaderData<typeof chapterLoader>();
+  const section = useLiveQuery(
+    async () => (await sectionRead(sectionId)) ?? null,
+    [sectionId],
+    loaded.section,
+  );
   const documentPath = `/documents/${documentId}`;
 
-  if (section === undefined) return null;
   if (section === null) {
     return (
       <Screen title={t('book.chapterNotFound')} backTo={documentPath}>
@@ -41,13 +46,18 @@ export function ChapterScreen() {
       </Screen>
     );
   }
-  return <ChapterEditor key={section.id} section={section} />;
+  return <ChapterEditor key={section.id} section={section} initialSections={loaded.sections} />;
 }
 
-function ChapterEditor({ section }: { section: SectionRecord }) {
+interface ChapterEditorProps {
+  section: SectionRecord;
+  initialSections: SectionRecord[];
+}
+
+function ChapterEditor({ section, initialSections }: ChapterEditorProps) {
   const { id, documentId } = section;
   const closeScreen = useCloseScreen(`/documents/${documentId}`);
-  const sections = useLiveQuery(() => sectionList(documentId), [documentId]);
+  const sections = useLiveQuery(() => sectionList(documentId), [documentId], initialSections);
   // Read once: later saves come from this screen itself.
   const [title, setTitle] = useState(section.title);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
@@ -62,7 +72,6 @@ function ChapterEditor({ section }: { section: SectionRecord }) {
     [id],
   );
 
-  if (!sections) return null;
   const chapters = chaptersOf(sections, []);
   const index = chapters.findIndex((chapter) => chapter.id === id);
   const chapter = chapters[index];

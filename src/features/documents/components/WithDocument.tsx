@@ -1,21 +1,28 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { ReactNode } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLoaderData, useParams } from 'react-router';
 import { t } from '@/shared/lib/i18n';
 import type { DocumentRecord } from '@/shared/lib/schema';
 import { buttonClassName, Screen } from '@/shared/ui';
 import { documentRead } from '../repository';
+import type { documentLoader } from '../screen-loaders';
 
 interface WithDocumentProps {
   children: (document: DocumentRecord) => ReactNode;
 }
 
-/** Loads the document named in the address, and explains when it no longer exists. */
+/**
+ * Follows the document named in the address, and explains when it no longer exists. The route needs
+ * the documentLoader.
+ */
 export function WithDocument({ children }: WithDocumentProps) {
   const { documentId = '' } = useParams();
-  const document = useLiveQuery(async () => (await documentRead(documentId)) ?? null, [documentId]);
+  const document = useLiveQuery(
+    async () => (await documentRead(documentId)) ?? null,
+    [documentId],
+    useLoaderData<typeof documentLoader>(),
+  );
 
-  if (document === undefined) return null;
   if (document === null) {
     return (
       <Screen title={t('documents.notFound')} backTo="/documents">
