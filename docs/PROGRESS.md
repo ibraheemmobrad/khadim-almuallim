@@ -2,9 +2,10 @@
 
 ## Status
 
-Phases 0 to 2 and Phase 3 parts 1 to 7 are done and live at
+Phases 0 to 2 and Phase 3 parts 1 to 8 are done and live at
 https://ibraheemmobrad.github.io/khadim-almuallim/. The owner confirmed that PDF export works on the
-teacher's phone. Next: the owner tries books, then part 8.
+teacher's phone. Next: the owner tries the
+subject blocks, then chooses between more subject blocks and phase 4.
 
 ## Phases (the owner reviews after each one)
 
@@ -19,7 +20,8 @@ teacher's phone. Next: the owner tries books, then part 8.
   5. Quick entry: plain text to questions (done)
   6. Lesson plans (done)
   7. Books: cover, chapters, table of contents (done)
-  8. Subject-specific blocks
+  8. Subject blocks: Quran ayahs, equations, poetry (done). The schema also foresees hadith, grammar
+     analysis, solution steps, experiments, vocabulary, foreign text, timelines, code and chemistry
 - [ ] Phase 4: hardening, USER_GUIDE.ar.md, release 1.0.0
 
 ## Approved decisions
@@ -27,7 +29,7 @@ teacher's phone. Next: the owner tries books, then part 8.
 - The teacher writes all content; the app has no AI generation.
 - PDF goes through the system print window. Paper is A4. The answer key prints separately.
 - Arabic-Indic digits, Hijri date shown with Gregorian; both can be changed in settings.
-- Quran text is bundled so verses are picked, not typed. Check the source's terms of use first.
+- Quran text is bundled so verses are picked, not typed. See ADR 6 for the source and its terms.
 - No question bank in version 1; duplicating a document covers reuse.
 - Record schemas live in `src/shared/lib/schema/`, so `shared/` never imports from `features/`.
 - Lesson plans start with common fields: objectives, warm-up, aids, procedures, assessment,
@@ -59,7 +61,9 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 - Blocks of the general and question types are now user data: changing their shapes needs a schema version.
 - Only books use more than one section (their chapters). Parts of an exam are headings.
 - Page numbers in the table of contents matched the PDF in 72 random books in desktop Chromium. They
-  are not checked on a real phone yet. A table header almost as tall as a page can make them wrong.
+  are not checked on a real phone yet. Long tables
+  with very tall headers can make them wrong: 1 of 24 books with subject blocks, in the largest print.
+- Screen readers on a phone have not been tried with the Uthmani text or with equations.
 - The space shown in Settings covers all of the owner's GitHub Pages sites, which share an origin.
 - Losing the connection is not announced: nothing stops working, so it would only distract.
 - Papers need a Chromium recent enough for page frames and page numbers (131 or later). Older ones

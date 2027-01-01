@@ -61,6 +61,14 @@ sighted people and behave like a native mobile app.
 - Theme: `shared/lib/theme.ts` sets `data-theme` on `<html>`; colour tokens use `light-dark()`.
 - No backend and no runtime network calls. The CSP is added at build time in `vite.config.ts`.
 
+Subject blocks:
+
+- `features/quran/`: the bundled text and its fields. Never format or edit `quran-uthmani.xml`
+  (ADR 6).
+- `features/math/`: `math-tokens.ts` → `math-parser.ts` → `MathExpression.tsx` and `math-speech.ts`
+  (ADR 7).
+- `features/documents/poetry.ts`: lines to verses and back.
+
 ## Conventions
 
 - Every user-facing string goes through `t()`. Numbers go through `formatNumber()`.
