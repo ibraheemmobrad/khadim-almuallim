@@ -2,13 +2,14 @@ import { useRef, useState, type SubmitEvent } from 'react';
 import { formatNumber } from '@/shared/lib/format';
 import { t } from '@/shared/lib/i18n';
 import {
+  DESIGN_KEYS,
   PROFILE_NAME_MAX_LENGTH,
   ProfileDetailsSchema,
   type ProfileDetails,
   type ProfileRecord,
 } from '@/shared/lib/schema';
 import { storageErrorMessageKey } from '@/shared/lib/storage';
-import { Button, StatusMessage, TextField, type Status } from '@/shared/ui';
+import { Button, SelectField, StatusMessage, TextField, type Status } from '@/shared/ui';
 import { profileSave } from '../repository';
 
 const FIELDS = [
@@ -62,6 +63,42 @@ export function ProfileForm({ profile }: { profile: ProfileRecord }) {
           />
         ))}
       </div>
+      <fieldset className="card mt-7 bg-surface">
+        <legend className="float-start mb-4 w-full text-xl font-semibold">
+          {t('profile.paperDefaults')}
+        </legend>
+        <div className="clear-both space-y-6">
+          <SelectField
+            name="defaultDesignKey"
+            label={t('profile.defaultDesignKey')}
+            defaultValue={profile.defaultDesignKey}
+          >
+            {DESIGN_KEYS.map((designKey) => (
+              <option key={designKey} value={designKey}>
+                {t(`designNames.${designKey}`)}
+              </option>
+            ))}
+          </SelectField>
+          <SelectField
+            name="numeralSystem"
+            label={t('profile.numeralSystem')}
+            hint={t('profile.numeralHint')}
+            defaultValue={profile.numeralSystem}
+          >
+            <option value="arab">{t('profile.numeralsArab')}</option>
+            <option value="latn">{t('profile.numeralsLatn')}</option>
+          </SelectField>
+          <SelectField
+            name="calendarSystem"
+            label={t('profile.calendarSystem')}
+            defaultValue={profile.calendarSystem}
+          >
+            <option value="hijriAndGregorian">{t('profile.calendarBoth')}</option>
+            <option value="hijri">{t('profile.calendarHijri')}</option>
+            <option value="gregorian">{t('profile.calendarGregorian')}</option>
+          </SelectField>
+        </div>
+      </fieldset>
       <Button type="submit" className="mt-6 w-full">
         {t('profile.save')}
       </Button>

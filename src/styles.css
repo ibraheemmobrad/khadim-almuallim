@@ -232,11 +232,13 @@
   }
 
   /* Leaves room to scroll the last control above the bar. */
-  :root:has(.snackbar) {
-    scroll-padding-block-end: 14rem;
+  @media screen {
+    :root:has(.snackbar) {
+      scroll-padding-block-end: 14rem;
 
-    .screen {
-      padding-block-end: 14rem;
+      .screen {
+        padding-block-end: 14rem;
+      }
     }
   }
 
@@ -278,5 +280,16 @@
   :root[data-theme] {
     color-scheme: light;
     --background: #ffffff;
+  }
+
+  .screen {
+    display: block;
+    max-inline-size: none;
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  .snackbar {
+    display: none;
   }
 }

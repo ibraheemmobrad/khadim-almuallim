@@ -245,3 +245,21 @@ export function MoreIcon() {
     </Icon>
   );
 }
+
+export function PrintIcon() {
+  return (
+    <Icon>
+      <path d="M7 8V3.5h10V8M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+      <path d="M7 13.5h10v7H7z" />
+    </Icon>
+  );
+}
+
+export function DesignIcon() {
+  return (
+    <Icon>
+      <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.5-2.2-.6-1.5.4-2.8 2-2.8h2c1.700 0 3-1.3 3-3.2 0-4.900-3.8-8.8-8.5-8.8z" />
+      <path d="M8 12h.01M10 8h.01M14.5 8h.01" strokeWidth="2.5" />
+    </Icon>
+  );
+}

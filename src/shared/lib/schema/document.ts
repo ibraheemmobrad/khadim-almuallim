@@ -127,5 +127,8 @@ export const DocumentSchema = z.discriminatedUnion('kind', [
 /** What a caller must provide; fields with defaults are optional. */
 export type DocumentInput = z.input<typeof DocumentInputSchema>;
 export type DocumentRecord = z.output<typeof DocumentSchema>;
+/** How the document looks on paper. */
+export type DocumentLook = Pick<DocumentRecord, 'designKey' | 'pageSettings'>;
+export type DesignKey = DocumentRecord['designKey'];
 export type DocumentKind = DocumentRecord['kind'];
 export type SubjectKey = (typeof SUBJECT_KEYS)[number];

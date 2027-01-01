@@ -12,6 +12,7 @@ import {
   documentDelete,
   documentDuplicate,
   documentList,
+  documentLookUpdate,
   documentRead,
   documentUpdate,
   imageBlockCreate,
@@ -52,6 +53,19 @@ async function paragraphsCreate(sectionId: string, ...paragraphs: string[]) {
 
 beforeEach(async () => {
   await Promise.all(db.tables.map((table) => table.clear()));
+});
+
+test('changes the look without touching other fields', async () => {
+  const { exam } = await examCreate();
+  await documentLookUpdate(exam.id, {
+    designKey: 'calm',
+    pageSettings: { fontScale: 'large', margins: 'wide', hasHeader: false },
+  });
+  expect(await documentRead(exam.id)).toMatchObject({
+    title: 'امتحان',
+    designKey: 'calm',
+    pageSettings: { fontScale: 'large', margins: 'wide', hasHeader: false },
+  });
 });
 
 test('creates a document with defaults and one empty section', async () => {

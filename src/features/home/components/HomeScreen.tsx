@@ -1,9 +1,8 @@
 import { lazy, Suspense } from 'react';
-import { Link } from 'react-router';
 import { KindGrid } from '@/shared/catalog';
 import { t } from '@/shared/lib/i18n';
 import { InstallCard } from '@/shared/pwa';
-import { buttonClassName, ScreenTitle } from '@/shared/ui';
+import { ScreenTitle } from '@/shared/ui';
 
 // Loaded after the first paint, because it brings the database code with it.
 const RecentDocuments = lazy(async () => ({
@@ -42,10 +41,6 @@ export function HomeScreen() {
       <Suspense fallback={null}>
         <RecentDocuments />
       </Suspense>
-
-      <Link to="/print-trial" className={buttonClassName('tonal', 'w-full')}>
-        {t('home.openTrial')}
-      </Link>
     </main>
   );
 }

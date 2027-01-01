@@ -1,2 +1,2 @@
 export { ProfileScreen } from './components/ProfileScreen';
-export { profileLastBackupSave, profileRead } from './repository';
+export { profileLastBackupSave, profileLogoRead, profileRead } from './repository';

@@ -56,10 +56,10 @@ test('tabs mark the current screen and never pile up in the back history', async
   expect(await page.evaluate(() => window.history.length)).toBe(historyLength + 1);
 });
 
-test('the back button of a screen opened directly leads home', async ({ page }) => {
-  await page.goto('./#/print-trial');
+test('the back button of a screen opened directly leads to its parent', async ({ page }) => {
+  await page.goto('./#/documents/new');
   await page.getByRole('link', { name: 'رجوع' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'خادم المعلم' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'مستنداتي' })).toBeVisible();
 });
 
 test('an unknown address leads home', async ({ page }) => {

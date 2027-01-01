@@ -14,6 +14,9 @@ export const ProfileDetailsSchema = z.object({
   schoolName: name,
   /** Ministry or education office printed at the top of official papers. */
   authorityName: name,
+  defaultDesignKey: DesignKeySchema,
+  numeralSystem: z.enum(['arab', 'latn']),
+  calendarSystem: z.enum(['hijriAndGregorian', 'hijri', 'gregorian']),
 });
 
 export const ProfileSchema = z.object({
@@ -22,9 +25,6 @@ export const ProfileSchema = z.object({
   createdAt: TimestampSchema,
   updatedAt: TimestampSchema,
   logoAssetId: IdSchema.nullable(),
-  defaultDesignKey: DesignKeySchema,
-  numeralSystem: z.enum(['arab', 'latn']),
-  calendarSystem: z.enum(['hijriAndGregorian', 'hijri', 'gregorian']),
   lastBackupAt: TimestampSchema.nullable(),
 });
 

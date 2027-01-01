@@ -1,5 +1,5 @@
 // Sharp enough for the full width of an A4 page, and small enough for hundreds of images.
-const MAX_SIDE_PX = 1600;
+const PAGE_WIDTH_SIDE_PX = 1600;
 const JPEG_QUALITY = 0.85;
 
 export interface PreparedImage {
@@ -16,14 +16,17 @@ export class ImageUnreadableError extends Error {
 }
 
 /** Shrinks a picture for storage. Redrawing it also removes hidden data such as the photo's location. */
-export async function imagePrepare(file: Blob): Promise<PreparedImage> {
+export async function imagePrepare(
+  file: Blob,
+  maxSidePx = PAGE_WIDTH_SIDE_PX,
+): Promise<PreparedImage> {
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file);
   } catch (cause) {
     throw new ImageUnreadableError({ cause });
   }
-  const scale = Math.min(1, MAX_SIDE_PX / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, maxSidePx / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));

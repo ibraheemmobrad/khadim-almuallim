@@ -31,8 +31,8 @@ test('every screen works offline after the first visit', async ({ page, context 
   await page.reload();
 
   await expect(page.getByRole('heading', { level: 1, name: 'خادم المعلم' })).toBeVisible();
-  await page.getByRole('link', { name: 'جرّب حفظ ورقة PDF' }).click();
-  await expect(page.getByRole('heading', { name: 'امتحان العلوم' })).toBeVisible();
+  await page.getByRole('link', { name: 'ملخص' }).click();
+  await expect(page.getByRole('heading', { name: 'ملخص: مستند جديد' })).toBeVisible();
 
   await page.getByRole('link', { name: 'رجوع' }).click();
   await page.getByRole('link', { name: 'الإعدادات' }).click();

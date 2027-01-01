@@ -7,3 +7,7 @@ export { DocumentKindScreen } from './components/DocumentKindScreen';
 export { DocumentScreen } from './components/DocumentScreen';
 export { DocumentsScreen } from './components/DocumentsScreen';
 export { RecentDocuments } from './components/RecentDocuments';
+export { WithDocument } from './components/WithDocument';
+export { isBlankText, isEditableContent, type EditableContent } from './block-catalog';
+export { documentSubjectText } from './document-text';
+export { documentAssetList, documentBlockList, documentLookUpdate } from './repository';

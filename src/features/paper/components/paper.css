@@ -1,0 +1,541 @@
+/* Designs differ mostly in these values. Papers ignore dark mode: that is how they print. */
+[data-design] {
+  --paper-ink: #17211c;
+  --paper-brand: #17503c;
+  --paper-tint: #edf4f0;
+  --paper-line: #7f978b;
+  --paper-header-background: transparent;
+  --paper-header-ink: var(--paper-brand);
+  --paper-radius: 0;
+  --paper-rule: 1pt;
+}
+
+[data-design='classic'] {
+  --paper-ink: #2a1a14;
+  --paper-brand: #6e2424;
+  --paper-tint: #faf2e7;
+  --paper-line: #b0906c;
+}
+
+[data-design='modern'] {
+  --paper-ink: #17202c;
+  --paper-brand: #15427e;
+  --paper-tint: #e7effa;
+  --paper-line: #8fa9cc;
+  --paper-header-background: #15427e;
+  --paper-header-ink: #fff;
+  --paper-radius: 0.4em;
+}
+
+[data-design='calm'] {
+  --paper-ink: #262233;
+  --paper-brand: #4d4180;
+  --paper-tint: #f1eefa;
+  --paper-line: #bdb3dd;
+  --paper-header-background: #e5def6;
+  --paper-header-ink: #3c3168;
+  --paper-radius: 1em;
+}
+
+[data-design='islamic'] {
+  --paper-ink: #16241e;
+  --paper-brand: #0e5a44;
+  --paper-tint: #eef6f1;
+  --paper-line: #bd9a48;
+}
+
+[data-design='playful'] {
+  --paper-ink: #2b2230;
+  --paper-brand: #a82c64;
+  --paper-tint: #fff3d9;
+  --paper-line: #e39a1f;
+  --paper-header-background: #ffdf8c;
+  --paper-header-ink: #4b2900;
+  --paper-radius: 1.2em;
+  --paper-rule: 1.5pt;
+}
+
+[data-design='inkSaver'] {
+  --paper-ink: #000;
+  --paper-brand: #000;
+  --paper-tint: transparent;
+  --paper-line: #666;
+  --paper-rule: 0.6pt;
+}
+
+[data-design='largePrint'] {
+  --paper-ink: #000;
+  --paper-brand: #000;
+  --paper-tint: #fff;
+  --paper-line: #000;
+  --paper-rule: 2pt;
+}
+
+.paper {
+  --paper-size: 14pt;
+
+  position: relative;
+  padding: 1.25rem;
+  border-radius: 1.75rem;
+  background: #fff;
+  color: var(--paper-ink);
+  font-family: 'Amiri', serif;
+  font-size: var(--paper-size);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+  print-color-adjust: exact;
+
+  &[data-font-scale='large'] {
+    --paper-size: 17pt;
+  }
+
+  &[data-font-scale='extraLarge'] {
+    --paper-size: 20pt;
+  }
+
+  &[data-design='largePrint'] {
+    --paper-size: 20pt;
+
+    font-weight: 700;
+
+    &[data-font-scale='large'] {
+      --paper-size: 24pt;
+    }
+
+    &[data-font-scale='extraLarge'] {
+      --paper-size: 28pt;
+    }
+  }
+
+  /* Each text takes its direction from its own language. */
+  :is(h2, h3, h4, p, td, th, figcaption) {
+    unicode-bidi: plaintext;
+  }
+
+  > * + * {
+    margin-block-start: 0.7em;
+  }
+
+  h3 {
+    margin-block-start: 1.1em;
+    color: var(--paper-brand);
+    font-size: 1.3em;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  h4 {
+    margin-block-start: 0.9em;
+    color: var(--paper-brand);
+    font-size: 1.1em;
+    font-weight: 700;
+  }
+
+  :is(ul, ol) {
+    padding-inline-start: 1.8em;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: arabic-indic;
+  }
+
+  &[data-numerals='latn'] ol {
+    list-style: decimal;
+  }
+
+  li::marker {
+    color: var(--paper-brand);
+    font-weight: 700;
+  }
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  :is(th, td) {
+    block-size: 2.2em;
+    padding: 0.25em 0.6em;
+    border: var(--paper-rule) solid var(--paper-line);
+    text-align: start;
+    vertical-align: top;
+    white-space: pre-line;
+  }
+
+  thead :is(th, td) {
+    background: var(--paper-tint);
+    color: var(--paper-brand);
+    font-weight: 700;
+  }
+
+  figure {
+    text-align: center;
+  }
+
+  figure img {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 11cm;
+    margin-inline: auto;
+    border-radius: var(--paper-radius);
+  }
+
+  figcaption {
+    font-size: 0.9em;
+  }
+}
+
+.paper-text,
+.paper-instructions {
+  white-space: pre-line;
+}
+
+.paper-header {
+  padding: 0.6em 0.9em;
+  border-radius: var(--paper-radius);
+  background: var(--paper-header-background);
+  color: var(--paper-header-ink);
+  text-align: center;
+
+  h2 {
+    font-size: 1.7em;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+}
+
+.paper-letterhead {
+  display: grid;
+  gap: 0.3em 1em;
+  align-items: center;
+  justify-items: center;
+  margin-block-end: 0.5em;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.paper-logo {
+  inline-size: auto;
+  block-size: 2.2cm;
+  max-inline-size: 5cm;
+  object-fit: contain;
+}
+
+.paper-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.6em;
+
+  div {
+    display: flex;
+    gap: 0.35em;
+  }
+
+  dt {
+    flex: none;
+    font-weight: 700;
+  }
+
+  dd {
+    min-inline-size: 0;
+  }
+}
+
+.paper-student {
+  display: grid;
+  gap: 0.4em 1.5em;
+
+  p {
+    display: flex;
+    gap: 0.5em;
+  }
+
+  p::after {
+    content: '';
+    flex: 1;
+    border-block-end: 1.5px dotted var(--paper-line);
+  }
+}
+
+.paper-instructions {
+  padding: 0.4em 0.9em;
+  border: var(--paper-rule) solid var(--paper-line);
+  border-radius: var(--paper-radius);
+  background: var(--paper-tint);
+}
+
+.paper-callout {
+  padding: 0.5em 0.9em;
+  border: var(--paper-rule) solid var(--paper-line);
+  border-inline-start: 5pt solid var(--paper-brand);
+  border-radius: var(--paper-radius);
+  background: var(--paper-tint);
+
+  &[data-tone='warning'] {
+    border-style: dashed;
+    border-inline-start-style: solid;
+  }
+}
+
+.paper-callout-title {
+  color: var(--paper-brand);
+  font-weight: 700;
+}
+
+.paper-answer-line {
+  block-size: 1cm;
+  border-block-end: 1px solid var(--paper-line);
+}
+
+.paper-page-break {
+  border-block-end: 2px dashed var(--paper-line);
+}
+
+/* What sets each design apart beyond its colours. */
+[data-design='official'] {
+  .paper-header {
+    border-block: 2.5pt double var(--paper-brand);
+  }
+
+  h3 {
+    border-block-end: 1pt solid var(--paper-line);
+  }
+}
+
+[data-design='classic'] {
+  .paper-header {
+    border-block-end: 1pt solid var(--paper-line);
+  }
+
+  h3 {
+    text-align: center;
+
+    &::after {
+      content: '';
+      display: block;
+      inline-size: 5em;
+      margin: 0.15em auto 0;
+      border-block-end: 3pt double var(--paper-line);
+    }
+  }
+}
+
+[data-design='modern'] {
+  h3 {
+    padding: 0.1em 0.7em;
+    border-inline-start: 5pt solid #1283a8;
+    background: var(--paper-tint);
+  }
+
+  thead :is(th, td) {
+    background: var(--paper-brand);
+    color: #fff;
+  }
+}
+
+[data-design='calm'] h3 {
+  inline-size: fit-content;
+  padding: 0.1em 1em;
+  border-radius: 999px;
+  background: var(--paper-header-background);
+}
+
+[data-design='islamic'] {
+  .paper-header {
+    border-block: 1.5pt solid var(--paper-line);
+
+    /* Two turned squares make the eight-pointed star. */
+    &::before {
+      content: '';
+      display: block;
+      inline-size: 1.5em;
+      block-size: 1.5em;
+      margin: 0.2em auto 0.5em;
+      background: var(--paper-line);
+      clip-path: polygon(
+        50% 0%,
+        64.6% 14.6%,
+        85.4% 14.6%,
+        85.4% 35.4%,
+        100% 50%,
+        85.4% 64.6%,
+        85.4% 85.4%,
+        64.6% 85.4%,
+        50% 100%,
+        35.4% 85.4%,
+        14.6% 85.4%,
+        14.6% 64.6%,
+        0% 50%,
+        14.6% 35.4%,
+        14.6% 14.6%,
+        35.4% 14.6%
+      );
+    }
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: 0.55em;
+      block-size: 0.55em;
+      background: var(--paper-line);
+      rotate: 45deg;
+    }
+
+    &::after {
+      content: '';
+      flex: 1;
+      border-block-end: 1pt solid var(--paper-line);
+    }
+  }
+}
+
+[data-design='playful'] {
+  h3 {
+    inline-size: fit-content;
+    padding: 0.1em 1em;
+    border-radius: 999px;
+    background: var(--paper-brand);
+    color: #fff;
+  }
+
+  h3:nth-of-type(3n + 2) {
+    background: #136a78;
+  }
+
+  h3:nth-of-type(3n) {
+    background: #4f4aa8;
+  }
+
+  .paper-callout {
+    border-style: dashed;
+  }
+}
+
+[data-design='inkSaver'] {
+  .paper-header,
+  h3 {
+    border-block-end: var(--paper-rule) solid var(--paper-line);
+  }
+
+  .paper-callout {
+    border-inline-start-width: 2pt;
+  }
+}
+
+[data-design='largePrint'] {
+  .paper-header,
+  h3 {
+    border-block-end: 3pt solid #000;
+  }
+}
+
+/* A tiny sketch of a design for sighted users, drawn with the same colours. */
+.paper-swatch {
+  display: grid;
+  flex: none;
+  gap: 5px;
+  align-content: start;
+  inline-size: 4rem;
+  block-size: 5.25rem;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  background: #fff;
+
+  span {
+    block-size: 4px;
+    border-radius: 2px;
+    background: var(--paper-line);
+  }
+
+  span:first-child {
+    block-size: 18px;
+    border: 1.5px solid var(--paper-brand);
+    border-radius: min(var(--paper-radius), 6px);
+    background: var(--paper-header-background);
+  }
+
+  span:nth-child(2) {
+    inline-size: 60%;
+    block-size: 7px;
+    background: var(--paper-brand);
+  }
+
+  &:is([data-design='classic'], [data-design='islamic']) {
+    border: 3px double var(--paper-line);
+  }
+
+  &[data-design='largePrint'] span {
+    block-size: 8px;
+  }
+}
+
+@media print {
+  .paper {
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .paper-letterhead {
+    grid-template-columns: 1fr auto 1fr;
+
+    > :first-child {
+      justify-self: start;
+      text-align: start;
+    }
+
+    > :last-child {
+      justify-self: end;
+    }
+
+    > :last-child:nth-child(2) {
+      grid-column: 3;
+    }
+  }
+
+  .paper-student {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .paper {
+    h3,
+    h4,
+    thead {
+      break-after: avoid;
+    }
+
+    h3,
+    h4,
+    tr,
+    figure,
+    .paper-header,
+    .paper-callout {
+      break-inside: avoid;
+    }
+
+    p,
+    li {
+      orphans: 2;
+      widows: 2;
+    }
+  }
+
+  .paper-page-break {
+    border: 0;
+    break-after: page;
+  }
+}

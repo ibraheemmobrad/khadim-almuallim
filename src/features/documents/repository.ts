@@ -11,6 +11,7 @@ import {
   type BlockContent,
   type BlockRecord,
   type DocumentInput,
+  type DocumentLook,
   type DocumentRecord,
   type SectionRecord,
 } from '@/shared/lib/schema';
@@ -104,6 +105,16 @@ export async function documentUpdate(id: string, input: DocumentInput): Promise<
     });
     await db.documents.put(updated);
     return updated;
+  });
+}
+
+/** Changes only the look, whatever else was saved in the meantime. */
+export async function documentLookUpdate(id: string, look: DocumentLook): Promise<void> {
+  const { designKey, pageSettings } = look;
+  await db.transaction('rw', db.documents, async () => {
+    const stored = await requireRecord(db.documents, id);
+    const updatedAt = new Date().toISOString();
+    await db.documents.put(DocumentSchema.parse({ ...stored, designKey, pageSettings, updatedAt }));
   });
 }
 
@@ -331,6 +342,11 @@ export async function assetAltTextUpdate(id: string, altText: string): Promise<v
     await db.assets.put(AssetSchema.parse({ ...asset, altText, updatedAt }));
     if (asset.documentId) await documentTouch(asset.documentId);
   });
+}
+
+/** Every image of the document. */
+export function documentAssetList(documentId: string): Promise<AssetRecord[]> {
+  return db.assets.where({ documentId }).toArray();
 }
 
 export function assetRead(id: string): Promise<AssetRecord | undefined> {

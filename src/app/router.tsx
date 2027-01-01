@@ -48,6 +48,14 @@ export const router = createHashRouter([
         }),
       },
       {
+        path: 'documents/:documentId/export',
+        lazy: async () => ({ Component: (await import('@/features/paper')).ExportScreen }),
+      },
+      {
+        path: 'documents/:documentId/design',
+        lazy: async () => ({ Component: (await import('@/features/paper')).DesignScreen }),
+      },
+      {
         path: 'documents/:documentId/add',
         lazy: async () => ({ Component: (await import('@/features/documents')).BlockAddScreen }),
       },
@@ -66,12 +74,6 @@ export const router = createHashRouter([
       {
         path: 'backup',
         lazy: async () => ({ Component: (await import('@/features/backup')).BackupScreen }),
-      },
-      {
-        path: 'print-trial',
-        lazy: async () => ({
-          Component: (await import('@/features/print-trial')).PrintTrialScreen,
-        }),
       },
       { path: '*', element: <Navigate to="/" replace /> },
     ],

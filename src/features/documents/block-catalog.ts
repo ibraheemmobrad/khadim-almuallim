@@ -62,6 +62,14 @@ export function isEditableContent(content: BlockContent): content is EditableCon
   return BLOCK_TYPES.some((type) => type === content.type);
 }
 
+/** True for texts that were added but never written. Tables may be left blank for students. */
+export function isBlankText(content: EditableContent): boolean {
+  return (
+    !['table', 'image', 'answerSpace', 'pageBreak'].includes(content.type) &&
+    blockSummaryText(content) === ''
+  );
+}
+
 function joinTexts(texts: string[]): string {
   return texts.filter((text) => text.trim() !== '').join('، ');
 }

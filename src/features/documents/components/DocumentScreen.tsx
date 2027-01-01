@@ -10,6 +10,7 @@ import {
   buttonClassName,
   Dialog,
   MoreIcon,
+  PrintIcon,
   Screen,
   StatusMessage,
   toastShow,
@@ -90,6 +91,10 @@ function DocumentView({ document }: { document: DocumentRecord }) {
           </p>
         </div>
       </section>
+      <Link to={`/documents/${document.id}/export`} className={buttonClassName('tonal')}>
+        <PrintIcon />
+        {t('paper.open')}
+      </Link>
       <StatusMessage status={status} />
       <BlockOutline documentId={document.id} />
 

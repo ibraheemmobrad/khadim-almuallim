@@ -12,11 +12,11 @@ function messageKeys(locale: Record<string, Record<string, string>>): string[] {
 
 test('returns the Arabic text and fills placeholders', () => {
   expect(t('pwa.update')).toBe('حدّث الآن');
-  expect(t('sampleExam.marks', { marks: '٦' })).toBe('٦ درجات');
+  expect(t('blocks.answerSummary', { count: '٦' })).toBe('عدد الأسطر: ٦');
 });
 
 test('keeps a placeholder visible when its value is missing', () => {
-  expect(t('sampleExam.marks')).toBe('{marks} درجات');
+  expect(t('blocks.answerSummary')).toBe('عدد الأسطر: {count}');
 });
 
 test('both locales define the same keys', () => {

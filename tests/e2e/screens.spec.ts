@@ -10,7 +10,6 @@ const SCREENS = [
   { name: 'settings', path: './#/settings' },
   { name: 'profile', path: './#/profile' },
   { name: 'backup', path: './#/backup' },
-  { name: 'print trial', path: './#/print-trial' },
 ];
 
 for (const { name, path } of SCREENS) {
@@ -42,22 +41,8 @@ for (const { name, path } of SCREENS) {
 
 test('moves focus to the title when the screen changes', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'جرّب حفظ ورقة PDF' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'ورقة تجريبية' })).toBeFocused();
+  await page.getByRole('link', { name: 'ملخص' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'ملخص: مستند جديد' })).toBeFocused();
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1, name: 'خادم المعلم' })).toBeFocused();
-});
-
-test('the print button opens the print window with the paper as file name', async ({ page }) => {
-  await page.addInitScript(() => {
-    window.print = () => {
-      document.documentElement.dataset.printedTitle = document.title;
-    };
-  });
-  await page.goto('./#/print-trial');
-  await page.getByRole('button', { name: 'احفظ ملف PDF أو اطبع' }).click();
-  await expect(page.locator('html')).toHaveAttribute(
-    'data-printed-title',
-    'امتحان العلوم التجريبي',
-  );
 });
