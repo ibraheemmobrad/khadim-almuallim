@@ -2,14 +2,14 @@
 
 ## Status
 
-Phase 0 is live at https://ibraheemmobrad.github.io/khadim-almuallim/. A Chromium check of the live
-site passed: installable, and both screens work offline. Next: the owner tests install, offline use
-and PDF export on the teacher's Android phone with TalkBack, then approves Phase 1.
+Phases 0 and 1 are done and live at https://ibraheemmobrad.github.io/khadim-almuallim/. The owner
+approved moving on from Phase 0 after the phone trial was requested, without detailed results.
+Next: the owner reviews the shell on the teacher's phone and approves Phase 2.
 
 ## Phases (the owner reviews after each one)
 
-- [ ] Phase 0: scaffold, tooling, deployment, PDF trial
-- [ ] Phase 1: app shell: navigation, theme override, install prompt, update prompt, offline status
+- [x] Phase 0: scaffold, tooling, deployment, PDF trial
+- [x] Phase 1: app shell: navigation, theme override, install prompt, update prompt, offline status
 - [ ] Phase 2: Dexie schema, repositories, backup export and import
 - [ ] Phase 3: features, one at a time
   1. Teacher profile and document list
@@ -55,6 +55,9 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 
 ## Known issues and open checks
 
-- Printing from the installed app, and using the print window with TalkBack, are untested on a phone.
+- No detailed result was reported for printing from the installed app or for the print window with
+  TalkBack. Confirm both before the export work in Phase 3.
+- Losing the connection is not announced: nothing stops working, so it would only distract.
+- The third tab, for the teacher's documents, arrives with the document list in Phase 3.
 - `print-trial` is temporary. Remove it when the real export feature lands in Phase 3.
-- Initial JavaScript is about 104 KB gzipped of the 150 KB budget, before Dexie and Zod.
+- Initial JavaScript is about 107 KB gzipped of the 150 KB budget, before Dexie and Zod.

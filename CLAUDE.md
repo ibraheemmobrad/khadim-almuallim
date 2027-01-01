@@ -19,13 +19,18 @@ sighted people and behave like a native mobile app.
 - `src/features/<feature>/`: exposes only its `index.ts` (enforced by ESLint).
 - `src/shared/`: `ui/`, `lib/`, `pwa/`. Never imports from `features/` or `app/` (enforced).
 - `src/locales/`: `ar.json` is the source of message keys; `en.json` must have the same keys.
+- Navigation: tab screens live under `TabsLayout`; screens with `backTo` open above the tabs. Links
+  to a parent use `useReturnTo()`, so Android's back button never repeats screens.
+- `PwaProvider` owns service worker state; read it with `usePwaStatus()`. `install-prompt.ts` listens
+  at module load because Chrome may fire the install event before React renders.
+- Theme: `shared/lib/theme.ts` sets `data-theme` on `<html>`; colour tokens use `light-dark()`.
 - No backend and no runtime network calls. The CSP is added at build time in `vite.config.ts`.
 
 ## Conventions
 
 - Every user-facing string goes through `t()`. Numbers go through `formatNumber()`.
 - Logical CSS only. Colours come from the tokens in `src/styles.css`; never raw colours in screens.
-- Each screen has one `<h1 tabIndex={-1}>` (focused on navigation) and sets its own `<title>`.
+- Build screens with `Screen` from `shared/ui`. Each screen has one `<h1 tabIndex={-1}>` (focused on navigation) and sets its own `<title>`.
 - Touch targets are at least 44px. Nothing depends on sight, drag and drop, or gestures.
 - Papers keep their own colours and ignore dark mode.
 - Exact dependency versions. Ask the owner before adding any dependency.

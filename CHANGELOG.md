@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.2.0]
+
+### Added
+
+- Bottom tabs that keep the phone's back button predictable.
+- Settings screen: light, dark or device appearance, offline readiness and version.
+- Install card for Android, and written steps for iPhone.
+- Updates can be postponed, and the app looks for new versions when the user returns to it.
+- Recovery screen for unexpected errors.
+
+## [0.1.0]
+
 ### Added
 
 - Installable, offline-first app scaffold with an update prompt.
