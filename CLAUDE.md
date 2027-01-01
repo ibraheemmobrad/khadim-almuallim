@@ -67,7 +67,11 @@ Subject blocks:
   (ADR 6).
 - `features/math/`: `math-tokens.ts` → `math-parser.ts` → `MathExpression.tsx` and `math-speech.ts`
   (ADR 7).
-- `features/documents/poetry.ts`: lines to verses and back.
+- `features/math/` also has `chemistry-parser.ts` → `ChemistryExpression.tsx` and
+  `chemistry-speech.ts`. `equation.ts` chooses between both notations.
+- `features/documents/poetry.ts`: lines to verses and back. `pairs.ts`: lines with a colon to pairs,
+  for vocabulary, grammar analysis and timelines.
+- Styles inside a line use the line's own `dir`, not `[dir='rtl'] &`: the page is always RTL.
 
 ## Conventions
 

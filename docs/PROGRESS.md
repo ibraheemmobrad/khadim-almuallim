@@ -2,17 +2,17 @@
 
 ## Status
 
-Phases 0 to 2 and Phase 3 parts 1 to 8 are done and live at
+Phases 0 to 2 and Phase 3 parts 1 to 9 are done and live at
 https://ibraheemmobrad.github.io/khadim-almuallim/. The owner confirmed that PDF export works on the
 teacher's phone. Next: the owner tries the
-subject blocks, then chooses between more subject blocks and phase 4.
+subject blocks, then phase 4.
 
 ## Phases (the owner reviews after each one)
 
 - [x] Phase 0: scaffold, tooling, deployment, PDF trial
 - [x] Phase 1: app shell: navigation, theme override, install prompt, update prompt, offline status
 - [x] Phase 2: Dexie schema, repositories, backup export and import
-- [ ] Phase 3: features, one at a time
+- [x] Phase 3: features, one at a time
   1. Document list, details, copy and delete (done)
   2. Editor with general blocks (done)
   3. Print designs, the pre-export text check, and the profile's logo and paper defaults (done)
@@ -20,8 +20,9 @@ subject blocks, then chooses between more subject blocks and phase 4.
   5. Quick entry: plain text to questions (done)
   6. Lesson plans (done)
   7. Books: cover, chapters, table of contents (done)
-  8. Subject blocks: Quran ayahs, equations, poetry (done). The schema also foresees hadith, grammar
-     analysis, solution steps, experiments, vocabulary, foreign text, timelines, code and chemistry
+  8. Subject blocks: Quran ayahs, equations, poetry (done)
+  9. Hadith, grammar analysis, timelines, solution steps, experiments, vocabulary, foreign text,
+     code and chemical equations (done). Every block type of the schema now has an editor
 - [ ] Phase 4: hardening, USER_GUIDE.ar.md, release 1.0.0
 
 ## Approved decisions

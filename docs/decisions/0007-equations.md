@@ -21,6 +21,9 @@ Each line is one image for screen readers, named in words that say where long pa
   the check before printing reports.
 - Latin letters make a line read from left to right with Western digits.
 
+- Chemical equations have their own reader, because letters and numbers mean something else there.
+  Formulas need element symbols; letters that are none are printed as written and reported.
+
 ## Consequences
 
 - New words are added to the list in `math-tokens.ts`, longer phrases first.
