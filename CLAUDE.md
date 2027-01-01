@@ -21,6 +21,8 @@ sighted people and behave like a native mobile app.
 - `src/locales/`: `ar.json` is the source of message keys; `en.json` must have the same keys.
 - Navigation: tab screens live under `TabsLayout`; screens with `backTo` open above the tabs. Links
   to a parent use `useReturnTo()`, so Android's back button never repeats screens.
+- Every route under `documents/:documentId` needs a loader from `documents/screen-loaders.ts`, so a
+  screen never opens blank. `useLiveQuery` then follows later changes.
 - `PwaProvider` owns service worker state; read it with `usePwaStatus()`. `install-prompt.ts` listens
   at module load because Chrome may fire the install event before React renders.
 - Records: Zod schemas in `shared/lib/schema/` define every type. Import `z` from there, never from
@@ -78,6 +80,7 @@ Subject blocks:
 - Every user-facing string goes through `t()`. Numbers go through `formatNumber()`.
 - Logical CSS only. Colours come from the tokens in `src/styles.css`; never raw colours in screens.
 - Build screens with `Screen` (or `ScreenTitle`, which moves focus to the title) from `shared/ui`. Each screen has one `<h1 tabIndex={-1}>` (focused on navigation) and sets its own `<title>`.
+- Text must stay usable at twice its size without sideways scrolling: cap wide paddings with `min()`.
 - Touch targets are at least 44px. Nothing depends on sight, drag and drop, or gestures.
 - Papers keep their own colours and ignore dark mode.
 - Exact dependency versions. Ask the owner before adding any dependency.
@@ -105,4 +108,6 @@ deploy to GitHub Pages. Never commit `dist/`.
 ## Project documents
 
 - `docs/PROGRESS.md`: status and the approved plan. Read it first in a new session.
+- `docs/release-checklist.md`: how to release, and what to check on real phones.
+- `USER_GUIDE.ar.md`: for teachers. Keep its button names equal to `ar.json`.
 - `docs/decisions/`: architecture decision records.

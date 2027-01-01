@@ -5,6 +5,8 @@ books and exam papers, and save them as PDF. All data stays on the device.
 
 Live: https://ibraheemmobrad.github.io/khadim-almuallim/
 
+The guide for teachers, in Arabic: [USER_GUIDE.ar.md](USER_GUIDE.ar.md).
+
 ## Development
 
 Requires Node 22.22+ and pnpm 10.
@@ -31,7 +33,14 @@ See [CLAUDE.md](CLAUDE.md) for architecture and conventions, and
 
 If step 3 was done after the push, open Actions, choose "Deploy", then "Run workflow".
 
-## Fonts
+## Releases
+
+Follow [docs/release-checklist.md](docs/release-checklist.md).
+
+## Fonts and texts
 
 Readex Pro and Amiri are bundled under the SIL Open Font License. The license texts are in
 `src/assets/fonts/`.
+
+The Quran text is from the [Tanzil Project](https://tanzil.net), copied verbatim under its terms, which
+forbid changing it. See [ADR 6](docs/decisions/0006-quran-text.md).

@@ -4,6 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [1.0.0]
+
+### Added
+
+- A user guide in Arabic.
+- Tests for working offline with every kind of content, writing with the keyboard alone, full
+  storage, doubled text size, and the size of the first scripts.
+
+### Fixed
+
+- Screens of a document were blank for a moment before they opened. The previous screen now stays
+  until the next one is ready.
+- With text of twice the size, Home, Settings and Design needed sideways scrolling.
+
 ## [0.12.0]
 
 ### Added

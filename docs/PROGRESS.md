@@ -2,10 +2,9 @@
 
 ## Status
 
-Phases 0 to 2 and Phase 3 parts 1 to 9 are done and live at
-https://ibraheemmobrad.github.io/khadim-almuallim/. The owner confirmed that PDF export works on the
-teacher's phone. Next: the owner tries the
-subject blocks, then phase 4.
+All phases are done. Version 1.0.0 is live at https://ibraheemmobrad.github.io/khadim-almuallim/. The
+owner confirmed that PDF export works on the teacher's phone. Next: the owner goes through the phone
+part of `docs/release-checklist.md` with the teacher, and reports what to change.
 
 ## Phases (the owner reviews after each one)
 
@@ -23,7 +22,7 @@ subject blocks, then phase 4.
   8. Subject blocks: Quran ayahs, equations, poetry (done)
   9. Hadith, grammar analysis, timelines, solution steps, experiments, vocabulary, foreign text,
      code and chemical equations (done). Every block type of the schema now has an editor
-- [ ] Phase 4: hardening, USER_GUIDE.ar.md, release 1.0.0
+- [x] Phase 4: hardening, USER_GUIDE.ar.md, release 1.0.0
 
 ## Approved decisions
 
@@ -69,5 +68,8 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 - Losing the connection is not announced: nothing stops working, so it would only distract.
 - Papers need a Chromium recent enough for page frames and page numbers (131 or later). Older ones
   print the same content without them.
-- Initial JavaScript is about 115 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
-  the screens that need them.
+- Initial JavaScript is about 120 KB gzipped. A test fails above 150 KB. Dexie and Zod load later,
+  with the screens that need them.
+- `pnpm audit` reports 5 low or moderate findings in `glob` and `minimatch`, which `workbox-build` uses
+  while building. Nothing shipped to users is affected (`pnpm audit --prod` is clean). Update
+  `vite-plugin-pwa` when it moves to fixed versions.
