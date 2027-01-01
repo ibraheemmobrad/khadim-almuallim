@@ -1,0 +1,154 @@
+@counter-style arabic-letters {
+  system: fixed;
+  symbols: 'أ' 'ب' 'ج' 'د';
+  suffix: ') ';
+}
+
+@page {
+  size: A4;
+  margin: 14mm 14mm 18mm;
+
+  @bottom-center {
+    content: counter(page, arabic-indic);
+    font:
+      11pt 'Amiri',
+      serif;
+    color: #1f5f49;
+  }
+}
+
+/* The paper keeps its own colours in dark mode, because that is how it prints. */
+.exam {
+  --exam-ink: #17231e;
+  --exam-brand: #1f5f49;
+  --exam-tint: #e6f2eb;
+  --exam-line: #a9bdb3;
+
+  padding: 1.25rem;
+  border-radius: 1.75rem;
+  background: #fff;
+  color: var(--exam-ink);
+  font-family: 'Amiri', serif;
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+.exam-header {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--exam-brand);
+  color: #fff;
+  text-align: center;
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+}
+
+.exam-student {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.25rem;
+
+  p {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  p::after {
+    content: '';
+    flex: 1;
+    border-block-end: 1.5px dotted var(--exam-line);
+  }
+}
+
+.exam-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-block: 1.5rem 0.75rem;
+  padding: 0.4rem 1rem;
+  border-inline-start: 0.4rem solid #b8730f;
+  border-radius: 0.5rem;
+  background: var(--exam-tint);
+  color: var(--exam-brand);
+  font-weight: 700;
+}
+
+.exam-questions {
+  padding-inline-start: 2rem;
+  list-style: arabic-indic;
+
+  > li {
+    margin-block-end: 0.9rem;
+  }
+
+  > li::marker {
+    color: var(--exam-brand);
+    font-weight: 700;
+  }
+}
+
+.exam-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-inline-start: 1.75rem;
+  list-style: arabic-letters;
+}
+
+.exam-statement {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+
+  &::after {
+    content: '(            )';
+    white-space: pre;
+  }
+}
+
+.exam-answer-line {
+  block-size: 2.7rem;
+  border-block-end: 1.5px solid var(--exam-line);
+}
+
+.exam-closing {
+  margin-block-start: 1.5rem;
+  color: var(--exam-brand);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media print {
+  .exam {
+    padding: 0;
+    border-radius: 0;
+    font-size: 15pt;
+    print-color-adjust: exact;
+  }
+
+  .exam-header {
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: center;
+  }
+
+  .exam-student {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .exam-options {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .exam-section-title {
+    break-after: avoid;
+  }
+
+  .exam-questions > li {
+    break-inside: avoid;
+  }
+}

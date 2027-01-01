@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-weight: 160 700;
+  font-display: swap;
+  src: url('./assets/fonts/readex-pro-arabic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-weight: 160 700;
+  font-display: swap;
+  src: url('./assets/fonts/readex-pro-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+/* Paper font. Read docs/decisions/0003-paper-font.md before replacing it. */
+@font-face {
+  font-family: 'Amiri';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/amiri-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/amiri-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/amiri-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/amiri-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+:root {
+  color-scheme: light dark;
+  --background: #f4f8f4;
+  --surface: #e4efe7;
+  --ink: #15201b;
+  --muted: #44554c;
+  --primary: #1f7a5c;
+  --on-primary: #ffffff;
+  --primary-strong: #14563f;
+  --tonal: #c5e7d5;
+  --on-tonal: #0b3a29;
+  --accent: #ffd492;
+  --on-accent: #4b2e00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e1512;
+    --surface: #1b2621;
+    --ink: #e6eee9;
+    --muted: #b3c3ba;
+    --primary: #8ed8b7;
+    --on-primary: #00382a;
+    --primary-strong: #a9ecce;
+    --tonal: #1f4d3b;
+    --on-tonal: #c8f3dd;
+    --accent: #5f3f0a;
+    --on-accent: #ffddae;
+  }
+}
+
+@theme inline {
+  --font-sans: 'Readex Pro', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-tonal: var(--tonal);
+  --color-on-tonal: var(--on-tonal);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--ink);
+    line-height: 1.75;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary-strong);
+    outline-offset: 3px;
+  }
+
+  /* Titles receive focus from code only, to announce the screen; they are not controls. */
+  h1:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .screen {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    max-inline-size: 40rem;
+    min-block-size: 100dvh;
+    margin-inline: auto;
+    padding-block: calc(1rem + env(safe-area-inset-top)) calc(1.5rem + env(safe-area-inset-bottom));
+    padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  .snackbar {
+    position: fixed;
+    inset-inline: 1rem;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    max-inline-size: 38rem;
+    margin-inline: auto;
+    padding: 1rem 1.25rem;
+    border-radius: 1.75rem;
+    background: #14251d;
+    color: #e6eee9;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.3);
+  }
+
+  .pressable {
+    touch-action: manipulation;
+    user-select: none;
+    transition:
+      scale 180ms cubic-bezier(0.3, 1.6, 0.6, 1),
+      filter 120ms;
+  }
+
+  .pressable:active {
+    scale: 0.97;
+    filter: brightness(0.93);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable {
+    transition: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --background: #ffffff;
+  }
+}

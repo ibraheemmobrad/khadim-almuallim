@@ -1,0 +1,54 @@
+{
+  "app": {
+    "name": "Khadim Al-Muallim",
+    "tagline": "You write the lesson. We make the page beautiful.",
+    "version": "Version {version}"
+  },
+  "home": {
+    "trialTitle": "First trial version",
+    "trialIntro": "Try these three steps on your phone before the rest of the app is built.",
+    "stepInstall": "Install the app from the Chrome menu, then open it from the home screen.",
+    "stepOffline": "Turn the internet off, reopen the app and check that it works.",
+    "stepPrint": "Open the trial paper and save it as a PDF file.",
+    "openTrial": "Open the trial paper"
+  },
+  "printTrial": {
+    "title": "Trial paper",
+    "help": "The button opens the print window. Choose “Save as PDF” from the printer list, then the save button.",
+    "print": "Save PDF or print",
+    "back": "Back",
+    "preview": "Paper preview",
+    "fileName": "Trial science exam"
+  },
+  "pwa": {
+    "updateAvailable": "A new version is available.",
+    "update": "Update now",
+    "offlineReady": "The app is ready to work offline.",
+    "dismiss": "OK"
+  },
+  "sampleExam": {
+    "title": "Science exam",
+    "school": "Sample School",
+    "grade": "Grade six",
+    "subject": "Subject: Science",
+    "duration": "Time: one hour",
+    "total": "Total: {marks} marks",
+    "studentName": "Student name:",
+    "studentClass": "Class:",
+    "marks": "{marks} marks",
+    "choiceTitle": "Question one: choose the correct answer",
+    "choiceOne": "Which planet is closest to the Sun?",
+    "choiceOneOptions": "Mercury|Venus|Earth|Mars",
+    "choiceTwo": "Which gas do plants need for photosynthesis?",
+    "choiceTwoOptions": "Oxygen|Carbon dioxide|Nitrogen|Hydrogen",
+    "choiceThree": "What is the unit of force?",
+    "choiceThreeOptions": "Joule|Watt|Newton|Metre",
+    "trueFalseTitle": "Question two: write “true” or “false”",
+    "trueFalseItems": "Sound travels through a vacuum.|Pure water freezes at zero degrees Celsius.|The heart pumps blood around the body.|The Moon makes its own light.",
+    "essayTitle": "Question three: answer the following",
+    "essayOne": "Give three differences between a plant cell and an animal cell.",
+    "essayTwo": "Explain the stages of the water cycle in your own words.",
+    "essayThree": "Why do we see lightning before we hear thunder?",
+    "closing": "End of questions. Good luck."
+  }
+}
