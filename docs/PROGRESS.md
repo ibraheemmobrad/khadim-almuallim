@@ -2,9 +2,9 @@
 
 ## Status
 
-Phases 0 to 2 and Phase 3 parts 1 to 3 are done and live at
+Phases 0 to 2 and Phase 3 parts 1 to 4 are done and live at
 https://ibraheemmobrad.github.io/khadim-almuallim/. The owner confirmed that PDF export works on the
-teacher's phone. Next: the owner tries the designs, then part 4.
+teacher's phone. Next: the owner tries the questions, then part 5.
 
 ## Phases (the owner reviews after each one)
 
@@ -15,7 +15,7 @@ teacher's phone. Next: the owner tries the designs, then part 4.
   1. Document list, details, copy and delete (done)
   2. Editor with general blocks (done)
   3. Print designs, the pre-export text check, and the profile's logo and paper defaults (done)
-  4. Exams, worksheets and answer key
+  4. Exams, worksheets and answer key (done)
   5. Quick entry: plain text to questions
   6. Lesson plans
   7. Books: cover, chapters, table of contents
@@ -55,12 +55,12 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 
 ## Known issues and open checks
 
-- Blocks of the general types are now user data: changing their shapes needs a schema version.
-- The editor works inside the document's single section. Adding and naming sections comes with exams
-  and books.
+- Blocks of the general and question types are now user data: changing their shapes needs a schema version.
+- The editor works inside the document's single section. Parts of an exam are
+  headings. Adding and naming sections comes with books.
 - The space shown in Settings covers all of the owner's GitHub Pages sites, which share an origin.
 - Losing the connection is not announced: nothing stops working, so it would only distract.
 - Papers need a Chromium recent enough for page frames and page numbers (131 or later). Older ones
   print the same content without them.
-- Initial JavaScript is about 114 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
+- Initial JavaScript is about 115 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
   the screens that need them.

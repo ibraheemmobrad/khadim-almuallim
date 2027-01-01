@@ -45,6 +45,10 @@ sighted people and behave like a native mobile app.
   constructed stylesheet, because `@page` reads no variables and the CSP forbids inline styles.
 - `paper-blocks.ts` decides what reaches the paper and `paper-check.ts` reports what a sighted person
   would notice. Update both, and `PaperBlockView.tsx`, for each new block type.
+- Questions: `documents/question.ts` knows the question types, `question-parts.ts` turns one into what
+  both the paper and the answer key print. The mixed order comes from the block id (`shuffle.ts`), so
+  the two always agree: never replace it with a random order.
+- A question whose text starts with a Latin letter is laid out from left to right.
 - After changing paper styles, export PDFs of all designs and look at every page. The sample in
   `tests/e2e/sample-backup.ts` has every block type.
 - Theme: `shared/lib/theme.ts` sets `data-theme` on `<html>`; colour tokens use `light-dark()`.

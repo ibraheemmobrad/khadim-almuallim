@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.7.0]
+
+### Added
+
+- Questions: multiple choice, true or false, fill in the blank, matching, ordering and essay, with
+  reading passages.
+- Questions are numbered, their marks are added up, and the instructions are written automatically.
+- A button that adds another question of the same type with the same marks and size.
+- Matching and ordering questions are mixed on the student's paper.
+- An answer key that prints separately.
+- The check before printing reports unfinished questions, such as a missing correct answer.
+
 ## [0.6.0]
 
 ### Added
