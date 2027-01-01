@@ -2,10 +2,9 @@
 
 ## Status
 
-Phases 0 to 2 and Phase 3 parts 1 and 2 are done and live at
-https://ibraheemmobrad.github.io/khadim-almuallim/. The owner was asked several times whether PDF
-export works from the installed app with TalkBack and has not answered; settle this before part 3.
-Next: the owner tries the editor, then part 3.
+Phases 0 to 2 and Phase 3 parts 1 to 3 are done and live at
+https://ibraheemmobrad.github.io/khadim-almuallim/. The owner confirmed that PDF export works on the
+teacher's phone. Next: the owner tries the designs, then part 4.
 
 ## Phases (the owner reviews after each one)
 
@@ -15,7 +14,7 @@ Next: the owner tries the editor, then part 3.
 - [ ] Phase 3: features, one at a time
   1. Document list, details, copy and delete (done)
   2. Editor with general blocks (done)
-  3. Print designs, the pre-export text check, and the profile's logo and paper defaults
+  3. Print designs, the pre-export text check, and the profile's logo and paper defaults (done)
   4. Exams, worksheets and answer key
   5. Quick entry: plain text to questions
   6. Lesson plans
@@ -60,9 +59,8 @@ sheets, springy press feedback, short screen transitions, full support for reduc
 - The editor works inside the document's single section. Adding and naming sections comes with exams
   and books.
 - The space shown in Settings covers all of the owner's GitHub Pages sites, which share an origin.
-- No detailed result was reported for printing from the installed app or for the print window with
-  TalkBack. Confirm both before the export work in Phase 3.
 - Losing the connection is not announced: nothing stops working, so it would only distract.
-- `print-trial` is temporary. Remove it when the real export feature lands in Phase 3.
-- Initial JavaScript is about 113 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
+- Papers need a Chromium recent enough for page frames and page numbers (131 or later). Older ones
+  print the same content without them.
+- Initial JavaScript is about 114 KB gzipped of the 150 KB budget. Dexie and Zod load later, with
   the screens that need them.

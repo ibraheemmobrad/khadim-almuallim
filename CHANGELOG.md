@@ -4,6 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semver.
 
 ## [Unreleased]
 
+## [0.6.0]
+
+### Added
+
+- Print any document or save it as PDF, in eight designs, each described in words.
+- Text size, page margins and an optional letterhead for each document.
+- A check before printing that reports empty items, headings without content, empty table cells and
+  a missing school name, and opens the place to fix each one.
+- Logo, default design, digits and calendar in the teacher details.
+
+### Removed
+
+- The sample paper, which the real export replaces.
+
 ## [0.5.0]
 
 ### Added

@@ -39,6 +39,14 @@ sighted people and behave like a native mobile app.
 - Editors save through `useAutosave()`: after a pause, on leaving a field, and on leaving the app.
   Successful saves are shown but not announced, so they never interrupt dictation.
 - `last-opened-block.ts` returns focus to the edited block's row when its screen closes.
+- `features/paper/` prints documents. `Paper.tsx` is both the preview and the printed page. Designs are
+  CSS variables and a few rules under `[data-design]` in `paper.css`; names and descriptions are in the
+  locales. `paper-page.ts` builds the `@page` rule (margins, frame, page numbers) and applies it as a
+  constructed stylesheet, because `@page` reads no variables and the CSP forbids inline styles.
+- `paper-blocks.ts` decides what reaches the paper and `paper-check.ts` reports what a sighted person
+  would notice. Update both, and `PaperBlockView.tsx`, for each new block type.
+- After changing paper styles, export PDFs of all designs and look at every page. The sample in
+  `tests/e2e/sample-backup.ts` has every block type.
 - Theme: `shared/lib/theme.ts` sets `data-theme` on `<html>`; colour tokens use `light-dark()`.
 - No backend and no runtime network calls. The CSP is added at build time in `vite.config.ts`.
 
