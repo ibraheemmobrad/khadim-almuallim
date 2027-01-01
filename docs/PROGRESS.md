@@ -2,8 +2,8 @@
 
 ## Status
 
-Phase 0 is built and passes all checks locally. It is not deployed yet: the GitHub repository does
-not exist. Next: deploy, test on a real phone, then get the owner's approval for Phase 1.
+Phase 0 is built and pushed to GitHub. Next: confirm the live site, test on a real phone, then get
+the owner's approval for Phase 1.
 
 ## Phases (the owner reviews after each one)
 
